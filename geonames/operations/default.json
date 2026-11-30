@@ -158,6 +158,7 @@
       "query": "*:*",
       "sort": "geonameid desc,id desc",
       "params": {
+        "minExactCount": 1,
         "cursorMark": "AoJwtIkTIA=="
       }
     }
@@ -177,6 +178,7 @@
       "query": "*:*",
       "sort": "geonameid asc,id asc",
       "params": {
+        "minExactCount": 1,
         "cursorMark": "AoJwtIkTIX4="
       }
     }
