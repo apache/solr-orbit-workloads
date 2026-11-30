@@ -169,21 +169,19 @@
     "body": {
       "query": "alternatenames:street",
       "limit": 0,
-      "params": {
-        "fore": "alternatenames:street",
-        "back": "*:*"
-      },
       "facet": {
-        "significant_terms": {
+        "sig": {
           "type": "terms",
           "field": "alternatenames",
-          "limit": 10,
-          "mincount": 3,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
           }
         }
+      },
+      "params": {
+        "fore": "alternatenames:street",
+        "back": "*:*"
       }
     }
   },
@@ -193,21 +191,19 @@
     "body": {
       "query": "timezone:America",
       "limit": 0,
-      "params": {
-        "fore": "timezone:America",
-        "back": "*:*"
-      },
       "facet": {
-        "significant_terms": {
+        "sig": {
           "type": "terms",
           "field": "alternatenames",
-          "limit": 10,
-          "mincount": 3,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
           }
         }
+      },
+      "params": {
+        "fore": "timezone:America",
+        "back": "*:*"
       }
     }
   }
