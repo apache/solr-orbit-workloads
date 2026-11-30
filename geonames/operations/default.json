@@ -39,7 +39,7 @@
     "name": "expression",
     "operation-type": "search",
     "body": {
-      "query": "{!func}geo_expression(population,lon,lat)"
+      "query": "{!func}custom_func_expression(population,location_lon,location_lat)"
     }
   },
   {
