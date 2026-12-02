@@ -52,6 +52,12 @@ Modifications from the original data:
 
 Because they belong to the collection's configuration, the two fields and the chain apply to every operation of this workload, not only to this one.
 
+### Significant terms operations
+
+`significant_text_selective` (documents whose `alternatenames` contain `street`) and `significant_text_unselective` (documents whose `timezone` contains `America`) list the ten terms of `alternatenames` that are most characteristic of the matching documents. They use a terms facet sorted by `relatedness()`, with the matching documents as the foreground and the whole collection as the background.
+
+The score is the `relatedness()` value; the text of the documents is not analysed again at query time, the facet reads the indexed terms.
+
 ### Parameters
 
 This workload allows the following parameters via `--workload-params`:
