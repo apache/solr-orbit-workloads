@@ -152,4 +152,25 @@
       "schedule": [
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
       ]
+    },
+    {
+      "name": "significant-text",
+      "description": "Indexes the whole document corpus using Solr default settings. Document ids are unique so all index operations are append only.",
+      "schedule": [
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {
+          "operation": "significant_text_selective",
+          "warmup-iterations": {{ significant_text_selective_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ significant_text_selective_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ significant_text_selective_target_throughput or target_throughput | default(2) | tojson }},
+          "clients": {{ significant_text_selective_search_clients or search_clients | default(1) | tojson }}
+        },
+        {
+          "operation": "significant_text_unselective",
+          "warmup-iterations": {{ significant_text_unselective_warmup_iterations or warmup_iterations | default(50) | tojson }},
+          "iterations": {{ significant_text_unselective_iterations or iterations | default(20) | tojson }},
+          "target-throughput": {{ significant_text_unselective_target_throughput or target_throughput | default(0.04) | tojson }},
+          "clients": {{ significant_text_unselective_search_clients or search_clients | default(1) | tojson }}
+        }
+      ]
     }
