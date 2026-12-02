@@ -264,7 +264,7 @@
     "body": {
       "query": "*:*",
       "sort": "passenger_count asc"
- },
+    },
     "collection": "nyc_taxis"
   },
   {
