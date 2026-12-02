@@ -38,7 +38,7 @@ Modifications from the original data:
 
 ### Test Procedures
 
-* `append-no-conflicts` (default): Indexes the whole corpus with unique document IDs, then runs a suite of search and faceting queries.
+* `append-no-conflicts` (default): Indexes the whole corpus with unique document IDs, times requests to Solr's Metrics API (`collection-metrics` for the collection, `node-metrics` for the node), then runs a suite of search and faceting queries.
 * `append-no-conflicts-index-only`: Indexes the whole corpus with unique document IDs, no queries.
 
 ### Scoring operations
