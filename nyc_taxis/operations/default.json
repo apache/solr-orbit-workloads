@@ -51,7 +51,7 @@
           "gap": 1,
           "mincount": 1,
           "start": 0,
-          "end": 51
+          "end": 50
         }
       }
     }
@@ -93,6 +93,27 @@
     }
   },
   {
+    "name": "date_histogram_calendar_interval_with_tz",
+    "operation-type": "search",
+    "body": {
+      "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2016-01-01T00:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "dropoffs_over_time": {
+          "type": "range",
+          "field": "dropoff_datetime",
+          "gap": "+1MONTH",
+          "mincount": 1,
+          "start": "2015-01-01T00:00:00Z/MONTH",
+          "end": "2016-01-01T00:00:00Z/MONTH+1MONTH"
+        }
+      },
+      "params": {
+        "TZ": "America/New_York"
+      }
+    }
+  },
+  {
     "name": "date_histogram_fixed_interval",
     "operation-type": "search",
     "body": {
@@ -111,12 +132,113 @@
     }
   },
   {
+    "name": "date_histogram_fixed_interval_with_tz",
+    "operation-type": "search",
+    "body": {
+      "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2016-01-01T00:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "dropoffs_over_time": {
+          "type": "range",
+          "field": "dropoff_datetime",
+          "mincount": 1,
+          "ranges": [
+            {
+              "from": "2014-11-06T05:00:00Z",
+              "to": "2015-01-05T05:00:00Z",
+              "inclusive_from": true,
+              "inclusive_to": false
+            },
+            {
+              "from": "2015-01-05T05:00:00Z",
+              "to": "2015-03-06T05:00:00Z",
+              "inclusive_from": true,
+              "inclusive_to": false
+            },
+            {
+              "from": "2015-03-06T05:00:00Z",
+              "to": "2015-05-05T04:00:00Z",
+              "inclusive_from": true,
+              "inclusive_to": false
+            },
+            {
+              "from": "2015-05-05T04:00:00Z",
+              "to": "2015-07-04T04:00:00Z",
+              "inclusive_from": true,
+              "inclusive_to": false
+            },
+            {
+              "from": "2015-07-04T04:00:00Z",
+              "to": "2015-09-02T04:00:00Z",
+              "inclusive_from": true,
+              "inclusive_to": false
+            },
+            {
+              "from": "2015-09-02T04:00:00Z",
+              "to": "2015-11-01T04:00:00Z",
+              "inclusive_from": true,
+              "inclusive_to": false
+            },
+            {
+              "from": "2015-11-01T04:00:00Z",
+              "to": "2015-12-31T05:00:00Z",
+              "inclusive_from": true,
+              "inclusive_to": false
+            },
+            {
+              "from": "2015-12-31T05:00:00Z",
+              "to": "2016-02-29T05:00:00Z",
+              "inclusive_from": true,
+              "inclusive_to": false
+            }
+          ]
+        }
+      },
+      "params": {
+        "TZ": "America/New_York"
+      }
+    }
+  },
+  {
+    "name": "date_histogram_fixed_interval_with_metrics",
+    "operation-type": "search",
+    "body": {
+      "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2016-01-01T00:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "dropoffs_over_time": {
+          "type": "range",
+          "field": "dropoff_datetime",
+          "gap": "+60DAY",
+          "mincount": 1,
+          "start": "2014-11-06T00:00:00Z",
+          "end": "2016-01-01T00:00:00Z",
+          "facet": {
+            "total_amount_min": "min(total_amount)",
+            "total_amount_max": "max(total_amount)",
+            "total_amount_sum": "sum(total_amount)",
+            "total_amount_avg": "avg(total_amount)",
+            "tip_amount_min": "min(tip_amount)",
+            "tip_amount_max": "max(tip_amount)",
+            "tip_amount_sum": "sum(tip_amount)",
+            "tip_amount_avg": "avg(tip_amount)",
+            "trip_distance_min": "min(trip_distance)",
+            "trip_distance_max": "max(trip_distance)",
+            "trip_distance_sum": "sum(trip_distance)",
+            "trip_distance_avg": "avg(trip_distance)"
+          }
+        }
+      }
+    }
+  },
+  {
     "name": "desc_sort_tip_amount",
     "operation-type": "search",
     "body": {
       "query": "*:*",
       "sort": "tip_amount desc"
-    }
+    },
+    "collection": "nyc_taxis"
   },
   {
     "name": "asc_sort_tip_amount",
@@ -124,7 +246,8 @@
     "body": {
       "query": "*:*",
       "sort": "tip_amount asc"
-    }
+    },
+    "collection": "nyc_taxis"
   },
   {
     "name": "desc_sort_passenger_count",
@@ -132,7 +255,8 @@
     "body": {
       "query": "*:*",
       "sort": "passenger_count desc"
-    }
+    },
+    "collection": "nyc_taxis"
   },
   {
     "name": "asc_sort_passenger_count",
@@ -140,7 +264,8 @@
     "body": {
       "query": "*:*",
       "sort": "passenger_count asc"
-    }
+ },
+    "collection": "nyc_taxis"
   },
   {
     "name": "trip_query_boolean",
@@ -149,7 +274,7 @@
     "body": {
       "query": "{!lucene v=$trip_query}",
       "params": {
-        "trip_query": "({!geofilt sfield=pickup_location pt=40.758,-73.9855 d=1}^200.0 OR {!geofilt sfield=pickup_location pt=40.758,-73.9855 d=3}^100.0 OR {!geofilt sfield=pickup_location pt=40.758,-73.9855 d=5}^50.0) OR ({!geofilt sfield=dropoff_location pt=40.6413,-73.7781 d=1}^180.0 OR {!geofilt sfield=dropoff_location pt=40.6413,-73.7781 d=3}^90.0 OR {!geofilt sfield=dropoff_location pt=40.6413,-73.7781 d=5}^45.0) OR (rate_code_id:(\"2\"^160.0 OR \"3\"^80.0)) OR (trip_distance:([10 TO *]^20.0 OR [5 TO 10}^10.0))"
+        "trip_query": "...your long query, copy it from the HEAD part..."
       }
     }
   }

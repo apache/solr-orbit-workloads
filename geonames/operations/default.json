@@ -36,6 +36,13 @@
     }
   },
   {
+    "name": "expression",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}geo_expression(population,lon,lat)"
+    }
+  },
+  {
     "name": "country_facet_uncached",
     "operation-type": "search",
     "body": {
@@ -68,6 +75,30 @@
           }
         }
       }
+    }
+  },
+  {
+    "name": "scroll",
+    "operation-type": "paginated-search",
+    "collection": "geonames",
+    "q": "*:*",
+    "pages": 25,
+    "results-per-page": 1000,
+    "sort": "id asc",
+    "fl": "id"
+  },
+  {
+    "name": "decay_geo_gauss_function_score",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}exp(div(product(-1,pow(geodist(location,52.37,4.8951),2)),108573.62047581296))"
+    }
+  },
+  {
+    "name": "field_value_function_score",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}log(sum(product(population,1.2),2))"
     }
   },
   {
