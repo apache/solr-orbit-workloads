@@ -52,6 +52,12 @@ Modifications from the original data:
 
 Because they belong to the collection's configuration, the two fields and the chain apply to every operation of this workload, not only to this one.
 
+### Keyset operations
+
+`asc_sort_with_after_population` (after population 1,000,000), `desc_sort_with_after_geonameid` and `asc_sort_with_after_geonameid` (after geonameid 5,000,000) fetch the page that follows a given sort value, with a `cursorMark` set in the request.
+
+A cursor mark is the Base64 of the JavaBin encoding of one value per sort clause, in order: here the value to start after, and an `id` that excludes documents equal to it (`"~"`, above every id, for `id asc`; the empty string for `id desc`). Solr requires the uniqueKey `id` in the sort when a cursor is used, so these operations sort by it as a second key. A new starting point needs a new mark.
+
 ### Significant terms operations
 
 `significant_text_selective` (documents whose `alternatenames` contain `street`) and `significant_text_unselective` (documents whose `timezone` contains `America`) list the ten terms of `alternatenames` that are most characteristic of the matching documents. They use a terms facet sorted by `relatedness()`, with the matching documents as the foreground and the whole collection as the background.
