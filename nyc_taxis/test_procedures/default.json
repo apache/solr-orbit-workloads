@@ -17,7 +17,7 @@
           "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
         },
         {
-          "name": "refresh-after-index",
+          "name": "commit-after-index",
           "operation": {
             "operation-type": "commit",
             "collection": "nyc_taxis"
@@ -107,7 +107,7 @@
           "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
         },
         {
-          "name": "refresh-after-index",
+          "name": "commit-after-index",
           "operation": {
             "operation-type": "commit",
             "collection": "nyc_taxis"
@@ -134,7 +134,7 @@
           "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
         },
         {
-          "name": "refresh-after-index",
+          "name": "commit-after-index",
           "operation": {
             "operation-type": "commit",
             "collection": "nyc_taxis"
@@ -162,7 +162,7 @@
           "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
         },
         {
-          "name": "refresh-after-index",
+          "name": "commit-after-index",
           "operation": {
             "operation-type": "commit",
             "collection": "nyc_taxis"
