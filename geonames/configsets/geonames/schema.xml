@@ -16,7 +16,6 @@
   limitations under the License.
 
   Geonames workload schema for Apache Solr Orbit.
-  Field layout ported from the upstream Rally Tracks / OpenSearch Benchmark workload.
 -->
 <schema name="geonames" version="1.6">
   <!-- Field Types -->
