@@ -131,7 +131,7 @@
     }
   },
   {
-    "name": "asc_sort_with_after_population",
+    "name": "asc_sort_with_cursor_population",
     "operation-type": "search",
     "body": {
       "query": "*:*",
@@ -150,7 +150,7 @@
     }
   },
   {
-    "name": "desc_sort_with_after_geonameid",
+    "name": "desc_sort_with_cursor_geonameid",
     "operation-type": "search",
     "body": {
       "query": "*:*",
@@ -170,7 +170,7 @@
     }
   },
   {
-    "name": "asc_sort_with_after_geonameid",
+    "name": "asc_sort_with_cursor_geonameid",
     "operation-type": "search",
     "body": {
       "query": "*:*",

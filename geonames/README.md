@@ -54,7 +54,7 @@ Because they belong to the collection's configuration, the two fields and the ch
 
 ### Keyset operations
 
-`asc_sort_with_after_population` (after population 1,000,000), `desc_sort_with_after_geonameid` and `asc_sort_with_after_geonameid` (after geonameid 5,000,000) fetch the page that follows a given sort value, with a `cursorMark` set in the request.
+`asc_sort_with_cursor_population` (after population 1,000,000), `desc_sort_with_cursor_geonameid` and `asc_sort_with_cursor_geonameid` (after geonameid 5,000,000) fetch the page that follows a given sort value, with a `cursorMark` set in the request.
 
 A cursor mark is the Base64 of the JavaBin encoding of one value per sort clause, in order: here the value to start after, and an `id` that excludes documents equal to it (`"~"`, above every id, for `id asc`; the empty string for `id desc`). Solr requires the uniqueKey `id` in the sort when a cursor is used, so these operations sort by it as a second key. A new starting point needs a new mark.
 
