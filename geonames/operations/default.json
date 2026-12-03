@@ -78,7 +78,7 @@
     }
   },
   {
-    "name": "scroll",
+    "name": "cursor_pagination",
     "operation-type": "paginated-search",
     "q": "*:*",
     "pages": 25,
@@ -86,14 +86,14 @@
     "sort": "id asc"
   },
   {
-    "name": "decay_geo_gauss_function_score",
+    "name": "decay_geo_gauss_function_query",
     "operation-type": "search",
     "body": {
       "query": "{!func}exp(div(product(-1,pow(geodist(location,52.37,4.8951),2)),108573.62047581296))"
     }
   },
   {
-    "name": "field_value_function_score",
+    "name": "field_value_function_query",
     "operation-type": "search",
     "body": {
       "query": "{!func}log(sum(product(population,1.2),2))"

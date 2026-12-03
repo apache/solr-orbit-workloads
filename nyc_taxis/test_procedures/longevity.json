@@ -61,10 +61,10 @@
                 "clients": {{ distance_amount_facet_search_clients or search_clients | default(1) }}
               },
               {
-                "operation": "date_histogram_facet",
-                "time-period": {{ date_histogram_facet_time_period or time_period | default(300) | tojson }},
-                "target-throughput": {{ date_histogram_facet_target_throughput or target_throughput | default(1.5) | tojson }},
-                "clients": {{ date_histogram_facet_search_clients or search_clients | default(1) }}
+                "operation": "date_range_facet",
+                "time-period": {{ date_range_facet_time_period or time_period | default(300) | tojson }},
+                "target-throughput": {{ date_range_facet_target_throughput or target_throughput | default(1.5) | tojson }},
+                "clients": {{ date_range_facet_search_clients or search_clients | default(1) }}
               },
               {
                 "operation": "desc_sort_tip_amount",
@@ -148,10 +148,10 @@
                 "clients": {{ distance_amount_facet_search_clients or search_clients | default(1) }}
               },
               {
-                "operation": "date_histogram_facet",
-                "time-period": {{ date_histogram_facet_time_period or time_period | default(300) | tojson }},
-                "target-throughput": {{ date_histogram_facet_target_throughput or target_throughput | default(1.5) | tojson }},
-                "clients": {{ date_histogram_facet_search_clients or search_clients | default(1) }}
+                "operation": "date_range_facet",
+                "time-period": {{ date_range_facet_time_period or time_period | default(300) | tojson }},
+                "target-throughput": {{ date_range_facet_target_throughput or target_throughput | default(1.5) | tojson }},
+                "clients": {{ date_range_facet_search_clients or search_clients | default(1) }}
               },
               {
                 "operation": "desc_sort_tip_amount",

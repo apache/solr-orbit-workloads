@@ -57,7 +57,7 @@
     }
   },
   {
-    "name": "date_histogram_facet",
+    "name": "date_range_facet",
     "operation-type": "search",
     "body": {
       "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2015-01-22T00:00:00Z}",
@@ -75,7 +75,7 @@
     }
   },
   {
-    "name": "date_histogram_calendar_interval",
+    "name": "date_range_calendar_interval",
     "operation-type": "search",
     "body": {
       "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2016-01-01T00:00:00Z}",
@@ -93,7 +93,7 @@
     }
   },
   {
-    "name": "date_histogram_calendar_interval_with_tz",
+    "name": "date_range_calendar_interval_with_tz",
     "operation-type": "search",
     "body": {
       "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2016-01-01T00:00:00Z}",
@@ -114,7 +114,7 @@
     }
   },
   {
-    "name": "date_histogram_fixed_interval",
+    "name": "date_range_fixed_interval",
     "operation-type": "search",
     "body": {
       "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2016-01-01T00:00:00Z}",
@@ -132,7 +132,7 @@
     }
   },
   {
-    "name": "date_histogram_fixed_interval_with_tz",
+    "name": "date_range_fixed_interval_with_tz",
     "operation-type": "search",
     "body": {
       "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2016-01-01T00:00:00Z}",
@@ -200,7 +200,7 @@
     }
   },
   {
-    "name": "date_histogram_fixed_interval_with_metrics",
+    "name": "date_range_fixed_interval_with_metrics",
     "operation-type": "search",
     "body": {
       "query": "dropoff_datetime:[2015-01-01T00:00:00Z TO 2016-01-01T00:00:00Z}",
