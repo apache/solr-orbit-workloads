@@ -197,7 +197,7 @@
     }
   },
   {
-    "name": "significant_text_selective",
+    "name": "relatedness_selective",
     "operation-type": "search",
     "body": {
       "query": "alternatenames:street",
@@ -219,7 +219,7 @@
     }
   },
   {
-    "name": "significant_text_unselective",
+    "name": "relatedness_unselective",
     "operation-type": "search",
     "body": {
       "query": "timezone:America",
