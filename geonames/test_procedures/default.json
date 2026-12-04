@@ -154,6 +154,15 @@
       ]
     },
     {
+      "name": "append-sorted-no-conflicts",
+      "description": "Indexes the whole document corpus in an index sorted by country_code field in ascending order. Document ids are unique so all index operations are append only.",
+      "schedule": [
+        {% with configset_path="configsets/geonames_sorted", configset_name="geonames_sorted" %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
+        {% endwith %}
+      ]
+    },
+    {
       "name": "relatedness",
       "description": "Indexes the whole document corpus using Solr default settings. Document ids are unique so all index operations are append only.",
       "schedule": [

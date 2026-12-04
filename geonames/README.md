@@ -40,6 +40,7 @@ Modifications from the original data:
 
 * `append-no-conflicts` (default): Indexes the whole corpus with unique document IDs, then runs a suite of search and faceting queries.
 * `append-no-conflicts-index-only`: Indexes the whole corpus with unique document IDs, no queries.
+* `append-sorted-no-conflicts`: Same as `append-no-conflicts-index-only`, on a collection whose merge policy sorts the index by `country_code_raw` and `admin1_code_raw`, both ascending. It uses the config set `geonames_sorted`, which is `geonames` plus the `SortingMergePolicyFactory` of that sort, under a name of its own so that Solr does not serve the plain config set from its cache.
 
 ### Scoring operations
 

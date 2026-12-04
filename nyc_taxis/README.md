@@ -84,7 +84,7 @@ solr-orbit run \
 |------|---------|-------------|
 | `append-no-conflicts` | ✓ | Indexes the full corpus (append-only, unique IDs) then runs all search/aggregation/sort queries. |
 | `append-no-conflicts-index-only` | | Indexes the full corpus without running any queries. Useful for measuring peak indexing throughput. |
-| `append-sorted-no-conflicts-index-only` | | Same as above, intended for use with a schema that sorts documents at index time (e.g. by `pickup_datetime`). Configure sorting in `configsets/nyc_taxis/schema.xml`. |
+| `append-sorted-no-conflicts-index-only` | | Same as above, on a collection whose merge policy sorts the index by `pickup_datetime`, descending (most recent first). It uses the config set `nyc_taxis_sorted`, which is `nyc_taxis` plus the `SortingMergePolicyFactory` of that sort, under a name of its own so that Solr does not serve the plain config set from its cache. |
 | `update` | | Indexes the corpus while deliberately re-using document IDs to simulate updates and conflicts. |
 | `search-longevity-test` | | Indexes 50 % of the corpus, optimizes, then concurrently indexes the remaining 50 % while running all search operations in parallel. |
 | `indexing-search-longevity-test` | | Indexes and queries entirely concurrently for a configurable time period. |
