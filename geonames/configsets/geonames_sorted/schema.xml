@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one or more
+  contributor license agreements. See the NOTICE file distributed with
+  this work for additional information regarding copyright ownership.
+  The ASF licenses this file to You under the Apache License, Version 2.0
+  (the "License"); you may not use this file except in compliance with
+  the License. You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Geonames workload schema for Apache Solr Orbit.
+-->
+<schema name="geonames" version="1.6">
+  <!-- Field Types -->
+
+  <!-- String: exact match, no tokenization -->
+  <fieldType name="string" class="solr.StrField" sortMissingLast="true" docValues="true" />
+
+  <!-- Boolean -->
+  <fieldType name="boolean" class="solr.BoolField" sortMissingLast="true" />
+
+  <!-- Binary -->
+  <fieldType name="binary" class="solr.BinaryField" />
+
+  <!-- Point-based numeric types (for range queries, sorting) -->
+  <fieldType name="pint" class="solr.IntPointField" docValues="true" />
+  <fieldType name="plong" class="solr.LongPointField" docValues="true" />
+  <fieldType name="pfloat" class="solr.FloatPointField" docValues="true" />
+  <fieldType name="pdouble" class="solr.DoublePointField" docValues="true" />
+  <fieldType name="pdate" class="solr.DatePointField" docValues="true" />
+
+  <!-- Text: analyzed for full-text search -->
+  <fieldType name="text_general" class="solr.TextField" positionIncrementGap="100" multiValued="true">
+    <analyzer type="index">
+      <tokenizer class="solr.StandardTokenizerFactory" />
+      <filter class="solr.StopFilterFactory" words="stopwords.txt" ignoreCase="true" />
+      <filter class="solr.LowerCaseFilterFactory" />
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer class="solr.StandardTokenizerFactory" />
+      <filter class="solr.StopFilterFactory" words="stopwords.txt" ignoreCase="true" />
+      <filter class="solr.SynonymGraphFilterFactory" expand="true" ignoreCase="true" synonyms="synonyms.txt" />
+      <filter class="solr.LowerCaseFilterFactory" />
+    </analyzer>
+  </fieldType>
+
+  <!-- Spatial: lat/lon point -->
+  <fieldType name="location_rpt" class="solr.SpatialRecursivePrefixTreeFieldType"
+             geo="true" distErrPct="0.025" maxDistErr="0.001" distanceUnits="kilometers" />
+
+  <!-- Fields -->
+  <!-- Required fields for SolrCloud -->
+  <field name="id" type="string" indexed="true" stored="true" required="true" />
+  <field name="_version_" type="plong" indexed="true" stored="false" docValues="true" />
+  <field name="_root_" type="string" indexed="true" stored="false" docValues="false" />
+  <field name="_text_" type="text_general" indexed="true" stored="false" multiValued="true" />
+
+  <!-- Workload fields -->
+  <field name="elevation" type="pint" indexed="true" stored="true" />
+  <field name="name" type="text_general" indexed="true" stored="true" />
+  <field name="name_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="geonameid" type="plong" indexed="true" stored="true" />
+  <field name="feature_class" type="text_general" indexed="true" stored="true" />
+  <field name="feature_class_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="location" type="location_rpt" indexed="true" stored="true" />
+  <field name="cc2" type="text_general" indexed="true" stored="true" />
+  <field name="cc2_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="timezone" type="text_general" indexed="true" stored="true" />
+  <field name="timezone_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="dem" type="text_general" indexed="true" stored="true" />
+  <field name="dem_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="country_code" type="text_general" indexed="true" stored="true" />
+  <field name="country_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="admin1_code" type="text_general" indexed="true" stored="true" />
+  <field name="admin1_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="admin2_code" type="text_general" indexed="true" stored="true" />
+  <field name="admin2_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="admin3_code" type="text_general" indexed="true" stored="true" />
+  <field name="admin3_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="admin4_code" type="text_general" indexed="true" stored="true" />
+  <field name="admin4_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="feature_code" type="text_general" indexed="true" stored="true" />
+  <field name="feature_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="alternatenames" type="text_general" indexed="true" stored="true" />
+  <field name="alternatenames_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="asciiname" type="text_general" indexed="true" stored="true" />
+  <field name="asciiname_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="population" type="plong" indexed="true" stored="true" />
+  <field name="location_lat" type="pdouble" indexed="false" stored="false" docValues="true" />
+  <field name="location_lon" type="pdouble" indexed="false" stored="false" docValues="true" />
+
+  <!-- Unique Key -->
+  <uniqueKey>id</uniqueKey>
+
+  <!-- Copy Fields for Multi-Field Support -->
+
+  <!-- Multi-field copyField directives for keyword (exact-match) sub-fields -->
+  <copyField source="name" dest="name_raw" />
+  <copyField source="feature_class" dest="feature_class_raw" />
+  <copyField source="cc2" dest="cc2_raw" />
+  <copyField source="timezone" dest="timezone_raw" />
+  <copyField source="dem" dest="dem_raw" />
+  <copyField source="country_code" dest="country_code_raw" />
+  <copyField source="admin1_code" dest="admin1_code_raw" />
+  <copyField source="admin2_code" dest="admin2_code_raw" />
+  <copyField source="admin3_code" dest="admin3_code_raw" />
+  <copyField source="admin4_code" dest="admin4_code_raw" />
+  <copyField source="feature_code" dest="feature_code_raw" />
+  <copyField source="alternatenames" dest="alternatenames_raw" />
+  <copyField source="asciiname" dest="asciiname_raw" />
+
+  <!-- Copy field for default search -->
+  <copyField source="*" dest="_text_" />
+</schema>

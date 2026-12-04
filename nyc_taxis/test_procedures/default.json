@@ -120,10 +120,10 @@
       "name": "append-sorted-no-conflicts-index-only",
       "description": "Indexes the whole document corpus in an index sorted by pickup_datetime field in descending order (most recent first). Document ids are unique so all index operations are append only. Sort order is configured in the Solr schema.",
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
+        {% with collection_name="nyc_taxis", configset_name="nyc_taxis_sorted" %}
         {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
         {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis" %}
+        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis_sorted", configset_name="nyc_taxis_sorted" %}
         {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
         {% endwith %}
         {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},

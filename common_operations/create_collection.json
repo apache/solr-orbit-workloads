@@ -2,6 +2,7 @@
   "operation": {
     "operation-type": "create-collection",
     "collection": "{{ collection_name }}",
+    {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}
     "configset-path": "{{ configset_path | default(collection_name) }}",
     "num-shards": {{ num_shards | default(1) }},
     "replication-factor": {{ replication_factor | default(1) }}
