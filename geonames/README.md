@@ -64,6 +64,8 @@ A cursor mark is the Base64 of the JavaBin encoding of one value per sort clause
 
 The score is the `relatedness()` value; the text of the documents is not analysed again at query time, the facet reads the indexed terms.
 
+`relatedness_sampled_selective` and `relatedness_sampled_unselective` list the same terms for the 100 best-scoring documents of the query only, as the upstream `significant_text` does under a `sampler` aggregation. Solr has no single request for that, so the `sampled-search` operation first asks for the 100 best documents and then runs the facet over exactly those, with them as the foreground too (apache/solr-orbit#192). The sample is 100 documents of the whole collection; the collection has one shard, so that is also 100 per shard as upstream counts them. For the unselective query every matching document scores the same, so which 100 are sampled follows the index layout.
+
 ### Parameters
 
 This workload allows the following parameters via `--workload-params`:
