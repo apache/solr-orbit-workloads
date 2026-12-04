@@ -219,6 +219,32 @@
     }
   },
   {
+    "name": "relatedness_sampled_selective",
+    "operation-type": "sampled-search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "sig": {
+          "type": "terms",
+          "field": "alternatenames",
+          "sort": "relatedness desc",
+          "facet": {
+            "relatedness": "relatedness($fore,$back)"
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    },
+    "sample": {
+      "query": "alternatenames:street",
+      "size": 100
+    }
+  },
+  {
     "name": "relatedness_unselective",
     "operation-type": "search",
     "body": {
@@ -238,5 +264,31 @@
         "fore": "timezone:America",
         "back": "*:*"
       }
+    }
+  },
+  {
+    "name": "relatedness_sampled_unselective",
+    "operation-type": "sampled-search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "sig": {
+          "type": "terms",
+          "field": "alternatenames",
+          "sort": "relatedness desc",
+          "facet": {
+            "relatedness": "relatedness($fore,$back)"
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    },
+    "sample": {
+      "query": "timezone:America",
+      "size": 100
     }
   }
