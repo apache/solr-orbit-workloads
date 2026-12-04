@@ -52,6 +52,10 @@ Modifications from the original data:
 
 Because they belong to the collection's configuration, the two fields and the chain apply to every operation of this workload, not only to this one.
 
+### Script score operations
+
+`painless_static`, `painless_dynamic`, `field_value_script_score` and `decay_geo_gauss_script_score` are the four Painless scripts of the upstream workload, written as the Lucene expressions that compute the same number (to within float precision, apache/solr-orbit#191). Each is registered in the collection's `solrconfig.xml` as `custom_func_<name>` and called from its operation, like `expression`: `painless_static` and `painless_dynamic` score by `abs(ln(abs(population) + 1) + lon * lat)`, `field_value_script_score` by `log10(population * 1.2 + 2)`, and `decay_geo_gauss_script_score` by the gaussian decay of the distance from `52.37,4.8951` with a scale of 500 km, written with `haversinMeters`. The operations that read `location_lat` and `location_lon` use the two fields and the update chain described above.
+
 ### Keyset operations
 
 `asc_sort_with_cursor_population` (after population 1,000,000), `desc_sort_with_cursor_geonameid` and `asc_sort_with_cursor_geonameid` (after geonameid 5,000,000) fetch the page that follows a given sort value, with a `cursorMark` set in the request.

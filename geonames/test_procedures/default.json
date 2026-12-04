@@ -33,6 +33,20 @@
           "clients": {{ expression_search_clients or search_clients | default(1) }}
         },
         {
+          "operation": "painless_static",
+          "warmup-iterations": {{ painless_static_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ painless_static_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ painless_static_target_throughput or target_throughput | default(1.5) | tojson }},
+          "clients": {{ painless_static_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "painless_dynamic",
+          "warmup-iterations": {{ painless_dynamic_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ painless_dynamic_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ painless_dynamic_target_throughput or target_throughput | default(1.5) | tojson }},
+          "clients": {{ painless_dynamic_search_clients or search_clients | default(1) }}
+        },
+        {
           "operation": "country_facet_uncached",
           "warmup-iterations": {{ country_facet_uncached_warmup_iterations or warmup_iterations | default(200) | tojson }},
           "iterations": {{ country_facet_uncached_iterations or iterations | default(100) | tojson }},
@@ -61,11 +75,25 @@
           "clients": {{ decay_geo_gauss_function_query_search_clients or search_clients | default(1) }}
         },
         {
+          "operation": "decay_geo_gauss_script_score",
+          "warmup-iterations": {{ decay_geo_gauss_script_score_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ decay_geo_gauss_script_score_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ decay_geo_gauss_script_score_target_throughput or target_throughput | default(1) | tojson }},
+          "clients": {{ decay_geo_gauss_script_score_search_clients or search_clients | default(1) }}
+        },
+        {
           "operation": "field_value_function_query",
           "warmup-iterations": {{ field_value_function_query_warmup_iterations or warmup_iterations | default(200) | tojson }},
           "iterations": {{ field_value_function_query_iterations or iterations | default(100) | tojson }},
           "target-throughput": {{ field_value_function_query_target_throughput or target_throughput | default(1.5) | tojson }},
           "clients": {{ field_value_function_query_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "field_value_script_score",
+          "warmup-iterations": {{ field_value_script_score_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ field_value_script_score_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ field_value_script_score_target_throughput or target_throughput | default(1.5) | tojson }},
+          "clients": {{ field_value_script_score_search_clients or search_clients | default(1) }}
         },
         {
           "operation": "large_terms",

@@ -89,4 +89,16 @@
   <valueSourceParser name="custom_func_expression" class="solr.ExpressionValueSourceParser">
     <str name="expression">abs(ln(abs($1) + 1) + $2 + $3)</str>
   </valueSourceParser>
+  <valueSourceParser name="custom_func_painless_static" class="solr.ExpressionValueSourceParser">
+    <str name="expression">abs(ln(abs(($1)) + 1) + ($2) * ($3))</str>
+  </valueSourceParser>
+  <valueSourceParser name="custom_func_painless_dynamic" class="solr.ExpressionValueSourceParser">
+    <str name="expression">abs(ln(abs($1) + 1) + $2 * $3)</str>
+  </valueSourceParser>
+  <valueSourceParser name="custom_func_decay_geo_gauss_script_score" class="solr.ExpressionValueSourceParser">
+    <str name="expression">exp(pow(max(0, haversinMeters(52.37, 4.8951, $1, $2) - 0.0), 2) * ln(0.1) / 250000000000.0)</str>
+  </valueSourceParser>
+  <valueSourceParser name="custom_func_field_value_script_score" class="solr.ExpressionValueSourceParser">
+    <str name="expression">log10($1 * 1.2 + 2)</str>
+  </valueSourceParser>
 </config>
