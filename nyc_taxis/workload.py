@@ -60,9 +60,9 @@ def random_dates(min_value, max_value, format_string, whole_days=False):
 # Each date source draws from the window its operation facets over, so randomized
 # queries stay inside the facet range set in operations/default.json.
 start_date = datetime.datetime(2015, 1, 1)
-# date_histogram_calendar_interval and date_histogram_fixed_interval facet over all of 2015.
+# date_range_calendar_interval and date_range_fixed_interval facet over all of 2015.
 corpus_end_date = datetime.datetime(2016, 1, 1)
-# date_histogram_facet facets over 2015-01-01 to 2015-01-22 (exclusive), i.e. the days 1 to 21.
+# date_range_facet facets over 2015-01-01 to 2015-01-22 (exclusive), i.e. the days 1 to 21.
 daily_histogram_end_date = datetime.datetime(2015, 1, 22)
 
 def total_amount_source():
@@ -84,9 +84,9 @@ def register(registry):
     # These are only used if --randomization-enabled is present. 
     registry.register_standard_value_source("range", "total_amount", total_amount_source)
     registry.register_standard_value_source("distance_amount_facet", "trip_distance", trip_distance_source)
-    registry.register_standard_value_source("date_histogram_facet", "dropoff_datetime", date_source_without_hours)
-    registry.register_standard_value_source("date_histogram_calendar_interval", "dropoff_datetime", date_source_with_hours)
-    registry.register_standard_value_source("date_histogram_calendar_interval_with_tz", "dropoff_datetime", date_source_with_hours)
-    registry.register_standard_value_source("date_histogram_fixed_interval", "dropoff_datetime", date_source_with_hours)
-    registry.register_standard_value_source("date_histogram_fixed_interval_with_tz", "dropoff_datetime", date_source_with_hours)
-    registry.register_standard_value_source("date_histogram_fixed_interval_with_metrics", "dropoff_datetime", date_source_with_hours)
+    registry.register_standard_value_source("date_range_facet", "dropoff_datetime", date_source_without_hours)
+    registry.register_standard_value_source("date_range_calendar_interval", "dropoff_datetime", date_source_with_hours)
+    registry.register_standard_value_source("date_range_calendar_interval_with_tz", "dropoff_datetime", date_source_with_hours)
+    registry.register_standard_value_source("date_range_fixed_interval", "dropoff_datetime", date_source_with_hours)
+    registry.register_standard_value_source("date_range_fixed_interval_with_tz", "dropoff_datetime", date_source_with_hours)
+    registry.register_standard_value_source("date_range_fixed_interval_with_metrics", "dropoff_datetime", date_source_with_hours)
