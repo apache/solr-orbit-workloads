@@ -43,6 +43,20 @@
     }
   },
   {
+    "name": "painless_static",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_painless_static(population,location_lon,location_lat)"
+    }
+  },
+  {
+    "name": "painless_dynamic",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_painless_dynamic(population,location_lon,location_lat)"
+    }
+  },
+  {
     "name": "country_facet_uncached",
     "operation-type": "search",
     "body": {
@@ -93,10 +107,24 @@
     }
   },
   {
+    "name": "decay_geo_gauss_script_score",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_decay_geo_gauss_script_score(location_lat,location_lon)"
+    }
+  },
+  {
     "name": "field_value_function_query",
     "operation-type": "search",
     "body": {
       "query": "{!func}log(sum(product(population,1.2),2))"
+    }
+  },
+  {
+    "name": "field_value_script_score",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_field_value_script_score(population)"
     }
   },
   {
