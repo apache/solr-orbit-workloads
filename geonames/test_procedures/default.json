@@ -5,6 +5,20 @@
       "schedule": [
         {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
         {
+          "operation": "collection-metrics",
+          "warmup-iterations": {{ collection_metrics_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ collection_metrics_iterations or iterations | default(1000) | tojson }},
+          "target-throughput": {{ collection_metrics_target_throughput or target_throughput | default(90) | tojson }},
+          "clients": {{ collection_metrics_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "node-metrics",
+          "warmup-iterations": {{ node_metrics_warmup_iterations or warmup_iterations | default(100) | tojson }},
+          "iterations": {{ node_metrics_iterations or iterations | default(1000) | tojson }},
+          "target-throughput": {{ node_metrics_target_throughput or target_throughput | default(90) | tojson }},
+          "clients": {{ node_metrics_search_clients or search_clients | default(1) }}
+        },
+        {
           "operation": "match-all",
           "warmup-iterations": {{ match_all_warmup_iterations or warmup_iterations | default(500) | tojson }},
           "iterations": {{ match_all_iterations or iterations | default(1000) | tojson }},
