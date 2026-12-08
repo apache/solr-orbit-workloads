@@ -1,0 +1,508 @@
+{
+    "name": "intra-metrics-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tsum": "sum(metrics_size)",
+        "tmin": "min(metrics_tmin)",
+        "tavg": "avg(metrics_size)",
+        "tmax": "max(metrics_size)",
+        "tstats_min": "min(metrics_size)",
+        "tstats_max": "max(metrics_size)",
+        "tstats_sum": "sum(metrics_size)",
+        "tstats_avg": "avg(metrics_size)"
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-bool-must-double-phrase",
+    "operation-type": "search",
+    "body": {
+      "query": "+(message:\"monkey monkey\") +(message:\"jackal\")"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-span-near-query",
+    "operation-type": "search",
+    "body": {
+      "query": "_query_:\"{!xmlparser}<SpanNear slop='10' inOrder='false'><SpanTerm fieldName='message'>monkey</SpanTerm><SpanTerm fieldName='message'>jackal</SpanTerm></SpanNear>\"",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-intervals-ordered-message",
+    "operation-type": "search",
+    "body": {
+      "query": "_query_:\"{!intervals df=message}{\\\"all_of\\\":{\\\"ordered\\\":true,\\\"intervals\\\":[{\\\"match\\\":{\\\"query\\\":\\\"monkey\\\"}},{\\\"match\\\":{\\\"query\\\":\\\"rabbit\\\"}}]}}\"",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-bool-must-match-message",
+    "operation-type": "search",
+    "body": {
+      "query": "+(message:monkey) +(message:rabbit)",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-bool-should-match-med",
+    "operation-type": "search",
+    "body": {
+      "query": "(message:monkey message:spirit)",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-query-string-on-message",
+    "operation-type": "search",
+    "body": {
+      "query": "(message: monkey jackal bear)",
+      "params": {
+        "df": "_text_"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-metrics-stats-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "metrics_stats_min": "min(metrics_size)",
+        "metrics_stats_max": "max(metrics_size)",
+        "metrics_stats_sum": "sum(metrics_size)",
+        "metrics_stats_avg": "avg(metrics_size)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-sum-facet-with-total-hits",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "tsum": "sum(metrics_size)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-percentiles-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "size_percentiles": "percentile(metrics_size,1,5,25,50,75,95,99)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-extended-stats-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "size_extended_count": "countvals(metrics_size)",
+        "size_extended_min": "min(metrics_size)",
+        "size_extended_max": "max(metrics_size)",
+        "size_extended_avg": "avg(metrics_size)",
+        "size_extended_sum": "sum(metrics_size)",
+        "size_extended_sumsq": "sumsq(metrics_size)",
+        "size_extended_variance": "variance(metrics_size)",
+        "size_extended_stddev": "stddev(metrics_size)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-value-count-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "count_values": "countvals(metrics_size)"
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-percentile-ranks-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "size_ranks_count": "countvals(metrics_size)",
+        "size_ranks_le_100": {
+          "type": "query",
+          "q": "metrics_size:[* TO 100]"
+        },
+        "size_ranks_le_500": {
+          "type": "query",
+          "q": "metrics_size:[* TO 500]"
+        },
+        "size_ranks_le_1000": {
+          "type": "query",
+          "q": "metrics_size:[* TO 1000]"
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-matrix-stats-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "matrix_count": "countvals(metrics_size)",
+        "matrix_sum_metrics_size": "sum(metrics_size)",
+        "matrix_sum2_metrics_size": "sum(mul(metrics_size,metrics_size))",
+        "matrix_sum3_metrics_size": "sum(mul(metrics_size,mul(metrics_size,metrics_size)))",
+        "matrix_sum4_metrics_size": "sum(mul(mul(metrics_size,metrics_size),mul(metrics_size,metrics_size)))",
+        "matrix_sum_metrics_tmin": "sum(metrics_tmin)",
+        "matrix_sum2_metrics_tmin": "sum(mul(metrics_tmin,metrics_tmin))",
+        "matrix_sum3_metrics_tmin": "sum(mul(metrics_tmin,mul(metrics_tmin,metrics_tmin)))",
+        "matrix_sum4_metrics_tmin": "sum(mul(mul(metrics_tmin,metrics_tmin),mul(metrics_tmin,metrics_tmin)))",
+        "matrix_sumprod_metrics_size_metrics_tmin": "sum(mul(metrics_size,metrics_tmin))"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-cardinality-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "agent": "hll(agent_name)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-significant-terms-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "cloud_region:us\\-east\\-1",
+      "limit": 0,
+      "facet": {
+        "significant_hosts": {
+          "type": "terms",
+          "field": "host_name",
+          "limit": 10,
+          "sort": "relatedness desc",
+          "facet": {
+            "relatedness": "relatedness($fore,$back)",
+            "avg_size": "avg(metrics_size)"
+          }
+        }
+      },
+      "params": {
+        "fore": "cloud_region:us\\-east\\-1",
+        "back": "*:*"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-terms-stats-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "by_region": {
+          "type": "terms",
+          "field": "cloud_region",
+          "limit": 5,
+          "facet": {
+            "size_stats_min": "min(metrics_size)",
+            "size_stats_max": "max(metrics_size)",
+            "size_stats_sum": "sum(metrics_size)",
+            "size_stats_avg": "avg(metrics_size)"
+          }
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-multi-terms-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "a": {
+          "type": "terms",
+          "field": "process_name",
+          "sort": "count desc",
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "cloud_region",
+              "sort": "count desc",
+              "limit": 10
+            }
+          }
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-histogram-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "a": {
+          "type": "range",
+          "field": "metrics_size",
+          "gap": 100,
+          "mincount": 1,
+          "start": 1000,
+          "end": 10000
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-filter-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "a": {
+          "type": "query",
+          "q": "cloud_region:us\\-east\\-1"
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-filters-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "a_east": {
+          "type": "query",
+          "q": "cloud_region:us\\-east\\-1"
+        },
+        "a_west": {
+          "type": "query",
+          "q": "cloud_region:us\\-west\\-2"
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-adjacency-matrix-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "a_east": {
+          "type": "query",
+          "q": "cloud_region:us\\-east\\-1"
+        },
+        "a_kernel": {
+          "type": "query",
+          "q": "process_name:kernel"
+        },
+        "a_west": {
+          "type": "query",
+          "q": "cloud_region:us\\-west\\-2"
+        },
+        "a_east&kernel": {
+          "type": "query",
+          "q": "(cloud_region:us\\-east\\-1) AND (process_name:kernel)"
+        },
+        "a_east&west": {
+          "type": "query",
+          "q": "(cloud_region:us\\-east\\-1) AND (cloud_region:us\\-west\\-2)"
+        },
+        "a_kernel&west": {
+          "type": "query",
+          "q": "(process_name:kernel) AND (cloud_region:us\\-west\\-2)"
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-global-facet-with-query",
+    "operation-type": "search",
+    "body": {
+      "query": "{!tag=q}message:monkey",
+      "facet": {
+        "filtered_avg": "avg(metrics_size)",
+        "all_docs": {
+          "type": "query",
+          "q": "*:*",
+          "domain": {
+            "excludeTags": [
+              "q",
+              "pf"
+            ]
+          },
+          "facet": {
+            "total_avg": "avg(metrics_size)"
+          }
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-global-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "{!tag=q}*:*",
+      "limit": 0,
+      "facet": {
+        "all_docs": {
+          "type": "query",
+          "q": "*:*",
+          "domain": {
+            "excludeTags": [
+              "q",
+              "pf"
+            ]
+          },
+          "facet": {
+            "total_avg": "avg(metrics_size)"
+          }
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-post-filter-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "+(message:monkey)",
+      "limit": 0,
+      "filter": [
+        "{!tag=pf}cloud_region:us\\-east\\-1"
+      ],
+      "facet": {
+        "by_region": {
+          "type": "terms",
+          "field": "cloud_region",
+          "limit": 5,
+          "facet": {
+            "avg_size": "avg(metrics_size)"
+          },
+          "domain": {
+            "excludeTags": [
+              "pf"
+            ]
+          }
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-min-score-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "+(message:monkey)",
+      "filter": [
+        "{!frange l=0.5}query($q)"
+      ],
+      "facet": {
+        "avg_size": "avg(metrics_size)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-search-after-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "+(message:monkey)",
+      "limit": 3,
+      "facet": {
+        "avg_size": "avg(metrics_size)"
+      },
+      "sort": "metrics_size desc,id desc",
+      "params": {
+        "cursorMark": "AoJ/8AQg"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "intra-span-near-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "_query_:\"{!xmlparser}<SpanNear slop='10' inOrder='false'><SpanTerm fieldName='message'>monkey</SpanTerm><SpanTerm fieldName='message'>jackal</SpanTerm></SpanNear>\"",
+      "facet": {
+        "avg_size": "avg(metrics_size)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  }

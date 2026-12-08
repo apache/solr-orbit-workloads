@@ -1,0 +1,10 @@
+# SQL operations (hand-written)
+
+`operations/sql.json` holds 44 Solr requests for the PPL queries of the original `big5` (`sql-term` is `ppl-term` there; PPL is the query language of the OpenSearch SQL plugin): Solr SQL (`/sql`) for 39 and streaming expressions (`/stream`) for 5 (`timeseries` for the date buckets, one `stats` per range for the `case` buckets). The converter leaves the PPL operations out (the original sends them to `/_plugins/_ppl`, which Solr does not have), so these are written by hand and run by the `sql` test procedure.
+
+- The node needs the `sql` module (`SOLR_MODULES=sql`); the stock image does not load it.
+- Each request is a `GET` with the statement in the query string; the runner has no form option and the workload schema wants an object body. Solr answers HTTP 200 with an `EXCEPTION` row for a refused statement, so the error rate of a run does not show it: read the rows.
+- `sql-date-histogram-hourly-agg` takes its window from `date_range_start` and `date_range_end`, like the two hourly facets of `default.json`. The default window is 2023-01-01T00:00:00Z to 2023-01-13T02:00:00Z, which holds the whole corpus (the first document is at 2023-01-01T00:00:00Z, the last at 2023-01-13T01:59:58Z); for another corpus set both parameters.
+- The names follow the original: `ppl-` becomes `sql-` and the rest is kept, so `sql-cardinality-agg-high` is `ppl-cardinality-agg-high`. The `-agg` of seven names is not renamed to `-facet` as the converter does for the other procedures, because these requests are SQL statements and streaming expressions, not facets.
+- Not here: `range-auto-date-histo` and `range-auto-date-histo-with-metrics` of the PPL set (auto_date_histogram, left out like the two in `default.json`).
+- Compared with OpenSearch 3.10 on 300,000 documents, same documents in both: 44 of 44 give the same rows (rows compared as sets; a query with `head` and no sort by row count). With the filters changed on purpose, 5 of them differ. `sql-sort-numeric-asc-with-match` and `sql-sort-numeric-desc-with-match` match no document on that sample, and the two sorts on `meta.file` sort an empty field, so those four show little.

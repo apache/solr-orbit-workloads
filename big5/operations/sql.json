@@ -1,0 +1,264 @@
+  {
+      "name": "sql-default",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+limit+10"
+  },
+  {
+      "name": "sql-term",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28log_file_path+%3D+%27%2Fvar%2Flog%2Fmessages%2Fbirdknight%27%29+limit+10"
+  },
+  {
+      "name": "sql-range",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28%60%40timestamp%60+%3E%3D+%272023-01-01T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-03T00%3A00%3A00Z%27%29+limit+10"
+  },
+  {
+      "name": "sql-asc-sort-timestamp-can-match-shortcut",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28process_name+%3D+%27kernel%27%29+order+by+%60%40timestamp%60+asc+limit+10"
+  },
+  {
+      "name": "sql-asc-sort-timestamp-no-can-match-shortcut",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28process_name+%3D+%27kernel%27%29+order+by+%60%40timestamp%60+asc+limit+10"
+  },
+  {
+      "name": "sql-asc-sort-timestamp",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+order+by+%60%40timestamp%60+asc+limit+10"
+  },
+  {
+      "name": "sql-asc-sort-with-after-timestamp",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+order+by+%60%40timestamp%60+asc+limit+10"
+  },
+  {
+      "name": "sql-composite-date-histogram-daily",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/stream?expr=timeseries%28{{collection_name | default('big5')}}%2C+q%3D%22%40timestamp%3A%5B2022-12-30T00%3A00%3A00Z+TO+2023-01-07T12%3A00%3A00Z%7D%22%2C+field%3D%22%40timestamp%22%2C+start%3D%222022-12-30T00%3A00%3A00Z%22%2C+end%3D%222023-01-08T00%3A00%3A00Z%22%2C+gap%3D%22%2B1DAY%22%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "sql-composite-terms-keyword",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+process_name%2C+cloud_region%2C+aws_cloudwatch_log_stream%2C+count%28%2A%29+as+agg_1+from+{{collection_name | default('big5')}}+where+%28%60%40timestamp%60+%3E%3D+%272023-01-02T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-02T10%3A00%3A00Z%27%29+group+by+process_name%2C+cloud_region%2C+aws_cloudwatch_log_stream+order+by+process_name+desc%2C+cloud_region+asc%2C+aws_cloudwatch_log_stream+asc+limit+10"
+  },
+  {
+      "name": "sql-composite-terms",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+process_name%2C+cloud_region%2C+count%28%2A%29+as+agg_1+from+{{collection_name | default('big5')}}+where+%28%60%40timestamp%60+%3E%3D+%272023-01-02T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-02T10%3A00%3A00Z%27%29+group+by+process_name%2C+cloud_region+order+by+process_name+desc%2C+cloud_region+asc+limit+10"
+  },
+  {
+      "name": "sql-date-histogram-hourly-agg",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/stream?expr=timeseries%28{{collection_name | default('big5')}}%2C+q%3D%22%2A%3A%2A%22%2C+field%3D%22%40timestamp%22%2C+start%3D%22{{ date_range_start | default('2023-01-01T00:00:00Z') }}%22%2C+end%3D%22{{ date_range_end | default('2023-01-13T02:00:00Z') }}%22%2C+gap%3D%22%2B1HOUR%22%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "sql-date-histogram-minute-agg",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/stream?expr=timeseries%28{{collection_name | default('big5')}}%2C+q%3D%22%40timestamp%3A%5B2023-01-01T00%3A00%3A00Z+TO+2023-01-03T00%3A00%3A00Z%7D%22%2C+field%3D%22%40timestamp%22%2C+start%3D%222023-01-01T00%3A00%3A00Z%22%2C+end%3D%222023-01-03T00%3A00%3A00Z%22%2C+gap%3D%22%2B1MINUTE%22%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "sql-desc-sort-timestamp-can-match-shortcut",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28process_name+%3D+%27kernel%27%29+order+by+%60%40timestamp%60+desc+limit+10"
+  },
+  {
+      "name": "sql-desc-sort-timestamp-no-can-match-shortcut",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28process_name+%3D+%27kernel%27%29+order+by+%60%40timestamp%60+desc+limit+10"
+  },
+  {
+      "name": "sql-desc-sort-timestamp",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+order+by+%60%40timestamp%60+desc+limit+10"
+  },
+  {
+      "name": "sql-desc-sort-with-after-timestamp",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+order+by+%60%40timestamp%60+desc+limit+10"
+  },
+  {
+      "name": "sql-keyword-in-range",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28process_name+%3D+%27kernel%27%29+and+%28%60%40timestamp%60+%3E%3D+%272023-01-01T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-03T00%3A00%3A00Z%27%29+limit+10"
+  },
+  {
+      "name": "sql-keyword-terms-low-cardinality",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+aws_cloudwatch_log_stream%2C+count%28%2A%29+as+country+from+{{collection_name | default('big5')}}+group+by+aws_cloudwatch_log_stream+order+by+country+desc+limit+50"
+  },
+  {
+      "name": "sql-keyword-terms",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+aws_cloudwatch_log_stream%2C+count%28%2A%29+as+station+from+{{collection_name | default('big5')}}+group+by+aws_cloudwatch_log_stream+order+by+station+desc+limit+500"
+  },
+  {
+      "name": "sql-multi-terms-keyword",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+process_name%2C+cloud_region%2C+count%28%2A%29+as+agg_1+from+{{collection_name | default('big5')}}+where+%28%60%40timestamp%60+%3E%3D+%272023-01-05T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-05T05%3A00%3A00Z%27%29+group+by+process_name%2C+cloud_region+order+by+agg_1+desc+limit+10"
+  },
+  {
+      "name": "sql-query-string-on-message-filtered-sorted-num",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28message+%3D+%27%28monkey+jackal+bear%29%27+and+%60%40timestamp%60+%3E%3D+%272023-01-03T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-03T10%3A00%3A00Z%27%29+order+by+%60%40timestamp%60+asc+limit+10"
+  },
+  {
+      "name": "sql-query-string-on-message-filtered",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28message+%3D+%27%28monkey+jackal+bear%29%27+and+%60%40timestamp%60+%3E%3D+%272023-01-03T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-03T10%3A00%3A00Z%27%29+limit+10"
+  },
+  {
+      "name": "sql-query-string-on-message",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28message+%3D+%27%28monkey+jackal+bear%29%27%29+limit+10"
+  },
+  {
+      "name": "sql-cardinality-agg-high",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+count%28distinct+agent_name%29+as+agg_1+from+{{collection_name | default('big5')}}+limit+10"
+  },
+  {
+      "name": "sql-cardinality-agg-high-2",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+count%28distinct+event_id%29+as+agg_1+from+{{collection_name | default('big5')}}+limit+10"
+  },
+  {
+      "name": "sql-cardinality-agg-low",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+count%28distinct+cloud_region%29+as+agg_1+from+{{collection_name | default('big5')}}+limit+10"
+  },
+  {
+      "name": "sql-range-agg-1",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/stream?expr=list%28select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B%2A+TO+-10%7D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_1%22%2C%22%22%29+as+range_bucket%29%2C+select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B-10+TO+10%7D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_2%22%2C%22%22%29+as+range_bucket%29%2C+select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B10+TO+100%7D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_3%22%2C%22%22%29+as+range_bucket%29%2C+select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B100+TO+1000%7D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_4%22%2C%22%22%29+as+range_bucket%29%2C+select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B1000+TO+2000%7D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_5%22%2C%22%22%29+as+range_bucket%29%2C+select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B2000+TO+%2A%5D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_6%22%2C%22%22%29+as+range_bucket%29%29"
+  },
+  {
+      "name": "sql-range-agg-2",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/stream?expr=list%28select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B%2A+TO+100%7D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_1%22%2C%22%22%29+as+range_bucket%29%2C+select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B100+TO+1000%7D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_2%22%2C%22%22%29+as+range_bucket%29%2C+select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B1000+TO+2000%7D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_3%22%2C%22%22%29+as+range_bucket%29%2C+select%28stats%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%5B2000+TO+%2A%5D%22%2C+count%28%2A%29%29%2C+count%28%2A%29+as+cnt%2C+if%28eq%281%2C1%29%2C%22range_4%22%2C%22%22%29+as+range_bucket%29%29"
+  },
+  {
+      "name": "sql-range-field-conjunction-big-range-big-term-query",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28process_name+%3D+%27systemd%27+and+metrics_size+%3E%3D+1000+and+metrics_size+%3C%3D+5000%29+limit+10"
+  },
+  {
+      "name": "sql-range-field-conjunction-small-range-big-term-query",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28metrics_size+%3E%3D+2000+and+metrics_size+%3C%3D+2010%29+limit+10"
+  },
+  {
+      "name": "sql-range-field-conjunction-small-range-small-term-query",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28aws_cloudwatch_log_stream+%3D+%27abaloneape%27+or+%28metrics_size+%3E%3D+2000+and+metrics_size+%3C%3D+2010%29%29+limit+10"
+  },
+  {
+      "name": "sql-range-field-disjunction-big-range-small-term-query",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28aws_cloudwatch_log_stream+%3D+%27abaloneape%27+or+%28metrics_size+%3E%3D+1000+and+metrics_size+%3C%3D+5000%29%29+limit+10"
+  },
+  {
+      "name": "sql-range-numeric",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28metrics_size+%3E%3D+2000+and+metrics_size+%3C%3D+2200%29+limit+10"
+  },
+  {
+      "name": "sql-range-with-asc-sort",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28%60%40timestamp%60+%3E%3D+%272023-01-01T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C%3D+%272023-01-13T00%3A00%3A00Z%27%29+order+by+%60%40timestamp%60+asc+limit+10"
+  },
+  {
+      "name": "sql-range-with-desc-sort",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28%60%40timestamp%60+%3E%3D+%272023-01-01T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C%3D+%272023-01-13T00%3A00%3A00Z%27%29+order+by+%60%40timestamp%60+desc+limit+10"
+  },
+  {
+      "name": "sql-scroll",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+limit+10"
+  },
+  {
+      "name": "sql-sort-keyword-can-match-shortcut",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28process_name+%3D+%27kernel%27%29+order+by+aws_cloudwatch_log_stream+asc+limit+10"
+  },
+  {
+      "name": "sql-sort-keyword-no-can-match-shortcut",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28process_name+%3D+%27kernel%27%29+order+by+aws_cloudwatch_log_stream+asc+limit+10"
+  },
+  {
+      "name": "sql-sort-numeric-asc-with-match",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28log_file_path+%3D+%27%2Fvar%2Flog%2Fmessages%2Fquartzheron%27%29+order+by+metrics_size+asc+limit+10"
+  },
+  {
+      "name": "sql-sort-numeric-asc",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+order+by+metrics_size+asc+limit+10"
+  },
+  {
+      "name": "sql-sort-numeric-desc-with-match",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+where+%28log_file_path+%3D+%27%2Fvar%2Flog%2Fmessages%2Fquartzheron%27%29+order+by+metrics_size+desc+limit+10"
+  },
+  {
+      "name": "sql-sort-numeric-desc",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+id+from+{{collection_name | default('big5')}}+order+by+metrics_size+desc+limit+10"
+  },
+  {
+      "name": "sql-terms-significant-1",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+aws_cloudwatch_log_stream%2C+process_name%2C+count%28%2A%29+as+agg_1+from+{{collection_name | default('big5')}}+where+%28%60%40timestamp%60+%3E%3D+%272023-01-01T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-03T00%3A00%3A00Z%27%29+group+by+aws_cloudwatch_log_stream%2C+process_name+limit+10"
+  },
+  {
+      "name": "sql-terms-significant-2",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=select+process_name%2C+aws_cloudwatch_log_stream%2C+count%28%2A%29+as+agg_1+from+{{collection_name | default('big5')}}+where+%28%60%40timestamp%60+%3E%3D+%272023-01-01T00%3A00%3A00Z%27+and+%60%40timestamp%60+%3C+%272023-01-03T00%3A00%3A00Z%27%29+group+by+process_name%2C+aws_cloudwatch_log_stream+limit+10"
+  }

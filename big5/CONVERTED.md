@@ -1,0 +1,246 @@
+# Workload Conversion Record
+
+This workload was automatically converted from OpenSearch Benchmark format to
+Solr Orbit format by `solrorbit.conversion.workload_converter`.
+
+## Metadata
+
+- **Source workload**: `/Volumes/mhdev/oss-repos/opensearch-benchmark-workloads/big5`
+- **Converted at**: `2026-12-08T07:40:12Z`
+- **Converter version**: solr.conversion.workload_converter v1.0
+
+## Skipped Operations
+
+- `range-auto-date-histo (auto_date_histogram)`
+- `range-auto-date-histo-with-metrics (auto_date_histogram)`
+- `grpc-index-append`
+- `grpc-match-all`
+- `grpc-term`
+- `intra-terms-top-hits-facet (not translated: aggregation type 'top_hits' (name='top_docs') has no Solr translation)`
+- `range-auto-date-histo (auto_date_histogram)`
+- `range-auto-date-histo-with-metrics (auto_date_histogram)`
+- `grpc-index-append`
+- `grpc-match-all`
+- `grpc-term`
+- `ppl-default`
+- `ppl-term`
+- `ppl-range`
+- `ppl-asc-sort-timestamp-can-match-shortcut`
+- `ppl-asc-sort-timestamp-no-can-match-shortcut`
+- `ppl-asc-sort-timestamp`
+- `ppl-asc-sort-with-after-timestamp`
+- `ppl-composite-terms-keyword`
+- `ppl-composite-terms`
+- `ppl-desc-sort-timestamp-can-match-shortcut`
+- `ppl-desc-sort-timestamp-no-can-match-shortcut`
+- `ppl-desc-sort-timestamp`
+- `ppl-desc-sort-with-after-timestamp`
+- `ppl-keyword-in-range`
+- `ppl-keyword-terms-low-cardinality`
+- `ppl-keyword-terms`
+- `ppl-multi-terms-keyword`
+- `ppl-query-string-on-message-filtered-sorted-num`
+- `ppl-query-string-on-message-filtered`
+- `ppl-query-string-on-message`
+- `ppl-cardinality-facet-high`
+- `ppl-cardinality-facet-low`
+- `ppl-range-field-conjunction-big-range-big-term-query`
+- `ppl-range-field-conjunction-small-range-big-term-query`
+- `ppl-range-field-conjunction-small-range-small-term-query`
+- `ppl-range-field-disjunction-big-range-small-term-query`
+- `ppl-range-numeric`
+- `ppl-range-with-asc-sort`
+- `ppl-range-with-desc-sort`
+- `ppl-cursor_pagination`
+- `ppl-sort-keyword-can-match-shortcut`
+- `ppl-sort-keyword-no-can-match-shortcut`
+- `ppl-sort-numeric-asc-with-match`
+- `ppl-sort-numeric-asc`
+- `ppl-sort-numeric-desc-with-match`
+- `ppl-sort-numeric-desc`
+- `ppl-terms-significant-1`
+- `ppl-terms-significant-2`
+- `ppl-composite-date-histogram-daily`
+- `ppl-date-histogram-hourly-facet`
+- `ppl-date-histogram-minute-facet`
+- `ppl-range-auto-date-histo-with-metrics`
+- `ppl-range-auto-date-histo`
+- `ppl-range-facet-1`
+- `ppl-range-facet-2`
+- `ppl-cardinality-facet-high-2`
+- `ppl-default`
+- `ppl-default`
+- `ppl-term`
+- `ppl-range`
+- `ppl-asc-sort-timestamp-can-match-shortcut`
+- `ppl-asc-sort-timestamp-no-can-match-shortcut`
+- `ppl-asc-sort-timestamp`
+- `ppl-asc-sort-with-after-timestamp`
+- `ppl-composite-terms-keyword`
+- `ppl-composite-terms`
+- `ppl-desc-sort-timestamp-can-match-shortcut`
+- `ppl-desc-sort-timestamp-no-can-match-shortcut`
+- `ppl-desc-sort-timestamp`
+- `ppl-desc-sort-with-after-timestamp`
+- `ppl-keyword-in-range`
+- `ppl-keyword-terms-low-cardinality`
+- `ppl-keyword-terms`
+- `ppl-multi-terms-keyword`
+- `ppl-query-string-on-message-filtered-sorted-num`
+- `ppl-query-string-on-message-filtered`
+- `ppl-query-string-on-message`
+- `ppl-range-field-conjunction-big-range-big-term-query`
+- `ppl-range-field-conjunction-small-range-big-term-query`
+- `ppl-range-field-conjunction-small-range-small-term-query`
+- `ppl-range-field-disjunction-big-range-small-term-query`
+- `ppl-range-numeric`
+- `ppl-range-with-asc-sort`
+- `ppl-range-with-desc-sort`
+- `ppl-sort-keyword-can-match-shortcut`
+- `ppl-sort-keyword-no-can-match-shortcut`
+- `ppl-sort-numeric-asc-with-match`
+- `ppl-sort-numeric-asc`
+- `ppl-sort-numeric-desc-with-match`
+- `ppl-sort-numeric-desc`
+- `ppl-terms-significant-1`
+- `ppl-terms-significant-2`
+- `intra-terms-top-hits-facet (not translated: aggregation type 'top_hits' (name='top_docs') has no Solr translation)`
+
+## Conversion Issues
+
+- operations/ppl.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 7 column 29 (char 175)); copied verbatim
+- test_procedures/default.json: cannot parse as JSON fragment (Cannot parse as JSON after Jinja2 substitution: Expecting ',' delimiter: line 6 column 5 (char 74)); copied verbatim
+- create-collection: OpenSearch index settings dropped, Solr does not read them
+- create-collection: OpenSearch index settings dropped, Solr does not read them
+- create-collection: OpenSearch index settings dropped, Solr does not read them
+- create-collection: OpenSearch index settings dropped, Solr does not read them
+- create-collection: OpenSearch index settings dropped, Solr does not read them
+- create-collection: OpenSearch index settings dropped, Solr does not read them
+- create-collection: OpenSearch index settings dropped, Solr does not read them
+- create-collection: OpenSearch index settings dropped, Solr does not read them
+- check_cluster_health.json: check-cluster-health reads the cluster state and does not wait for a status: a Solr collection creation has returned when it is read
+- force_merge.json: the force-merge part is an optimize alone: Solr's optimize returns when the merge is done, so the refresh and the wait for merges that follow it upstream are left out
+- index.json: the index sort it declares was not applied: only a sort named in a procedure's index settings is carried over, and every procedure here runs on an unsorted collection
+- removed task of 'grpc-index-append' in grpc_index_append.json
+- removed task of 'grpc-match-all' in grpc-schedule.json
+- removed task of 'grpc-term' in grpc-schedule.json
+- removed task of 'ppl-composite-date-histogram-daily' in ppl-schedule-histogram-only.json
+- removed task of 'ppl-date-histogram-hourly-facet' in ppl-schedule-histogram-only.json
+- removed task of 'ppl-date-histogram-minute-facet' in ppl-schedule-histogram-only.json
+- removed task of 'ppl-range-auto-date-histo-with-metrics' in ppl-schedule-histogram-only.json
+- removed task of 'ppl-range-auto-date-histo' in ppl-schedule-histogram-only.json
+- removed task of 'ppl-range-facet-1' in ppl-schedule-histogram-only.json
+- removed task of 'ppl-range-facet-2' in ppl-schedule-histogram-only.json
+- removed task of 'ppl-cardinality-facet-high-2' in ppl-schedule-histogram-only.json
+- removed task of 'ppl-default' in ppl-test-schedule.json
+- removed task of 'ppl-default' in ppl-schedule.json
+- removed task of 'ppl-term' in ppl-schedule.json
+- removed task of 'ppl-range' in ppl-schedule.json
+- removed task of 'ppl-asc-sort-timestamp-can-match-shortcut' in ppl-schedule.json
+- removed task of 'ppl-asc-sort-timestamp-no-can-match-shortcut' in ppl-schedule.json
+- removed task of 'ppl-asc-sort-timestamp' in ppl-schedule.json
+- removed task of 'ppl-asc-sort-with-after-timestamp' in ppl-schedule.json
+- removed task of 'ppl-composite-terms-keyword' in ppl-schedule.json
+- removed task of 'ppl-composite-terms' in ppl-schedule.json
+- removed task of 'ppl-desc-sort-timestamp-can-match-shortcut' in ppl-schedule.json
+- removed task of 'ppl-desc-sort-timestamp-no-can-match-shortcut' in ppl-schedule.json
+- removed task of 'ppl-desc-sort-timestamp' in ppl-schedule.json
+- removed task of 'ppl-desc-sort-with-after-timestamp' in ppl-schedule.json
+- removed task of 'ppl-keyword-in-range' in ppl-schedule.json
+- removed task of 'ppl-keyword-terms-low-cardinality' in ppl-schedule.json
+- removed task of 'ppl-keyword-terms' in ppl-schedule.json
+- removed task of 'ppl-multi-terms-keyword' in ppl-schedule.json
+- removed task of 'ppl-query-string-on-message-filtered-sorted-num' in ppl-schedule.json
+- removed task of 'ppl-query-string-on-message-filtered' in ppl-schedule.json
+- removed task of 'ppl-query-string-on-message' in ppl-schedule.json
+- removed task of 'ppl-cardinality-facet-high' in ppl-schedule.json
+- removed task of 'ppl-cardinality-facet-low' in ppl-schedule.json
+- removed task of 'ppl-range-field-conjunction-big-range-big-term-query' in ppl-schedule.json
+- removed task of 'ppl-range-field-conjunction-small-range-big-term-query' in ppl-schedule.json
+- removed task of 'ppl-range-field-conjunction-small-range-small-term-query' in ppl-schedule.json
+- removed task of 'ppl-range-field-disjunction-big-range-small-term-query' in ppl-schedule.json
+- removed task of 'ppl-range-numeric' in ppl-schedule.json
+- removed task of 'ppl-range-with-asc-sort' in ppl-schedule.json
+- removed task of 'ppl-range-with-desc-sort' in ppl-schedule.json
+- removed task of 'ppl-cursor_pagination' in ppl-schedule.json
+- removed task of 'ppl-sort-keyword-can-match-shortcut' in ppl-schedule.json
+- removed task of 'ppl-sort-keyword-no-can-match-shortcut' in ppl-schedule.json
+- removed task of 'ppl-sort-numeric-asc-with-match' in ppl-schedule.json
+- removed task of 'ppl-sort-numeric-asc' in ppl-schedule.json
+- removed task of 'ppl-sort-numeric-desc-with-match' in ppl-schedule.json
+- removed task of 'ppl-sort-numeric-desc' in ppl-schedule.json
+- removed task of 'ppl-terms-significant-1' in ppl-schedule.json
+- removed task of 'ppl-terms-significant-2' in ppl-schedule.json
+- removed task of 'range-auto-date-histo' in big5-schedule.json
+- removed task of 'range-auto-date-histo-with-metrics' in big5-schedule.json
+- removed task of 'intra-terms-top-hits-facet' in intra-segment-schedule.json
+- removed operation 'ppl-default' in ppl.json
+- removed operation 'ppl-term' in ppl.json
+- removed operation 'ppl-range' in ppl.json
+- removed operation 'ppl-asc-sort-timestamp-can-match-shortcut' in ppl.json
+- removed operation 'ppl-asc-sort-timestamp-no-can-match-shortcut' in ppl.json
+- removed operation 'ppl-asc-sort-timestamp' in ppl.json
+- removed operation 'ppl-asc-sort-with-after-timestamp' in ppl.json
+- removed operation 'ppl-composite-date-histogram-daily' in ppl.json
+- removed operation 'ppl-composite-terms-keyword' in ppl.json
+- removed operation 'ppl-composite-terms' in ppl.json
+- removed operation 'ppl-date-histogram-hourly-facet' in ppl.json
+- removed operation 'ppl-date-histogram-minute-facet' in ppl.json
+- removed operation 'ppl-desc-sort-timestamp-can-match-shortcut' in ppl.json
+- removed operation 'ppl-desc-sort-timestamp-no-can-match-shortcut' in ppl.json
+- removed operation 'ppl-desc-sort-timestamp' in ppl.json
+- removed operation 'ppl-desc-sort-with-after-timestamp' in ppl.json
+- removed operation 'ppl-keyword-in-range' in ppl.json
+- removed operation 'ppl-keyword-terms-low-cardinality' in ppl.json
+- removed operation 'ppl-keyword-terms' in ppl.json
+- removed operation 'ppl-multi-terms-keyword' in ppl.json
+- removed operation 'ppl-query-string-on-message-filtered-sorted-num' in ppl.json
+- removed operation 'ppl-query-string-on-message-filtered' in ppl.json
+- removed operation 'ppl-query-string-on-message' in ppl.json
+- removed operation 'ppl-range-auto-date-histo-with-metrics' in ppl.json
+- removed operation 'ppl-range-auto-date-histo' in ppl.json
+- removed operation 'ppl-cardinality-facet-high' in ppl.json
+- removed operation 'ppl-cardinality-facet-high-2' in ppl.json
+- removed operation 'ppl-cardinality-facet-low' in ppl.json
+- removed operation 'ppl-range-facet-1' in ppl.json
+- removed operation 'ppl-range-facet-2' in ppl.json
+- removed operation 'ppl-range-field-conjunction-big-range-big-term-query' in ppl.json
+- removed operation 'ppl-range-field-conjunction-small-range-big-term-query' in ppl.json
+- removed operation 'ppl-range-field-conjunction-small-range-small-term-query' in ppl.json
+- removed operation 'ppl-range-field-disjunction-big-range-small-term-query' in ppl.json
+- removed operation 'ppl-range-numeric' in ppl.json
+- removed operation 'ppl-range-with-asc-sort' in ppl.json
+- removed operation 'ppl-range-with-desc-sort' in ppl.json
+- removed operation 'ppl-cursor_pagination' in ppl.json
+- removed operation 'ppl-sort-keyword-can-match-shortcut' in ppl.json
+- removed operation 'ppl-sort-keyword-no-can-match-shortcut' in ppl.json
+- removed operation 'ppl-sort-numeric-asc-with-match' in ppl.json
+- removed operation 'ppl-sort-numeric-asc' in ppl.json
+- removed operation 'ppl-sort-numeric-desc-with-match' in ppl.json
+- removed operation 'ppl-sort-numeric-desc' in ppl.json
+- removed operation 'ppl-terms-significant-1' in ppl.json
+- removed operation 'ppl-terms-significant-2' in ppl.json
+- removed procedure 'grpc-big5': every task of grpc/grpc-schedule.json was left out
+- removed procedure 'ppl': every task of ppl/ppl-schedule.json was left out
+- removed procedure 'ppl-test': every task of ppl/ppl-test-schedule.json was left out
+- removed procedure 'ppl-calcite-disabled': every task of ppl/ppl-schedule.json was left out
+- removed common_operations/grpc_index_append.json: only a procedure that was left out collected it
+- removed common_operations/grpc_workload_setup.json: only a procedure that was left out collected it
+- workload_setup.json: the use_snapshot branch is left out, the corpus is always indexed (snapshots need a repository that Solr declares in the node's configuration (a backup repository), which a benchmark cannot set up; searchable snapshots have no Solr counterpart)
+- cardinality is written as hll(<field>): the facet function hll() has a fixed size (log2m 13) and takes no parameters (the stats component has its own accuracy parameter), so execution_hint is dropped; the count is exact on a one-shard collection and a HyperLogLog estimate across shards, so it differs from OpenSearch's estimate by the two methods' error once a field has many distinct values
+- cardinality is written as hll(<field>): the facet function hll() has a fixed size (log2m 13) and takes no parameters (the stats component has its own accuracy parameter); the count is exact on a one-shard collection and a HyperLogLog estimate across shards, so it differs from OpenSearch's estimate by the two methods' error once a field has many distinct values
+- extended_stats is written as eight functions (<name>_count, _min, _max, _avg, _sum, _sumsq, _variance, _stddev): the variance and the standard deviation are Solr's sample ones, which OpenSearch calls variance_sampling and std_deviation_sampling, and its default population ones and the sigma bounds are not produced
+- matrix_stats is written as raw sums (<name>_sum_<f>, _sum2_, _sum3_, _sum4_, _sumprod_<f>_<g>, _count): the reader computes the mean, variance, skewness, kurtosis, covariance and correlation from them; every document is assumed to hold every field
+- min_score is written as a filter on the query's score: the score is Solr's (BM25), not OpenSearch's, so a threshold above the lowest score of a match keeps different documents
+- percentile_ranks is written as the exact counts <name>_le_<value> and <name>_count: the rank is 100 * le / count, computed by the reader; OpenSearch's rank is a t-digest estimate, so the two differ by that estimate's error
+- percentiles is written as percentile(<field>, <percents>), an array in the order of the percents: both engines use a t-digest, and the values agree within each one's estimation error, not to the digit
+- the workload parameter index_name is renamed collection_name in the JSON and Markdown files
+
+## Notes
+
+- Search operation bodies have been translated to Solr JSON Query DSL format.
+- Configsets were auto-generated from OpenSearch mappings (review for production use).
+- Corpora (dataset files) are unchanged and shared with the source workload.
+- Operations with no Solr equivalent were skipped (listed above if any).
+
+Re-running `convert-workload` with `--force` will overwrite this directory.
