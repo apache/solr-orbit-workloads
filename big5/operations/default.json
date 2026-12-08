@@ -1,0 +1,751 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(500)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "update-handler": "update/json/docs"
+  },
+  {
+    "name": "match-all",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "term",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "body": {
+      "query": "log_file_path:\\/var\\/log\\/messages\\/birdknight"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range",
+    "operation-type": "search",
+    "body": {
+      "query": "@timestamp:[2023-01-01T00:00:00Z TO 2023-01-03T00:00:00Z}"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range-numeric",
+    "operation-type": "search",
+    "body": {
+      "query": "metrics_size:[2000 TO 2200]"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "keyword-in-range",
+    "operation-type": "search",
+    "body": {
+      "query": "+(@timestamp:[2023-01-01T00:00:00Z TO 2023-01-03T00:00:00Z}) +(process_name:kernel)"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "date_range_hourly_facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "by_hour": {
+          "type": "range",
+          "field": "@timestamp",
+          "gap": "+1HOUR",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('2023-01-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2023-01-13T02:00:00Z') }}"
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "date_range_hourly_with_filter_facet",
+    "operation-type": "search",
+    "body": {
+      "query": "process_name:systemd",
+      "limit": 0,
+      "facet": {
+        "by_hour": {
+          "type": "range",
+          "field": "@timestamp",
+          "gap": "+1HOUR",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('2023-01-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2023-01-13T02:00:00Z') }}"
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "date_range_minute_facet",
+    "operation-type": "search",
+    "body": {
+      "query": "@timestamp:[2023-01-01T00:00:00Z TO 2023-01-03T00:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "by_hour": {
+          "type": "range",
+          "field": "@timestamp",
+          "gap": "+1MINUTE",
+          "mincount": 1,
+          "start": "2023-01-01T00:00:00Z",
+          "end": "2023-01-03T00:00:00Z"
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "cursor_pagination",
+    "operation-type": "paginated-search",
+    "pages": 25,
+    "results-per-page": 1000,
+    "collection": "{{collection_name | default('big5')}}",
+    "q": "*:*",
+    "sort": "id asc"
+  },
+  {
+    "name": "desc_sort_timestamp",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "@timestamp desc"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "desc_sort_with_cursor_timestamp",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "params": {
+        "minExactCount": 1,
+        "cursorMark": "AoJww+Pxt4UDIA=="
+      },
+      "sort": "@timestamp desc,id desc"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "asc_sort_timestamp",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "@timestamp asc"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "asc_sort_with_cursor_timestamp",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "params": {
+        "minExactCount": 1,
+        "cursorMark": "AoJww+Pxt4UDIX4="
+      },
+      "sort": "@timestamp asc,id asc"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "desc_sort_timestamp_can_match_shortcut",
+    "operation-type": "search",
+    "body": {
+      "query": "process_name:kernel",
+      "sort": "@timestamp desc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "desc_sort_timestamp_no_can_match_shortcut",
+    "operation-type": "search",
+    "request-params": {
+      "pre_filter_shard_size": 100000
+    },
+    "body": {
+      "query": "process_name:kernel",
+      "sort": "@timestamp desc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "asc_sort_timestamp_can_match_shortcut",
+    "operation-type": "search",
+    "body": {
+      "query": "process_name:kernel",
+      "sort": "@timestamp asc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "asc_sort_timestamp_no_can_match_shortcut",
+    "operation-type": "search",
+    "request-params": {
+      "pre_filter_shard_size": 100000
+    },
+    "body": {
+      "query": "process_name:kernel",
+      "sort": "@timestamp asc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "sort_keyword_can_match_shortcut",
+    "operation-type": "search",
+    "body": {
+      "query": "process_name:kernel",
+      "sort": "aws_cloudwatch_log_stream asc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "sort_keyword_no_can_match_shortcut",
+    "operation-type": "search",
+    "request-params": {
+      "pre_filter_shard_size": 100000
+    },
+    "body": {
+      "query": "process_name:kernel",
+      "sort": "aws_cloudwatch_log_stream asc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "sort_numeric_desc",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "metrics_size desc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "sort_numeric_asc",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "metrics_size asc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "sort_numeric_desc_with_match",
+    "operation-type": "search",
+    "body": {
+      "query": "log_file_path:\\/var\\/log\\/messages\\/quartzheron",
+      "sort": "metrics_size desc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "sort_numeric_asc_with_match",
+    "operation-type": "search",
+    "body": {
+      "query": "log_file_path:\\/var\\/log\\/messages\\/quartzheron",
+      "sort": "metrics_size asc",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "terms-significant-1",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "body": {
+      "query": "@timestamp:[2023-01-01T00:00:00Z TO 2023-01-03T00:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "terms": {
+          "type": "terms",
+          "field": "aws_cloudwatch_log_stream",
+          "limit": 10,
+          "facet": {
+            "significant_ips": {
+              "type": "terms",
+              "field": "process_name",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "fore": "@timestamp:[2023-01-01T00:00:00Z TO 2023-01-03T00:00:00Z}",
+        "back": "*:*",
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "terms-significant-2",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "body": {
+      "query": "@timestamp:[2023-01-01T00:00:00Z TO 2023-01-03T00:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "terms": {
+          "type": "terms",
+          "field": "process_name",
+          "limit": 10,
+          "facet": {
+            "significant_ips": {
+              "type": "terms",
+              "field": "aws_cloudwatch_log_stream",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "fore": "@timestamp:[2023-01-01T00:00:00Z TO 2023-01-03T00:00:00Z}",
+        "back": "*:*",
+        "minExactCount": 1
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range_field_conjunction_big_range_big_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "+(process_name:systemd) +(metrics_size:[1000 TO 5000])"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range_field_disjunction_big_range_small_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "(aws_cloudwatch_log_stream:abaloneape metrics_size:[1000 TO 5000])"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range_field_conjunction_small_range_small_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "(aws_cloudwatch_log_stream:abaloneape metrics_size:[2000 TO 2010])"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range_field_conjunction_small_range_big_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "+(metrics_size:[2000 TO 2010])"
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range-with-metrics",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "metrics_size",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 100
+            },
+            {
+              "from": 100,
+              "to": 1000
+            },
+            {
+              "from": 1000,
+              "to": 2000
+            },
+            {
+              "from": 2000
+            }
+          ],
+          "facet": {
+            "tsum": "sum(metrics_size)",
+            "tmin": "min(metrics_tmin)",
+            "tavg": "avg(metrics_size)",
+            "tmax": "max(metrics_size)",
+            "tstats_min": "min(metrics_size)",
+            "tstats_max": "max(metrics_size)",
+            "tstats_sum": "sum(metrics_size)",
+            "tstats_avg": "avg(metrics_size)"
+          }
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range-facet-1",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "metrics_size",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 100
+            },
+            {
+              "from": 100,
+              "to": 1000
+            },
+            {
+              "from": 1000,
+              "to": 2000
+            },
+            {
+              "from": 2000
+            }
+          ]
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range-facet-2",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "metrics_size",
+          "ranges": [
+            {
+              "to": 100
+            },
+            {
+              "from": 100,
+              "to": 1000
+            },
+            {
+              "from": 1000,
+              "to": 2000
+            },
+            {
+              "from": 2000
+            }
+          ]
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "multi_terms-keyword",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "body": {
+      "query": "@timestamp:[2023-01-05T00:00:00Z TO 2023-01-05T05:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "important_terms": {
+          "type": "terms",
+          "field": "process_name",
+          "sort": "count desc",
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "cloud_region",
+              "sort": "count desc",
+              "limit": 10
+            }
+          }
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "composite-terms",
+    "operation-type": "search",
+    "body": {
+      "query": "@timestamp:[2023-01-02T00:00:00Z TO 2023-01-02T10:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "logs": {
+          "type": "terms",
+          "field": "process_name",
+          "sort": "index desc",
+          "limit": 10,
+          "facet": {
+            "cloud_region": {
+              "type": "terms",
+              "field": "cloud_region",
+              "sort": "index asc",
+              "limit": 10
+            }
+          }
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "composite_terms-keyword",
+    "operation-type": "search",
+    "body": {
+      "query": "@timestamp:[2023-01-02T00:00:00Z TO 2023-01-02T10:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "logs": {
+          "type": "terms",
+          "field": "process_name",
+          "sort": "index desc",
+          "limit": 10,
+          "facet": {
+            "cloud_region": {
+              "type": "terms",
+              "field": "cloud_region",
+              "sort": "index asc",
+              "limit": 10,
+              "facet": {
+                "cloudstream": {
+                  "type": "terms",
+                  "field": "aws_cloudwatch_log_stream",
+                  "sort": "index asc",
+                  "limit": 10
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "composite-date_range-daily",
+    "operation-type": "search",
+    "body": {
+      "query": "@timestamp:[2022-12-30T00:00:00Z TO 2023-01-07T12:00:00Z}",
+      "limit": 0,
+      "facet": {
+        "logs": {
+          "type": "range",
+          "field": "@timestamp",
+          "gap": "+1DAY",
+          "mincount": 1,
+          "start": "2022-12-30T00:00:00Z",
+          "end": "2023-01-07T12:00:00Z"
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "keyword-terms",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "aws_cloudwatch_log_stream",
+          "limit": 500
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "keyword-terms-low-cardinality",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "country": {
+          "type": "terms",
+          "field": "aws_cloudwatch_log_stream",
+          "limit": 50
+        }
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "cardinality-facet-low",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "region": "hll(cloud_region)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "cardinality-facet-high",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "agent": "hll(agent_name)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "cardinality-facet-high-2",
+    "operation-type": "search",
+    "request-timeout": 1800,
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "agent": "hll(event_id)"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "query-string-on-message",
+    "operation-type": "search",
+    "body": {
+      "query": "(message: monkey jackal bear)",
+      "params": {
+        "df": "_text_"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "query-string-on-message-filtered",
+    "operation-type": "search",
+    "body": {
+      "query": "+(@timestamp:[2023-01-03T00:00:00Z TO 2023-01-03T10:00:00Z}) +((message: monkey jackal bear))",
+      "params": {
+        "df": "_text_"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "query-string-on-message-filtered-sorted-num",
+    "operation-type": "search",
+    "body": {
+      "query": "+(@timestamp:[2023-01-03T00:00:00Z TO 2023-01-03T10:00:00Z}) +((message: monkey jackal bear))",
+      "sort": "@timestamp asc",
+      "params": {
+        "df": "_text_"
+      }
+    },
+    "collection": "{{collection_name | default('big5')}}"
+  },
+  {
+    "name": "range_with_asc_sort",
+    "operation-type": "search",
+    "body": {
+      "query": "@timestamp:[2023-01-01T00:00:00Z TO 2023-01-13T00:00:00Z]",
+      "sort": "@timestamp asc"
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  },
+  {
+    "name": "range_with_desc_sort",
+    "operation-type": "search",
+    "body": {
+      "query": "@timestamp:[2023-01-01T00:00:00Z TO 2023-01-13T00:00:00Z]",
+      "sort": "@timestamp desc"
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  },
+  {
+    "name": "field-collapsing-high-cardinality",
+    "operation-type": "search",
+    "body": {
+      "query": "message:50\\-136\\-239\\-27",
+      "params": {
+        "group": "true",
+        "group.field": "host_name"
+      }
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  },
+  {
+    "name": "field-collapsing-low-cardinality",
+    "operation-type": "search",
+    "body": {
+      "query": "message:50\\-136\\-239\\-27",
+      "params": {
+        "group": "true",
+        "group.field": "process_name"
+      }
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  }
