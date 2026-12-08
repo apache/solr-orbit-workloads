@@ -1,0 +1,9 @@
+{
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "sonested",
+      "configset-path": "configsets/sonested",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  }

@@ -1,0 +1,79 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "zoneless-date-fields": [
+      "creationDate",
+      "date"
+    ]
+  },
+  {
+    "name": "randomized-nested-queries",
+    "operation-type": "search",
+    "param-source": "nested-query-source"
+  },
+  {
+    "name": "randomized-nested-queries-with-inner-hits_default",
+    "operation-type": "search",
+    "param-source": "nested-query-source-with-inner-hits",
+    "size": 10,
+    "inner_hits_size": 3
+  },
+  {
+    "name": "randomized-nested-queries-with-inner-hits_default_big_size",
+    "operation-type": "search",
+    "param-source": "nested-query-source-with-inner-hits",
+    "size": 100,
+    "inner_hits_size": 100
+  },
+  {
+    "name": "randomized-term-queries",
+    "operation-type": "search",
+    "param-source": "term-query-source"
+  },
+  {
+    "name": "randomized-sorted-term-queries",
+    "operation-type": "search",
+    "param-source": "sorted-term-query-source"
+  },
+  {
+    "name": "match-all",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "filter": [
+        "-_nest_path_:*"
+      ]
+    }
+  },
+  {
+    "name": "nested-date-histo",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "answers": {
+          "type": "query",
+          "q": "_nest_path_:\"/answers\"",
+          "domain": {
+            "blockChildren": "*:* -_nest_path_:*"
+          },
+          "facet": {
+            "date_histo": {
+              "type": "range",
+              "field": "date",
+              "gap": "+1MONTH",
+              "mincount": 1,
+              "start": "{{ date_range_start | default('2008-07-01T00:00:00Z') }}",
+              "end": "{{ date_range_end | default('2016-04-01T00:00:00Z') }}"
+            }
+          }
+        }
+      },
+      "filter": [
+        "-_nest_path_:*"
+      ]
+    }
+  }
