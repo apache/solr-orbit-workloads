@@ -1,0 +1,124 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(500)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}}
+  },
+  {
+    "name": "index-update",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(500)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "conflicts": "{{conflicts | default('random')}}",
+    "on-conflict": "{{on_conflict | default('index')}}",
+    "conflict-probability": {{conflict_probability | default(25)}},
+    "recency": {{recency | default(0)}}
+  },
+  {
+    "name": "match-all",
+    "operation-type": "search",
+    "response-compression-enabled": false,
+    "body": {
+      "query": "*:*"
+    }
+  },
+  {
+    "name": "term",
+    "operation-type": "search",
+    "response-compression-enabled": false,
+    "body": {
+      "query": "body:physician"
+    }
+  },
+  {
+    "name": "phrase",
+    "operation-type": "search",
+    "response-compression-enabled": false,
+    "body": {
+      "query": "body:\"newspaper coverage\""
+    }
+  },
+  {
+    "name": "articles_monthly_facet_uncached",
+    "operation-type": "search",
+    "response-compression-enabled": false,
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "articles_over_time": {
+          "type": "range",
+          "field": "timestamp",
+          "gap": "+1MONTH",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('2006-02-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2016-05-01T00:00:00Z') }}"
+        }
+      }
+    }
+  },
+  {
+    "name": "articles_monthly_facet_cached",
+    "operation-type": "search",
+    "cache": true,
+    "response-compression-enabled": false,
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "articles_over_time": {
+          "type": "range",
+          "field": "timestamp",
+          "gap": "+1MONTH",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('2006-02-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2016-05-01T00:00:00Z') }}"
+        }
+      }
+    }
+  },
+  {
+    "name": "cursor_pagination",
+    "operation-type": "paginated-search",
+    "pages": 25,
+    "results-per-page": 100,
+    "response-compression-enabled": false,
+    "q": "*:*",
+    "sort": "id asc"
+  },
+  {
+    "name": "asc_sort_timestamp",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "timestamp asc"
+    },
+    "collection": "{{ collection_name | default('pmc') }}"
+  },
+  {
+    "name": "desc_sort_timestamp",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "timestamp desc"
+    },
+    "collection": "{{ collection_name | default('pmc') }}"
+  },
+  {
+    "name": "asc_sort_pmid",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "pmid asc"
+    },
+    "collection": "{{ collection_name | default('pmc') }}"
+  },
+  {
+    "name": "desc_sort_pmid",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "pmid desc"
+    },
+    "collection": "{{ collection_name | default('pmc') }}"
+  }
