@@ -74,7 +74,7 @@ What the corpus holds, for choosing the values of a query: `@timestamp` runs fro
 
 | Name | Default | Description |
 |------|---------|-------------|
-| `big5` | ✓ | Creates the collection, indexes the corpus, force-merges, then runs 46 search tasks. |
+| `big5` | ✓ | Creates the collection, indexes the corpus, force-merges, then runs 51 search tasks. |
 | `test` | | The same setup, then two tasks, `match-all` and `term`: a short run to check the setup. |
 | `sql` | | The setup, then 44 requests written as Solr SQL (`/sql`) and streaming expressions (`/stream`). Needs `SOLR_MODULES=sql`. See [SQL.md](SQL.md). |
 | `intra-segment` | | The setup, then 28 tasks that exercise a single segment: statistics, filters, span and interval queries, significant terms. See [INTRA-SEGMENT.md](INTRA-SEGMENT.md). |
@@ -85,7 +85,7 @@ The operations are defined in `operations/default.json`, `operations/intra-segme
 
 | Area | Operations | Notes |
 |------|------------|-------|
-| Text | `term`, `query-string-on-message`, `query-string-on-message-filtered`, `query-string-on-message-filtered-sorted-num` | The default field of a `query_string` is set, so that an unfielded word searches `message` |
+| Text | `term`, `query-string-on-message`, `query-string-on-message-filtered`, `query-string-on-message-filtered-sorted-num`, `high-frequency-and-count`, `high-frequency-or-count`, `prefix-count`, `wildcard-count`, `regexp-count` | The default field of a `query_string` is set, so that an unfielded word searches `message`; the last five count the documents (`size` 0, exact total) of two terms, a prefix, a wildcard and a regular expression over the terms of `message` |
 | Sorting | `desc_sort_timestamp`, `asc_sort_timestamp`, `sort_numeric_*`, `sort_keyword_*`, `*_with_cursor_timestamp`, `cursor_pagination` | A `search_after` is a `cursorMark` that holds the instant in milliseconds; the sort has the `id` as its tie-break |
 | Date histogram | `date_range_hourly_facet`, `date_range_hourly_with_filter_facet`, `date_range_minute_facet`, `composite-date_range-daily` | The hourly window is `date_range_start` to `date_range_end`, 2023-01-01T00:00:00Z to 2023-01-13T02:00:00Z, the whole corpus (290 buckets) |
 | Range | `range`, `range-numeric`, `range_field_*`, `range-facet-1`, `range-facet-2`, `range-with-metrics` | The values of five of them are changed, see [VALUES.md](VALUES.md) |

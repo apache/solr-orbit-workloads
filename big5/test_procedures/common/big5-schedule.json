@@ -168,6 +168,41 @@
     "clients": {{ search_clients | default(1) }}
   },
   {
+    "operation": "high-frequency-and-count",
+    "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(2) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "high-frequency-or-count",
+    "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(2) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "prefix-count",
+    "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(2) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "wildcard-count",
+    "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(2) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "regexp-count",
+    "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(2) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
     "operation": "query-string-on-message-filtered",
     "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
     "iterations": {{ test_iterations | default(100) | tojson }},
@@ -251,6 +286,7 @@
     "target-throughput": {{ target_throughput | default(2) | tojson }},
     "clients": {{ search_clients | default(1) }}
   },
+  
   {
     "operation": "range-with-metrics",
     "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
@@ -258,6 +294,7 @@
     "target-throughput": {{ target_throughput | default(2) | tojson }},
     "clients": {{ search_clients | default(1) }}
   },
+  
   {
     "operation": "range-facet-1",
     "warmup-iterations": {{ warmup_iterations | default(200) | tojson }},
