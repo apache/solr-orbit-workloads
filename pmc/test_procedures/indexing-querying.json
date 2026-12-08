@@ -1,0 +1,99 @@
+{
+  "name": "indexing-querying",
+  "description": "Indexes half the data for NYC Taxis, then concurrently queries Solr while indexing again.",
+  "default": false,
+  "schedule": [
+    
+    {
+      "operation": {"operation-type": "delete-collection", "collection": "pmc", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
+    },
+    {
+      "operation": {
+        "operation-type": "create-collection",
+        "collection": "pmc",
+        {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"configset-path": "{{ configset_path | default('configsets/pmc') }}",
+        "num-shards": {{ num_shards | default(1) }},
+        "replication-factor": {{ replication_factor | default(1) }}
+      }
+    },
+    {"name": "check-cluster-health", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=CLUSTERSTATUS&wt=json"}},
+    {
+      "name": "initial-index-append",
+      "operation": {
+        "operation-type": "bulk-index",
+        "bulk-size": {{bulk_size | default(500)}},
+        "ingest-percentage": 50
+      },
+      "warmup-time-period": 30,
+      "clients": {{bulk_indexing_clients | default(8)}},
+      "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+    },
+    {
+      "name": "commit-after-index",
+      "operation": {"operation-type": "commit", "collection": "pmc"}
+    },
+    {
+      "operation": {"operation-type": "optimize"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+    },
+    
+    
+    {
+      "parallel": {
+        "tasks": [
+          {
+            "name": "concurrent-index-append",
+            "operation": {
+              "operation-type": "bulk-index",
+              "bulk-size": {{bulk_size | default(500)}},
+              "ingest-percentage": 50
+            },
+            "clients": {{bulk_indexing_clients | default(8)}},
+            "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+          },
+          {
+            "operation": "match-all",
+            "warmup-iterations": 500,
+            "iterations": 200,
+            "target-throughput": {{ default_target_throughput or target_throughput | default(20) | tojson }},
+            "clients": {{ default_search_clients or search_clients | default(1) }}
+          },
+          {
+            "operation": "term",
+            "warmup-iterations": 500,
+            "iterations": 200,
+            "target-throughput": {{ term_target_throughput or target_throughput | default(20) | tojson }},
+            "clients": {{ term_search_clients or search_clients | default(1) }}
+          },
+          {
+            "operation": "phrase",
+            "warmup-iterations": 500,
+            "iterations": 200,
+            "target-throughput": {{ phrase_target_throughput or target_throughput | default(20) | tojson }},
+            "clients": {{ phrase_search_clients or search_clients | default(1) }}
+          },
+          {
+            "operation": "articles_monthly_facet_uncached",
+            "warmup-iterations": 500,
+            "iterations": 200,
+            "target-throughput": {{ articles_monthly_facet_uncached_target_throughput or target_throughput | default(20) | tojson }},
+            "clients": {{ articles_monthly_facet_uncached_search_clients or search_clients | default(1) }}
+          },
+          {
+            "operation": "articles_monthly_facet_cached",
+            "warmup-iterations": 500,
+            "iterations": 200,
+            "target-throughput": {{ articles_monthly_facet_cached_target_throughput or target_throughput | default(20) | tojson }},
+            "clients": {{ articles_monthly_facet_cached_search_clients or search_clients | default(1) }}
+          },
+          {
+            "operation": "cursor_pagination",
+            "warmup-iterations": 50,
+            "iterations": 100,
+            "target-throughput": {{ cursor_pagination_target_throughput or target_throughput | default(0.5) | tojson }},
+            "clients": {{ cursor_pagination_search_clients or search_clients | default(1) }}
+          }
+        ]
+      }
+    }
+  ]
+}
