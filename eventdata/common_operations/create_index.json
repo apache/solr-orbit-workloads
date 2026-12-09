@@ -1,0 +1,9 @@
+{
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "eventdata",
+      "configset-path": "configsets/eventdata",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  }
