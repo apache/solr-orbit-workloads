@@ -1,0 +1,467 @@
+{
+    "name": "intra-cardinality-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "unique_clients": "hll(clientip)"
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-cardinality-facet-with-total-hits",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "unique_clients": "hll(clientip)"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-multi-cardinality-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "clientip_cardinality": "hll(clientip)",
+        "status_cardinality": "hll(status)",
+        "size_cardinality": "hll(size)"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-span-near-query",
+    "operation-type": "search",
+    "body": {
+      "query": "_query_:\"{!xmlparser}<SpanNear slop='10' inOrder='false'><SpanTerm fieldName='request'>images</SpanTerm><SpanTerm fieldName='request'>french</SpanTerm></SpanNear>\""
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-intervals-ordered-query",
+    "operation-type": "search",
+    "body": {
+      "query": "_query_:\"{!intervals df=request}{\\\"all_of\\\":{\\\"ordered\\\":true,\\\"intervals\\\":[{\\\"match\\\":{\\\"query\\\":\\\"french\\\"}},{\\\"match\\\":{\\\"query\\\":\\\"images\\\"}}]}}\""
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-bool-must-double-phrase",
+    "operation-type": "search",
+    "body": {
+      "query": "+(request:\"french images\") +(request:\"HTTP\")"
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-bool-must-match",
+    "operation-type": "search",
+    "body": {
+      "query": "+(request:french) +(request:images)"
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-bool-should-match",
+    "operation-type": "search",
+    "body": {
+      "query": "(clientip:129.0.0.0 clientip:10.0.0.1)",
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-query-string",
+    "operation-type": "search",
+    "body": {
+      "query": "(request: french images GET)",
+      "params": {
+        "df": "_text_"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-stats-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "size_stats_min": "min(size)",
+        "size_stats_max": "max(size)",
+        "size_stats_sum": "sum(size)",
+        "size_stats_avg": "avg(size)"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-sum-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "size_stats": "sum(size)"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-percentiles-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "size_percentiles": "percentile(size,1,5,25,50,75,95,99)"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-extended-stats-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "size_extended_count": "countvals(size)",
+        "size_extended_min": "min(size)",
+        "size_extended_max": "max(size)",
+        "size_extended_avg": "avg(size)",
+        "size_extended_sum": "sum(size)",
+        "size_extended_sumsq": "sumsq(size)",
+        "size_extended_variance": "variance(size)",
+        "size_extended_stddev": "stddev(size)"
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-multi-metrics-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "tsum": "sum(size)",
+        "tmin": "min(size)",
+        "tavg": "avg(size)",
+        "tmax": "max(size)",
+        "tstats_min": "min(size)",
+        "tstats_max": "max(size)",
+        "tstats_sum": "sum(size)",
+        "tstats_avg": "avg(size)"
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-value-count-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "count_values": "countvals(size)"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-percentile-ranks-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "size_ranks_count": "countvals(size)",
+        "size_ranks_le_100": {
+          "type": "query",
+          "q": "size:[* TO 100]"
+        },
+        "size_ranks_le_500": {
+          "type": "query",
+          "q": "size:[* TO 500]"
+        },
+        "size_ranks_le_1000": {
+          "type": "query",
+          "q": "size:[* TO 1000]"
+        }
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-matrix-stats-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "matrix_count": "countvals(size)",
+        "matrix_sum_size": "sum(size)",
+        "matrix_sum2_size": "sum(mul(size,size))",
+        "matrix_sum3_size": "sum(mul(size,mul(size,size)))",
+        "matrix_sum4_size": "sum(mul(mul(size,size),mul(size,size)))",
+        "matrix_sum_status": "sum(status)",
+        "matrix_sum2_status": "sum(mul(status,status))",
+        "matrix_sum3_status": "sum(mul(status,mul(status,status)))",
+        "matrix_sum4_status": "sum(mul(mul(status,status),mul(status,status)))",
+        "matrix_sumprod_size_status": "sum(mul(size,status))"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-terms-significant-terms-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "by_status": {
+          "type": "terms",
+          "field": "status",
+          "limit": 5,
+          "facet": {
+            "significant_ips": {
+              "type": "terms",
+              "field": "clientip",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-significant-terms-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "significant_status": {
+          "type": "terms",
+          "field": "status",
+          "limit": 5,
+          "sort": "relatedness desc",
+          "facet": {
+            "relatedness": "relatedness($fore,$back)"
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    },
+    "collection": "logs-181998"
+  },
+  {
+    "name": "intra-match-significant-terms-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "request:french",
+      "facet": {
+        "significant_status": {
+          "type": "terms",
+          "field": "status",
+          "limit": 5,
+          "sort": "relatedness desc",
+          "facet": {
+            "relatedness": "relatedness($fore,$back)"
+          }
+        }
+      },
+      "params": {
+        "fore": "request:french",
+        "back": "*:*"
+      }
+    },
+    "collection": "logs-181998"
+  },
+  {
+    "name": "intra-multi-terms-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "a": {
+          "type": "terms",
+          "field": "status",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "clientip",
+              "sort": "count desc",
+              "refine": true,
+              "limit": 10
+            }
+          }
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-histogram-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "a": {
+          "type": "range",
+          "field": "size",
+          "gap": 100,
+          "mincount": 1,
+          "start": 0,
+          "end": 2891900
+        }
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-filter-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "a": {
+          "type": "query",
+          "q": "status:200"
+        }
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-filters-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "a_ok": {
+          "type": "query",
+          "q": "status:200"
+        },
+        "a_error": {
+          "type": "query",
+          "q": "status:500"
+        }
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-adjacency-matrix-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "a_large": {
+          "type": "query",
+          "q": "size:[1000 TO *]"
+        },
+        "a_not_found": {
+          "type": "query",
+          "q": "status:404"
+        },
+        "a_ok": {
+          "type": "query",
+          "q": "status:200"
+        },
+        "a_large&not_found": {
+          "type": "query",
+          "q": "(size:[1000 TO *]) AND (status:404)"
+        },
+        "a_large&ok": {
+          "type": "query",
+          "q": "(size:[1000 TO *]) AND (status:200)"
+        },
+        "a_not_found&ok": {
+          "type": "query",
+          "q": "(status:404) AND (status:200)"
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-global-facet-with-query",
+    "operation-type": "search",
+    "body": {
+      "query": "{!tag=q}request:french",
+      "facet": {
+        "filtered_avg": "avg(size)",
+        "all_docs": {
+          "type": "query",
+          "q": "*:*",
+          "domain": {
+            "excludeTags": [
+              "q",
+              "pf"
+            ]
+          },
+          "facet": {
+            "total_avg": "avg(size)"
+          }
+        }
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  },
+  {
+    "name": "intra-global-facet",
+    "operation-type": "search",
+    "body": {
+      "query": "{!tag=q}*:*",
+      "facet": {
+        "all_docs": {
+          "type": "query",
+          "q": "*:*",
+          "domain": {
+            "excludeTags": [
+              "q",
+              "pf"
+            ]
+          },
+          "facet": {
+            "total_avg": "avg(size)"
+          }
+        }
+      },
+      "params": {
+        "minExactCount": 1
+      }
+    },
+    "collection": "logs-181998,logs-191998,logs-201998,logs-211998,logs-221998,logs-231998,logs-241998"
+  }

@@ -1,0 +1,191 @@
+{
+    "operation": "intra-cardinality-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-cardinality-facet-with-total-hits",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-multi-cardinality-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-span-near-query",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.2) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-intervals-ordered-query",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.2) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-bool-must-double-phrase",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-bool-must-match",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-bool-should-match",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-query-string",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-stats-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-sum-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-percentiles-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-extended-stats-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-multi-metrics-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-value-count-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-percentile-ranks-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-matrix-stats-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  
+  
+  {
+    "operation": "intra-terms-significant-terms-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-significant-terms-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-match-significant-terms-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-multi-terms-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-histogram-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-filter-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-filters-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-adjacency-matrix-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-global-facet-with-query",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "intra-global-facet",
+    "warmup-iterations": {{ warmup_iterations | default(100) | tojson }},
+    "iterations": {{ test_iterations | default(100) | tojson }},
+    "target-throughput": {{ target_throughput | default(0.5) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  }
