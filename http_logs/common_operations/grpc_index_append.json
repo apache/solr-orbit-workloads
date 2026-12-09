@@ -1,0 +1,29 @@
+
+  {
+    "name": "commit-after-index-logs-181998",
+    "operation": {"operation-type": "commit", "collection": "logs-181998"}
+  },
+{
+    "name": "commit-after-index-logs-191998",
+    "operation": {"operation-type": "commit", "collection": "logs-191998"}
+  },
+{
+    "name": "commit-after-index-logs-201998",
+    "operation": {"operation-type": "commit", "collection": "logs-201998"}
+  },
+{
+    "name": "commit-after-index-logs-211998",
+    "operation": {"operation-type": "commit", "collection": "logs-211998"}
+  },
+{
+    "name": "commit-after-index-logs-221998",
+    "operation": {"operation-type": "commit", "collection": "logs-221998"}
+  },
+{
+    "name": "commit-after-index-logs-231998",
+    "operation": {"operation-type": "commit", "collection": "logs-231998"}
+  },
+{
+    "name": "commit-after-index-logs-241998",
+    "operation": {"operation-type": "commit", "collection": "logs-241998"}
+  }

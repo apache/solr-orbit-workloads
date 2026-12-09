@@ -1,0 +1,35 @@
+{"name": "optimize-logs-181998", "operation": {
+    "operation-type": "optimize", "collection": "logs-181998"{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-logs-191998", "operation": {
+    "operation-type": "optimize", "collection": "logs-191998"{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-logs-201998", "operation": {
+    "operation-type": "optimize", "collection": "logs-201998"{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-logs-211998", "operation": {
+    "operation-type": "optimize", "collection": "logs-211998"{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-logs-221998", "operation": {
+    "operation-type": "optimize", "collection": "logs-221998"{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-logs-231998", "operation": {
+    "operation-type": "optimize", "collection": "logs-231998"{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-logs-241998", "operation": {
+    "operation-type": "optimize", "collection": "logs-241998"{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+}

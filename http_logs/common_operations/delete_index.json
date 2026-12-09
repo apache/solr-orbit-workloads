@@ -1,0 +1,63 @@
+{
+    "name": "delete-collection-logs-181998",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "logs-181998",
+      {% if configset_suffix is defined %}"configset": "logs-181998{{ configset_suffix }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-logs-191998",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "logs-191998",
+      {% if configset_suffix is defined %}"configset": "logs-191998{{ configset_suffix }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-logs-201998",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "logs-201998",
+      {% if configset_suffix is defined %}"configset": "logs-201998{{ configset_suffix }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-logs-211998",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "logs-211998",
+      {% if configset_suffix is defined %}"configset": "logs-211998{{ configset_suffix }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-logs-221998",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "logs-221998",
+      {% if configset_suffix is defined %}"configset": "logs-221998{{ configset_suffix }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-logs-231998",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "logs-231998",
+      {% if configset_suffix is defined %}"configset": "logs-231998{{ configset_suffix }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-logs-241998",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "logs-241998",
+      {% if configset_suffix is defined %}"configset": "logs-241998{{ configset_suffix }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  }

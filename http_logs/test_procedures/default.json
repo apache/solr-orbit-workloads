@@ -1,0 +1,613 @@
+    {
+      "name": "append-no-conflicts",
+      "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only. After that a couple of queries are run.",
+      "default": true,
+      "schedule": [
+        {% with default_index_settings={}, collection_name="logs-*" %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {
+          "operation": "match-all",
+          "warmup-iterations": {{ match_all_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ match_all_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ default_target_throughput or target_throughput | default(8) | tojson }},
+          "clients": {{ default_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "term",
+          "operation": "term",
+          "warmup-iterations": {{ term_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ term_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ term_target_throughput or target_throughput | default(50) | tojson }},
+          "clients": {{ term_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "range",
+          "warmup-iterations": {{ range_warmup_iterations or warmup_iterations | default(100) | tojson }},
+          "iterations": {{ range_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ range_target_throughput or target_throughput | default(1) | tojson }},
+          "clients": {{ range_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "status-200s-in-range",
+          "operation": "200s-in-range",
+          "warmup-iterations": {{ status_200s_in_range_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ status_200s_in_range_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ status_200s_in_range_target_throughput or target_throughput | default(33) | tojson }},
+          "clients": {{ status_200s_in_range_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "status-400s-in-range",
+          "operation": "400s-in-range",
+          "warmup-iterations": {{ status_400s_in_range_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ status_400s_in_range_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ status_400s_in_range_target_throughput or target_throughput | default(50) | tojson }},
+          "clients": {{ status_400s_in_range_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "hourly_facet",
+          "warmup-iterations": {{ hourly_facet_warmup_iterations or warmup_iterations | default(50) | tojson }},
+          "iterations": {{ hourly_facet_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ hourly_facet_target_throughput or target_throughput | default(0.2) | tojson }},
+          "clients": {{ hourly_facet_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "hourly_facet_with_filter",
+          "warmup-iterations": {{ hourly_facet_with_filter_warmup_iterations or warmup_iterations | default(50) | tojson }},
+          "iterations": {{ hourly_facet_with_filter_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ hourly_facet_with_filter_target_throughput or target_throughput | default(0.2) | tojson }},
+          "clients": {{ hourly_facet_with_filter_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "hourly_facet_with_filter_and_metrics",
+          "warmup-iterations": {{ hourly_facet_with_filter_and_metrics_warmup_iterations or warmup_iterations | default(50) | tojson }},
+          "iterations": {{ hourly_facet_with_filter_and_metrics_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ hourly_facet_with_filter_and_metrics_target_throughput or target_throughput | default(0.2) | tojson }},
+          "clients": {{ hourly_facet_with_filter_and_metrics_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "multi_term_facet",
+          "warmup-iterations": {{ multi_term_facet_warmup_iterations or warmup_iterations | default(50) | tojson }},
+          "iterations": {{ multi_term_facet_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ multi_term_facet_target_throughput or target_throughput | default(0.2) | tojson }},
+          "clients": {{ multi_term_facet_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "cursor_pagination",
+          "warmup-iterations": 100,
+          "iterations": 200,
+          "target-throughput": 1
+        },
+        {
+          "operation": "desc_sort_size",
+          "warmup-iterations": {{ desc_sort_size_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ desc_sort_size_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_size_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ desc_sort_size_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "asc_sort_size",
+          "warmup-iterations": {{ asc_sort_size_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ asc_sort_size_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_size_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ asc_sort_size_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "desc_sort_timestamp",
+          "warmup-iterations": {{ desc_sort_timestamp_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ desc_sort_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ desc_sort_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "asc_sort_timestamp",
+          "warmup-iterations": {{ asc_sort_timestamp_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ asc_sort_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ asc_sort_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "desc_sort_with_cursor_timestamp",
+          "warmup-iterations": {{ desc_sort_with_cursor_timestamp_warmup_iterations or warmup_iterations | default(10) | tojson }},
+          "iterations": {{ desc_sort_with_cursor_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_with_cursor_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ desc_sort_with_cursor_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "asc_sort_with_cursor_timestamp",
+          "warmup-iterations": {{ asc_sort_with_cursor_timestamp_warmup_iterations or warmup_iterations | default(10) | tojson }},
+          "iterations": {{ asc_sort_with_cursor_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_with_cursor_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ asc_sort_with_cursor_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "force-merge-1-seg-logs-181998",
+          "operation": {"operation-type": "optimize", "collection": "logs-181998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-191998",
+          "operation": {"operation-type": "optimize", "collection": "logs-191998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-201998",
+          "operation": {"operation-type": "optimize", "collection": "logs-201998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-211998",
+          "operation": {"operation-type": "optimize", "collection": "logs-211998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-221998",
+          "operation": {"operation-type": "optimize", "collection": "logs-221998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-231998",
+          "operation": {"operation-type": "optimize", "collection": "logs-231998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-241998",
+          "operation": {"operation-type": "optimize", "collection": "logs-241998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+        {
+          "name": "commit-after-force-merge-1-seg-logs-181998",
+          "operation": {"operation-type": "commit", "collection": "logs-181998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-191998",
+          "operation": {"operation-type": "commit", "collection": "logs-191998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-201998",
+          "operation": {"operation-type": "commit", "collection": "logs-201998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-211998",
+          "operation": {"operation-type": "commit", "collection": "logs-211998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-221998",
+          "operation": {"operation-type": "commit", "collection": "logs-221998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-231998",
+          "operation": {"operation-type": "commit", "collection": "logs-231998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-241998",
+          "operation": {"operation-type": "commit", "collection": "logs-241998"}
+        },
+        {
+          "name": "wait-until-merges-1-seg-finish-logs-181998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-181998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-191998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-191998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-201998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-201998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-211998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-211998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-221998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-221998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-231998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-231998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-241998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-241998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+        {
+          "name": "desc-sort-timestamp-after-force-merge-1-seg",
+          "operation": "desc_sort_timestamp",
+          "warmup-iterations": {{ desc_sort_timestamp_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ desc_sort_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_timestamp_target_throughput or target_throughput | default(2) | tojson }},
+          "clients": {{ desc_sort_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "asc-sort-timestamp-after-force-merge-1-seg",
+          "operation": "asc_sort_timestamp",
+          "warmup-iterations": {{ asc_sort_timestamp_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ asc_sort_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_timestamp_target_throughput or target_throughput | default(2) | tojson }},
+          "clients": {{ asc_sort_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "desc-sort-with-after-timestamp-after-force-merge-1-seg",
+          "operation": "desc_sort_with_cursor_timestamp",
+          "warmup-iterations": {{ desc_sort_with_cursor_timestamp_warmup_iterations or warmup_iterations | default(10) | tojson }},
+          "iterations": {{ desc_sort_with_cursor_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_with_cursor_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ desc_sort_with_cursor_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "asc-sort-with-after-timestamp-after-force-merge-1-seg",
+          "operation": "asc_sort_with_cursor_timestamp",
+          "warmup-iterations": {{ asc_sort_with_cursor_timestamp_warmup_iterations or warmup_iterations | default(10) | tojson }},
+          "iterations": {{ asc_sort_with_cursor_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_with_cursor_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ asc_sort_with_cursor_timestamp_search_clients or search_clients | default(1) }}
+        }
+      ]
+    },
+    {
+      "name": "append-no-conflicts-original",
+      "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only. After that a couple of queries are run.",
+      "schedule": [
+        {% with default_index_settings={}, collection_name="logs-*" %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {
+          "operation": "match-all",
+          "warmup-iterations": {{ match_all_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ match_all_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ default_target_throughput or target_throughput | default(8) | tojson }},
+          "clients": {{ default_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "term",
+          "operation": "term",
+          "warmup-iterations": {{ term_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ term_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ term_target_throughput or target_throughput | default(50) | tojson }},
+          "clients": {{ term_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "range",
+          "warmup-iterations": {{ range_warmup_iterations or warmup_iterations | default(100) | tojson }},
+          "iterations": {{ range_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ range_target_throughput or target_throughput | default(1) | tojson }},
+          "clients": {{ range_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "status-200s-in-range",
+          "operation": "200s-in-range",
+          "warmup-iterations": {{ status_200s_in_range_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ status_200s_in_range_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ status_200s_in_range_target_throughput or target_throughput | default(33) | tojson }},
+          "clients": {{ status_200s_in_range_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "status-400s-in-range",
+          "operation": "400s-in-range",
+          "warmup-iterations": {{ status_400s_in_range_warmup_iterations or warmup_iterations | default(500) | tojson }},
+          "iterations": {{ status_400s_in_range_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ status_400s_in_range_target_throughput or target_throughput | default(50) | tojson }},
+          "clients": {{ status_400s_in_range_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "hourly_facet",
+          "warmup-iterations": {{ hourly_facet_warmup_iterations or warmup_iterations | default(50) | tojson }},
+          "iterations": {{ hourly_facet_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ hourly_facet_target_throughput or target_throughput | default(0.2) | tojson }},
+          "clients": {{ hourly_facet_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "cursor_pagination",
+          "warmup-iterations": 100,
+          "iterations": 200,
+          "target-throughput": 1
+        },
+        {
+          "operation": "desc_sort_size",
+          "warmup-iterations": {{ desc_sort_size_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ desc_sort_size_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_size_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ desc_sort_size_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "asc_sort_size",
+          "warmup-iterations": {{ asc_sort_size_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ asc_sort_size_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_size_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ asc_sort_size_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "desc_sort_timestamp",
+          "warmup-iterations": {{ desc_sort_timestamp_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ desc_sort_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ desc_sort_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "asc_sort_timestamp",
+          "warmup-iterations": {{ asc_sort_timestamp_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ asc_sort_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ asc_sort_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "desc_sort_with_cursor_timestamp",
+          "warmup-iterations": {{ desc_sort_with_cursor_timestamp_warmup_iterations or warmup_iterations | default(10) | tojson }},
+          "iterations": {{ desc_sort_with_cursor_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_with_cursor_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ desc_sort_with_cursor_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "asc_sort_with_cursor_timestamp",
+          "warmup-iterations": {{ asc_sort_with_cursor_timestamp_warmup_iterations or warmup_iterations | default(10) | tojson }},
+          "iterations": {{ asc_sort_with_cursor_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_with_cursor_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ asc_sort_with_cursor_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "force-merge-1-seg-logs-181998",
+          "operation": {"operation-type": "optimize", "collection": "logs-181998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-191998",
+          "operation": {"operation-type": "optimize", "collection": "logs-191998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-201998",
+          "operation": {"operation-type": "optimize", "collection": "logs-201998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-211998",
+          "operation": {"operation-type": "optimize", "collection": "logs-211998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-221998",
+          "operation": {"operation-type": "optimize", "collection": "logs-221998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-231998",
+          "operation": {"operation-type": "optimize", "collection": "logs-231998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+{
+          "name": "force-merge-1-seg-logs-241998",
+          "operation": {"operation-type": "optimize", "collection": "logs-241998"{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+        {
+          "name": "commit-after-force-merge-1-seg-logs-181998",
+          "operation": {"operation-type": "commit", "collection": "logs-181998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-191998",
+          "operation": {"operation-type": "commit", "collection": "logs-191998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-201998",
+          "operation": {"operation-type": "commit", "collection": "logs-201998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-211998",
+          "operation": {"operation-type": "commit", "collection": "logs-211998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-221998",
+          "operation": {"operation-type": "commit", "collection": "logs-221998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-231998",
+          "operation": {"operation-type": "commit", "collection": "logs-231998"}
+        },
+{
+          "name": "commit-after-force-merge-1-seg-logs-241998",
+          "operation": {"operation-type": "commit", "collection": "logs-241998"}
+        },
+        {
+          "name": "wait-until-merges-1-seg-finish-logs-181998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-181998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-191998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-191998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-201998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-201998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-211998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-211998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-221998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-221998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-231998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-231998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-merges-1-seg-finish-logs-241998",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "logs-241998",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+        {
+          "name": "desc-sort-timestamp-after-force-merge-1-seg",
+          "operation": "desc_sort_timestamp",
+          "warmup-iterations": {{ desc_sort_timestamp_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ desc_sort_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_timestamp_target_throughput or target_throughput | default(2) | tojson }},
+          "clients": {{ desc_sort_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "asc-sort-timestamp-after-force-merge-1-seg",
+          "operation": "asc_sort_timestamp",
+          "warmup-iterations": {{ asc_sort_timestamp_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ asc_sort_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_timestamp_target_throughput or target_throughput | default(2) | tojson }},
+          "clients": {{ asc_sort_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "desc-sort-with-after-timestamp-after-force-merge-1-seg",
+          "operation": "desc_sort_with_cursor_timestamp",
+          "warmup-iterations": {{ desc_sort_with_cursor_timestamp_warmup_iterations or warmup_iterations | default(10) | tojson }},
+          "iterations": {{ desc_sort_with_cursor_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ desc_sort_with_cursor_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ desc_sort_with_cursor_timestamp_search_clients or search_clients | default(1) }}
+        },
+        {
+          "name": "asc-sort-with-after-timestamp-after-force-merge-1-seg",
+          "operation": "asc_sort_with_cursor_timestamp",
+          "warmup-iterations": {{ asc_sort_with_cursor_timestamp_warmup_iterations or warmup_iterations | default(10) | tojson }},
+          "iterations": {{ asc_sort_with_cursor_timestamp_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ asc_sort_with_cursor_timestamp_target_throughput or target_throughput | default(0.5) | tojson }},
+          "clients": {{ asc_sort_with_cursor_timestamp_search_clients or search_clients | default(1) }}
+        }
+      ]
+    },
+    {
+      "name": "append-no-conflicts-index-only",
+      "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only.",
+      "schedule": [
+        {% with default_index_settings={}, collection_name="logs-*" %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
+        {% endwith %}
+      ]
+    },
+    
+    {
+      "name": "append-sorted-no-conflicts",
+      "description": "Indexes the whole document corpus in an index sorted by timestamp field in descending order (most recent first) and using a setup that will lead to a larger indexing throughput than the default settings. Document ids are unique so all index operations are append only.",
+      "schedule": [
+        {% with default_index_settings={
+              "index.sort.field": "@timestamp",
+              "index.sort.order": "desc"
+        }, collection_name="logs-*", configset_suffix="_sorted" %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
+        {% endwith %}
+      ]
+    },
+    
+    {
+      "name": "update",
+      "schedule": [
+        {{ benchmark.collect(parts="../common_operations/delete_index.json") }},
+        {% with default_index_settings={
+          "index.number_of_shards": number_of_shards | default(1),
+          "index.number_of_replicas": number_of_replicas | default(0),
+          "index.store.type": store_type | default('fs')
+        }, collection_name="logs-*" %}
+        {{ benchmark.collect(parts="../common_operations/create_index.json") }},
+        {% endwith %}
+        {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
+        {
+          "operation": "update",
+          "warmup-time-period": 240,
+          "clients": {{bulk_indexing_clients | default(8)}},
+          "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+        },
+        {
+          "name": "commit-after-index-logs-181998",
+          "operation": {"operation-type": "commit", "collection": "logs-181998"}
+        },
+{
+          "name": "commit-after-index-logs-191998",
+          "operation": {"operation-type": "commit", "collection": "logs-191998"}
+        },
+{
+          "name": "commit-after-index-logs-201998",
+          "operation": {"operation-type": "commit", "collection": "logs-201998"}
+        },
+{
+          "name": "commit-after-index-logs-211998",
+          "operation": {"operation-type": "commit", "collection": "logs-211998"}
+        },
+{
+          "name": "commit-after-index-logs-221998",
+          "operation": {"operation-type": "commit", "collection": "logs-221998"}
+        },
+{
+          "name": "commit-after-index-logs-231998",
+          "operation": {"operation-type": "commit", "collection": "logs-231998"}
+        },
+{
+          "name": "commit-after-index-logs-241998",
+          "operation": {"operation-type": "commit", "collection": "logs-241998"}
+        },
+        {{ benchmark.collect(parts="../common_operations/force_merge.json") }}
+      ]
+    },
+    
+    
+    {
+      "name": "intra-segment",
+      "description": "Runs search queries for testing intra-segment search",
+      "default": false,
+      "schedule": [
+        {% with default_index_settings={}, collection_name="logs-*" %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {{ benchmark.collect(parts="intra_segment/intra-segment-schedule.json") }}
+      ]
+    }
