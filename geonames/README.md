@@ -88,8 +88,7 @@ This workload allows the following parameters via `--workload-params`:
 
 #### Optimize
 
-* `max_segments` (default: `1`): Target number of segments after force-merge (optimize).
-* `optimize_timeout` (default: `600`): Timeout in seconds for the optimize operation.
+* `max_segments`: The number of segments to optimize down to; when it is not set, Solr decides.
 
 #### Search
 

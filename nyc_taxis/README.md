@@ -148,8 +148,7 @@ solr-orbit run --workload=nyc_taxis \
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `max_segments` | `1` | Target segment count for the post-index optimize step |
-| `optimize_timeout` | `600` | Timeout in seconds for the optimize operation |
+| `max_segments` | unset | The number of segments that the optimize step after indexing leaves; when it is not set, Solr decides |
 
 ### Search parameters
 
