@@ -1,0 +1,8 @@
+{
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "eventdata",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  }

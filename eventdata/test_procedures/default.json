@@ -1,0 +1,100 @@
+{
+      "name": "append-no-conflicts",
+      "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only.",
+      "default": true,
+      "schedule": [
+        {% with default_index_settings={}, collection_name="eventdata" %}
+          {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
+        {% endwith %}
+      ]
+    },
+    {
+      "name": "transform",
+      "description": "Indexes the whole document corpus using Solr default settings and run transforms to pivot data by terms, date and geo tiles.",
+      "default": false,
+      "schedule": [
+        {% with default_index_settings={}, collection_name="eventdata" %}
+          {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {
+          "name": "delete-transform-group-by-terms",
+          "operation": {
+            "operation-type": "delete-collection",
+            "collection": "transform-group-by-terms",
+            "delete-configset": false,
+            "ignore-missing": true
+          }
+        },
+        {
+          "name": "create-transform-group-by-terms",
+          "operation": {
+            "operation-type": "create-collection",
+            "collection": "transform-group-by-terms",
+            "configset": "_default"
+          }
+        },
+        {
+          "name": "start-transform-group-by-terms",
+          "operation": {
+            "operation-type": "streaming-expression",
+            "collection": "eventdata",
+            "expression": "update(transform-group-by-terms,batchSize={{max_page_search_size | default(500)}},select(rollup(select(search(eventdata,q=\"*:*\",qt=\"/export\",fl=\"useragent_name,useragent_os_name,geoip_country_name,response,bytes,clientip\",sort=\"useragent_name asc,useragent_os_name asc,geoip_country_name asc\"),useragent_name,useragent_os_name,geoip_country_name,bytes,clientip,if(eq(response,200),1,0) as filter_0,if(eq(response,206),1,0) as filter_1,if(eq(response,301),1,0) as filter_2,if(eq(response,302),1,0) as filter_3,if(eq(response,304),1,0) as filter_4,if(eq(response,404),1,0) as filter_5,if(eq(response,405),1,0) as filter_6,if(eq(response,412),1,0) as filter_7,if(eq(response,499),1,0) as filter_8),over=\"useragent_name,useragent_os_name,geoip_country_name\",count(useragent_name),sum(filter_0),sum(filter_1),sum(filter_2),sum(filter_3),sum(filter_4),sum(filter_5),sum(filter_6),sum(filter_7),sum(filter_8),avg(bytes),max(bytes),min(bytes),countDist(clientip)),useragent_name as browser_s,useragent_os_name as os_s,geoip_country_name as country_name_s,count(useragent_name) as count_l,round(sum(filter_0)) as 200_l,round(sum(filter_1)) as 206_l,round(sum(filter_2)) as 301_l,round(sum(filter_3)) as 302_l,round(sum(filter_4)) as 304_l,round(sum(filter_5)) as 404_l,round(sum(filter_6)) as 405_l,round(sum(filter_7)) as 412_l,round(sum(filter_8)) as 499_l,avg(bytes) as bytes.avg_d,max(bytes) as bytes.max_d,min(bytes) as bytes.min_d,countDist(clientip) as clientip.dc_l))",
+            "request-timeout": {{ transform_timeout | default(1800) | tojson }}
+          }
+        },
+        
+        {
+          "name": "delete-transform-group-by-geo-tile",
+          "operation": {
+            "operation-type": "delete-collection",
+            "collection": "transform-group-by-geo-tile",
+            "delete-configset": false,
+            "ignore-missing": true
+          }
+        },
+        {
+          "name": "create-transform-group-by-geo-tile",
+          "operation": {
+            "operation-type": "create-collection",
+            "collection": "transform-group-by-geo-tile",
+            "configset": "_default"
+          }
+        },
+        {
+          "name": "start-transform-group-by-geo-tile",
+          "operation": {
+            "operation-type": "streaming-expression",
+            "collection": "eventdata",
+            "expression": "update(transform-group-by-geo-tile,batchSize={{max_page_search_size | default(500)}},select(hashRollup(select(select(search(eventdata,q=\"*:*\",qt=\"/export\",fl=\"id,geoip_location,response,clientip,useragent_name,useragent_os_name,bytes,@timestamp\",sort=\"id asc\",includeStoredFields=\"true\"),@timestamp,clientip,useragent_name,useragent_os_name,bytes,double(valueAt(split(geoip_location,\",\"),0)) as tile_lat,double(valueAt(split(geoip_location,\",\"),1)) as tile_lon,if(eq(response,200),1,0) as filter_0,if(eq(response,404),1,0) as filter_1),@timestamp,clientip,useragent_name,useragent_os_name,bytes,filter_0,filter_1,concat(\"15\",round(if(gt(round(floor(mult(div(add(tile_lon,180),360),32768))),32767),32767,if(lt(round(floor(mult(div(add(tile_lon,180),360),32768))),0),0,round(floor(mult(div(add(tile_lon,180),360),32768)))))),round(if(gt(round(floor(mult(div(sub(1,div(log(add(tan(mult(if(gt(tile_lat,85.0511287798),85.0511287798,if(lt(tile_lat,-85.0511287798),-85.0511287798,tile_lat)),0.017453292519943295)),div(1,cos(mult(if(gt(tile_lat,85.0511287798),85.0511287798,if(lt(tile_lat,-85.0511287798),-85.0511287798,tile_lat)),0.017453292519943295))))),3.141592653589793)),2),32768))),32767),32767,if(lt(round(floor(mult(div(sub(1,div(log(add(tan(mult(if(gt(tile_lat,85.0511287798),85.0511287798,if(lt(tile_lat,-85.0511287798),-85.0511287798,tile_lat)),0.017453292519943295)),div(1,cos(mult(if(gt(tile_lat,85.0511287798),85.0511287798,if(lt(tile_lat,-85.0511287798),-85.0511287798,tile_lat)),0.017453292519943295))))),3.141592653589793)),2),32768))),0),0,round(floor(mult(div(sub(1,div(log(add(tan(mult(if(gt(tile_lat,85.0511287798),85.0511287798,if(lt(tile_lat,-85.0511287798),-85.0511287798,tile_lat)),0.017453292519943295)),div(1,cos(mult(if(gt(tile_lat,85.0511287798),85.0511287798,if(lt(tile_lat,-85.0511287798),-85.0511287798,tile_lat)),0.017453292519943295))))),3.141592653589793)),2),32768)))))),delim=\"/\") as tile),over=\"tile\",sum(filter_0),sum(filter_1),count(@timestamp),countDist(clientip),countDist(useragent_name),countDist(useragent_os_name),avg(bytes),max(bytes)),tile as tile_s,round(sum(filter_0)) as 200_l,round(sum(filter_1)) as 404_l,count(@timestamp) as count_l,countDist(clientip) as clients_dc_l,countDist(useragent_name) as browser_dc_l,countDist(useragent_os_name) as os_dc_l,avg(bytes) as bytes.avg_d,max(bytes) as bytes.max_d))",
+            "request-timeout": {{ transform_timeout | default(1800) | tojson }}
+          }
+        },
+        
+        {
+          "name": "delete-transform-group-by-minute",
+          "operation": {
+            "operation-type": "delete-collection",
+            "collection": "transform-group-by-minute",
+            "delete-configset": false,
+            "ignore-missing": true
+          }
+        },
+        {
+          "name": "create-transform-group-by-minute",
+          "operation": {
+            "operation-type": "create-collection",
+            "collection": "transform-group-by-minute",
+            "configset": "_default"
+          }
+        },
+        {
+          "name": "start-transform-group-by-minute",
+          "operation": {
+            "operation-type": "streaming-expression",
+            "collection": "eventdata",
+            "expression": "update(transform-group-by-minute,batchSize={{max_page_search_size | default(500)}},select(rollup(select(search(eventdata,q=\"*:*\",qt=\"/export\",fl=\"response,clientip,useragent_name,useragent_os_name,bytes,@timestamp\",sort=\"@timestamp asc\"),@timestamp,clientip,useragent_name,useragent_os_name,bytes,mult(floor(div(epoch(@timestamp),60000)),60000) as date,if(eq(response,200),1,0) as filter_0,if(eq(response,404),1,0) as filter_1),over=\"date\",sum(filter_0),sum(filter_1),count(@timestamp),countDist(clientip),countDist(useragent_name),countDist(useragent_os_name),avg(bytes),max(bytes)),date as date_l,round(sum(filter_0)) as 200_l,round(sum(filter_1)) as 404_l,count(@timestamp) as count_l,countDist(clientip) as clients_dc_l,countDist(useragent_name) as browser_dc_l,countDist(useragent_os_name) as os_dc_l,avg(bytes) as bytes.avg_d,max(bytes) as bytes.max_d))",
+            "request-timeout": {{ transform_timeout | default(1800) | tojson }}
+          }
+        }
+      ]
+    }
