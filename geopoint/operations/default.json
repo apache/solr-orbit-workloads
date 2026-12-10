@@ -1,0 +1,56 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "geo-point-fields": [
+      "location"
+    ]
+  },
+  {
+    "name": "index-update",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "conflicts": "{{conflicts | default('random')}}",
+    "on-conflict": "{{on_conflict | default('index')}}",
+    "conflict-probability": {{conflict_probability | default(25)}},
+    "recency": {{recency | default(0)}},
+    "geo-point-fields": [
+      "location"
+    ]
+  },
+  {
+    "name": "polygon",
+    "operation-type": "search",
+    "body": {
+      "query": "{!field f=location}Intersects(POLYGON((-0.1 49,5 48,15 49,14 60,-0.1 61,-0.1 49))) distErrPct=0"
+    }
+  },
+  {
+    "name": "bbox",
+    "operation-type": "search",
+    "body": {
+      "query": "location_ll:[48,-0.1 TO 61,15]"
+    }
+  },
+  {
+    "name": "distance",
+    "operation-type": "search",
+    "body": {
+      "query": "{!geofilt sfield=location_ll pt=55,7 d=200}"
+    }
+  },
+  {
+    "name": "distanceRange",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "facet": {
+        "geo_distance_range_agg_200.0-400.0": {
+          "type": "query",
+          "q": "{!frange l=200 u=400 incl=true incu=false}geodist(location_ll,55,7)"
+        }
+      }
+    }
+  }
