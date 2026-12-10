@@ -1,0 +1,1154 @@
+{
+    "name": "index",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "update-handler": "update/json/docs",
+    "zoneless-date-fields": [
+      "date"
+    ],
+    "geo-point-fields": [
+      "location"
+    ]
+  },
+  {
+    "name": "range_field_big_range",
+    "operation-type": "search",
+    "body": {
+      "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+    }
+  },
+  {
+    "name": "range_field_small_range",
+    "operation-type": "search",
+    "body": {
+      "query": "(TRANGE_gte:[* TO -10] AND TRANGE_lte:[-20 TO *])"
+    }
+  },
+  {
+    "name": "range_field_conjunction_big_range_small_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "+(station_country_code:JA) +((TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *]))"
+    }
+  },
+  {
+    "name": "range_field_conjunction_small_range_small_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "+(station_country_code:JA) +((TRANGE_gte:[* TO -10] AND TRANGE_lte:[-20 TO *]))"
+    }
+  },
+  {
+    "name": "range_field_conjunction_small_range_big_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "+(station_country_code:US) +((TRANGE_gte:[* TO -10] AND TRANGE_lte:[-20 TO *]))"
+    }
+  },
+  {
+    "name": "range_field_conjunction_big_range_big_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "+(station_country_code:US) +((TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *]))"
+    }
+  },
+  {
+    "name": "range_field_disjunction_small_range_small_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA (TRANGE_gte:[* TO -10] AND TRANGE_lte:[-20 TO *]))"
+    }
+  },
+  {
+    "name": "range_field_disjunction_big_range_small_term_query",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA (TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *]))"
+    }
+  },
+  {
+    "name": "max_temp",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "max_temp": "max(TMAX)"
+      }
+    }
+  },
+  {
+    "name": "last_max_temp_top_hits",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 1,
+      "sort": "date desc",
+      "fields": "id,date,TMAX"
+    }
+  },
+  {
+    "name": "last_max_temp_top_metrics",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 1,
+      "sort": "date desc",
+      "fields": "id,date,TMAX"
+    }
+  },
+  {
+    "name": "max_temp_per_station_10",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 10,
+          "facet": {
+            "max_temp": "max(TMAX)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_max_temp_per_station_top_hits_10",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 10,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "id",
+              "method": "dvhash",
+              "limit": 1,
+              "sort": {
+                "d": "desc"
+              },
+              "facet": {
+                "d": "max(date)",
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_max_temp_per_station_top_metrics_10",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 10,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "date",
+              "limit": 1,
+              "sort": "index desc",
+              "facet": {
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_min_and_max_temp_per_station_top_metrics_10",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 10,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "date",
+              "limit": 1,
+              "sort": "index desc",
+              "facet": {
+                "TMIN": "max(TMIN)",
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_five_max_temp_per_station_top_metrics_10",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 10,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "date",
+              "limit": 5,
+              "sort": "index desc",
+              "facet": {
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "max_temp_per_station_10_depth_first",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 10,
+          "facet": {
+            "max_temp": "max(TMAX)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_max_temp_per_station_top_hits_10_depth_first",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 10,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "id",
+              "method": "dvhash",
+              "limit": 1,
+              "sort": {
+                "d": "desc"
+              },
+              "facet": {
+                "d": "max(date)",
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_max_temp_per_station_top_metrics_10_depth_first",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 10,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "date",
+              "limit": 1,
+              "sort": "index desc",
+              "facet": {
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "max_temp_per_station_5000",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 5000,
+          "facet": {
+            "max_temp": "max(TMAX)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_max_temp_per_station_top_hits_5000",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 5000,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "id",
+              "method": "dvhash",
+              "limit": 1,
+              "sort": {
+                "d": "desc"
+              },
+              "facet": {
+                "d": "max(date)",
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_max_temp_per_station_top_hits_5000_via_source",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 5000,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "id",
+              "method": "dvhash",
+              "limit": 1,
+              "sort": {
+                "d": "desc"
+              },
+              "facet": {
+                "d": "max(date)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_max_temp_per_station_top_metrics_5000",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 5000,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "date",
+              "limit": 1,
+              "sort": "index desc",
+              "facet": {
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_min_and_max_temp_per_station_top_metrics_5000",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 5000,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "date",
+              "limit": 1,
+              "sort": "index desc",
+              "facet": {
+                "TMIN": "max(TMIN)",
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_five_max_temp_per_station_top_metrics_5000",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 5000,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "date",
+              "limit": 5,
+              "sort": "index desc",
+              "facet": {
+                "TMAX": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "last_country_code_per_station_top_metrics_5000",
+    "operation-type": "search",
+    "body": {
+      "query": "station_elevation:{1000 TO *]",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 5000,
+          "facet": {
+            "last_temp": {
+              "type": "terms",
+              "field": "date",
+              "limit": 1,
+              "sort": "index desc",
+              "facet": {
+                "station_country_code": "max(station_country_code)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "keyword-terms",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 500
+        }
+      }
+    }
+  },
+  {
+    "name": "keyword-terms-low-cardinality",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "country": {
+          "type": "terms",
+          "field": "station_country",
+          "limit": 200
+        }
+      }
+    }
+  },
+  {
+    "name": "keyword-terms-min",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 500,
+          "facet": {
+            "tmin": "min(TMIN)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "keyword-terms-low-cardinality-min",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "country": {
+          "type": "terms",
+          "field": "station_country",
+          "limit": 200,
+          "facet": {
+            "tmin": "min(TMIN)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "keyword-terms-numeric-terms",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 500,
+          "facet": {
+            "date": {
+              "type": "terms",
+              "field": "date",
+              "limit": 1,
+              "facet": {
+                "max": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "numeric-terms-numeric-terms",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tmax": {
+          "type": "terms",
+          "field": "TMAX",
+          "limit": 100,
+          "facet": {
+            "tavg": {
+              "type": "terms",
+              "field": "TAVG"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "date-histo-entire-range",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+2000DAY",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}"
+        }
+      }
+    }
+  },
+  {
+    "name": "date-histo-numeric-terms",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "tavg": {
+              "type": "terms",
+              "field": "TAVG"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "date-histo-string-terms-via-map",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "country": {
+              "type": "terms",
+              "field": "station_country",
+              "method": "dvhash"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "date-histo-string-terms-via-global-ords",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "country": {
+              "type": "terms",
+              "field": "station_country",
+              "method": "dv"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "date-histo-string-terms-via-default-strategy",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "country": {
+              "type": "terms",
+              "field": "station_country"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "date-histo-string-significant-terms-via-map",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "country": {
+              "type": "terms",
+              "field": "station_country",
+              "method": "dvhash",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    }
+  },
+  {
+    "name": "date-histo-string-significant-terms-via-global-ords",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "country": {
+              "type": "terms",
+              "field": "station_country",
+              "method": "dv",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    }
+  },
+  {
+    "name": "date-histo-string-significant-terms-via-default-strategy",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "country": {
+              "type": "terms",
+              "field": "station_country",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    }
+  },
+  {
+    "name": "date-histo-histo",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "tavg": {
+              "type": "range",
+              "field": "TAVG",
+              "gap": 10,
+              "mincount": 1,
+              "start": "{{ TAVG_histogram_start | default('-100') }}",
+              "end": "{{ TAVG_histogram_end | default('2730') }}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "date-histo-geohash-grid",
+    "operation-type": "search",
+    "body": {
+      "query": "station_location_ll:[0,-135 TO 90,-90]",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "location": {
+              "type": "heatmap",
+              "field": "station_location",
+              "gridLevel": 2,
+              "format": "ints2D"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "date-histo-geotile-grid",
+    "operation-type": "search",
+    "body": {
+      "query": "station_location_ll:[0,-135 TO 90,-90]",
+      "limit": 0,
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+7DAYS",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "location_2/0/0": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(-180,-90.000000001,85.0511287798,66.5132604441))"
+            },
+            "location_2/0/1": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(-180,-90.000000001,66.5132604431,1e-09))"
+            },
+            "location_2/0/2": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(-180,-90.000000001,0,-66.5132604421))"
+            },
+            "location_2/0/3": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(-180,-90.000000001,-66.5132604431,-85.0511287798))"
+            },
+            "location_2/1/0": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(-90,-1e-09,85.0511287798,66.5132604441))"
+            },
+            "location_2/1/1": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(-90,-1e-09,66.5132604431,1e-09))"
+            },
+            "location_2/1/2": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(-90,-1e-09,0,-66.5132604421))"
+            },
+            "location_2/1/3": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(-90,-1e-09,-66.5132604431,-85.0511287798))"
+            },
+            "location_2/2/0": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(0,89.999999999,85.0511287798,66.5132604441))"
+            },
+            "location_2/2/1": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(0,89.999999999,66.5132604431,1e-09))"
+            },
+            "location_2/2/2": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(0,89.999999999,0,-66.5132604421))"
+            },
+            "location_2/2/3": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(0,89.999999999,-66.5132604431,-85.0511287798))"
+            },
+            "location_2/3/0": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(90,180,85.0511287798,66.5132604441))"
+            },
+            "location_2/3/1": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(90,180,66.5132604431,1e-09))"
+            },
+            "location_2/3/2": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(90,180,0,-66.5132604421))"
+            },
+            "location_2/3/3": {
+              "type": "query",
+              "q": "{!field f=station_location_ll}Intersects(ENVELOPE(90,180,-66.5132604431,-85.0511287798))"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "range-aggregation",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "TMAX",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 0
+            },
+            {
+              "from": 0,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 20
+            },
+            {
+              "from": 20,
+              "to": 30
+            },
+            {
+              "from": 30
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "range-numeric-significant-terms",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "TMAX",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 0
+            },
+            {
+              "from": 0,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 20
+            },
+            {
+              "from": 20,
+              "to": 30
+            },
+            {
+              "from": 30
+            }
+          ],
+          "facet": {
+            "date": {
+              "type": "terms",
+              "field": "date",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    }
+  },
+  {
+    "name": "range-date-histo",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "TMAX",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 0
+            },
+            {
+              "from": 0,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 20
+            },
+            {
+              "from": 20,
+              "to": 30
+            },
+            {
+              "from": 30
+            }
+          ],
+          "facet": {
+            "date": {
+              "type": "range",
+              "field": "date",
+              "gap": "+7DAYS",
+              "mincount": 1,
+              "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+              "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "range-date-histo-with-metrics",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "TMAX",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 0
+            },
+            {
+              "from": 0,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 20
+            },
+            {
+              "from": 20,
+              "to": 30
+            },
+            {
+              "from": 30
+            }
+          ],
+          "facet": {
+            "date": {
+              "type": "range",
+              "field": "date",
+              "gap": "+7DAYS",
+              "mincount": 1,
+              "start": "{{ date_range_start | default('1997-05-19T00:00:00Z') }}",
+              "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+              "facet": {
+                "tmin": "min(TMIN)",
+                "tavg": "avg(TAVG)",
+                "tmax": "max(TMAX)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "asc_sort_awnd",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "AWND asc"
+    }
+  },
+  {
+    "name": "desc_sort_awnd",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "sort": "AWND desc"
+    }
+  }
