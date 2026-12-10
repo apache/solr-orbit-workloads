@@ -49,6 +49,7 @@ This workload allows the following parameters to be specified using `--workload-
 * `num_shards` (default: 1) and `replication_factor` (default: 1): Shards and replicas of the `eventdata` collection.
 * `error_level` (default: "non-fatal"): Available for bulk operations only to specify ignore-response-error-level.
 * `max_page_search_size` (default: 500): Documents in one batch that a pivot of the `transform` procedure writes to its summary collection.
+* `transform_timeout` (default: 1800): Seconds a pivot of the `transform` procedure may run before the benchmark gives up on it.
 
 ### Transform
 
@@ -62,7 +63,7 @@ The fields of a summary document carry the type in their name (`browser_s`, `cou
 
 Distinct counts are exact (`countDist`), not estimated.
 
-Each pivot reads the whole collection, so the time of the `transform` procedure grows with the number of documents. On one million documents on a single node with a 1 GB heap the three expressions took 4.2 s, 3.5 s and 29.3 s; on the 20,000,000 of the whole corpus the terms pivot took 132.6 s and the minute pivot 66.7 s. The geo-tile pivot took about 37 minutes there. A node stops an expression after `distribUpdateSoTimeout` (600 s by default, in `solr.xml` or `-DdistribUpdateSoTimeout=<ms>`), so raise it before running that pivot on the whole corpus, and give the task a `request-timeout` longer than the expected time.
+Each pivot reads the whole collection, so the time of the `transform` procedure grows with the number of documents. On one million documents on a single node with a 1 GB heap the three expressions took 4.2 s, 3.5 s and 29.3 s; on the 20,000,000 of the whole corpus the terms pivot took 132.6 s and the minute pivot 66.7 s. The geo-tile pivot took about 37 minutes there. A node stops an expression after `distribUpdateSoTimeout` (600 s by default, in `solr.xml` or `-DdistribUpdateSoTimeout=<ms>`), so raise it before running that pivot on the whole corpus, and set `transform_timeout` above the expected time.
 
 ### License
 
