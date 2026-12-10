@@ -40,6 +40,7 @@ Modifications from the original data:
 
 * `append-no-conflicts` (default): Indexes the whole corpus with unique document IDs, then runs a suite of search and faceting queries.
 * `append-no-conflicts-index-only`: Indexes the whole corpus with unique document IDs, no queries.
+* `append-sorted-no-conflicts`: Same as `append-no-conflicts-index-only`, on a collection whose merge policy sorts the index by `country_code_raw` and `admin1_code_raw`, both ascending. It uses the config set `geonames_sorted`, which is `geonames` plus the `SortingMergePolicyFactory` of that sort, under a name of its own so that Solr does not serve the plain config set from its cache.
 
 ### Scoring operations
 
@@ -87,8 +88,8 @@ This workload allows the following parameters via `--workload-params`:
 
 #### Optimize
 
-* `max_segments` (default: `1`): Target number of segments after force-merge (optimize).
-* `optimize_timeout` (default: `600`): Timeout in seconds for the optimize operation.
+* `max_segments`: The number of segments to optimize down to; when it is not set, Solr decides.
+* `optimize_timeout` (default: `600`): Seconds the optimize operation may take before the benchmark gives up on it.
 
 #### Search
 

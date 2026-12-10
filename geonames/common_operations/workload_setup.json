@@ -1,7 +1,7 @@
 {% with collection_name="geonames" %}
 {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
 {% endwith %}
-{% with collection_name="geonames", configset_path="configsets/geonames" %}
+{% with collection_name="geonames", configset_path=configset_path | default("configsets/geonames") %}
 {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
 {% endwith %}
 {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
