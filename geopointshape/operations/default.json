@@ -1,0 +1,30 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}}
+  },
+  {
+    "name": "index-update",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "conflicts": "random",
+    "on-conflict": "{{on_conflict | default('index')}}",
+    "conflict-probability": {{conflict_probability | default(25)}},
+    "recency": {{recency | default(0)}}
+  },
+  {
+    "name": "polygon",
+    "operation-type": "search",
+    "body": {
+      "query": "{!field f=location}Intersects(POLYGON((-0.1 49,5 48,15 49,14 60,-0.1 61,-0.1 49))) distErrPct=0"
+    }
+  },
+  {
+    "name": "bbox",
+    "operation-type": "search",
+    "body": {
+      "query": "{!field f=location}Intersects(ENVELOPE(-0.1,15,61,48)) distErrPct=0"
+    }
+  }
