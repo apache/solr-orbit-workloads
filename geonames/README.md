@@ -89,6 +89,7 @@ This workload allows the following parameters via `--workload-params`:
 #### Optimize
 
 * `max_segments`: The number of segments to optimize down to; when it is not set, Solr decides.
+* `optimize_timeout` (default: `600`): Seconds the optimize operation may take before the benchmark gives up on it.
 
 #### Search
 

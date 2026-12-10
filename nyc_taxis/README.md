@@ -149,6 +149,7 @@ solr-orbit run --workload=nyc_taxis \
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `max_segments` | unset | The number of segments that the optimize step after indexing leaves; when it is not set, Solr decides |
+| `optimize_timeout` | `600` | Seconds the optimize step may take before the benchmark gives up on it |
 
 ### Search parameters
 
