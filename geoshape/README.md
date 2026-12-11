@@ -1,5 +1,7 @@
 # geoshape workload
 
+> **The corpus is not hosted.** The data is OpenStreetMap, licensed under the [Open Database License](http://wiki.openstreetmap.org/wiki/Open_Database_License), and `workload.json` has no download URL. To run this workload, get the source data from [Planet.osm](https://wiki.openstreetmap.org/wiki/Planet.osm) and write one WKT shape per JSON line in the field `shape` (`_tools/parse.py json <file>` does that for a file of WKT lines). Compress each corpus as `linestrings.json.bz2`, `multilinestrings.json.bz2` and `polygons.json.bz2`, put each in its own directory under `~/.solr-orbit/benchmarks/data/` (`linestrings/`, `multilinestrings/`, `polygons/`) and run with `--offline`. For `--test-mode` the same directories need `linestrings-1k.json.bz2`, `multilinestrings-1k.json.bz2` and `polygons-1k.json.bz2`, files of 1,000 lines.
+
 Lines and polygons of OpenStreetMap ([PlanetOSM](http://wiki.openstreetmap.org/wiki/Planet.osm)): 60,523,283 documents in three collections, `osmlinestrings` (20,532,036), `osmmultilinestrings` (532,036) and `osmpolygons` (39,459,211). Each document has one shape (WKT) in the field `shape`. The two operations are `geo_shape` queries, a polygon and a bounding box, each over the three collections at once.
 
 ## Example document
