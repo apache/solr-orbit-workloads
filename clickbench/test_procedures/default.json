@@ -1,0 +1,36 @@
+
+
+{
+  "name": "dsl-clickbench",
+  "description": "Indexes the whole document corpus using Solr default settings and runs DSL (Domain-Specific Language) queries. The DSL queries were converted from PPL via Solr's _plugins/_sql/_explain API.",
+  "default": true,
+  "schedule": [
+    {% with default_index_settings={}, collection_name="clickbench" %}
+    {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+    {% endwith %}
+    {{ benchmark.collect(parts="dsl/dsl-clickbench-schedule.json") }}
+  ]
+},
+{
+  "name": "dsl-clickbench-test",
+  "description": "Lightweight test procedure for validating ClickBench workload setup and basic functionality. Runs DSL (Domain-Specific Language) queries. The DSL queries were converted from PPL via Solr's _plugins/_sql/_explain API.",
+  "default": false,
+  "schedule": [
+    {% with default_index_settings={}, collection_name="clickbench" %}
+    {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+    {% endwith %}
+    {{ benchmark.collect(parts="dsl/dsl-clickbench-test-schedule.json") }}
+  ]
+},
+
+{
+  "name": "streaming-agg-clickbench",
+  "description": "Prepares the ClickBench dataset and runs streaming-eligible DSL aggregation queries.",
+  "default": false,
+  "schedule": [
+    {% with default_index_settings={}, collection_name="clickbench" %}
+    {{ benchmark.collect(parts="common/streaming-agg-workload-setup.json") }},
+    {% endwith %}
+    {{ benchmark.collect(parts="dsl/streaming-agg-clickbench-schedule.json") }}
+  ]
+}

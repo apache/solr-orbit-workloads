@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "description": "ClickBench workload based on ClickHouse hits dataset for web analytics benchmarking",
+  "collections": [
+    {
+      "name": "{{ collection_name | default('clickbench') }}",
+      "configset-path": "configsets/clickbench"
+    }
+  ],
+  "corpora": [
+    {
+      "name": "clickbench",
+      "documents": [
+        {
+          "source-file": "hits.json.gz",
+          "compressed-bytes": 23728268670,
+          "document-count": 99997497,
+          "uncompressed-bytes": 232733025002
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {{ benchmark.collect(parts="operations/*.json") }}
+  ],
+  "test_procedures": [
+    {{ benchmark.collect(parts="test_procedures/*.json") }}
+  ]
+}

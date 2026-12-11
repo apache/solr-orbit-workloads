@@ -1,0 +1,43 @@
+{
+  "operation": {"operation-type": "delete-collection", "collection": "clickbench", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
+},
+
+
+
+{
+  "name": "check-cluster-health",
+  "operation": {
+    "operation-type": "cluster-health",
+    "request-params": {
+      "wait_for_status": "{{ cluster_health | default('green') }}",
+      "wait_for_no_relocating_shards": "true"
+    },
+    "retry-until-success": true,
+    "collection": "clickbench"
+  }
+},
+{
+  "name": "commit-after-index",
+  "operation": {"operation-type": "commit", "collection": "clickbench"}
+},
+{
+  "operation": {
+    "operation-type": "optimize",
+    "request-timeout": 7200{% if max_num_segments is defined %},
+    "max-segments": {{ max_num_segments | tojson }}
+    {% endif %}
+  }
+},
+{
+  "name": "commit-after-force-merge",
+  "operation": {"operation-type": "commit", "collection": "clickbench"}
+},
+{
+  "name": "wait-until-merges-finish",
+  "operation": {
+    "operation-type": "wait-for-merges",
+    "retry-wait-period": 2.0,
+    "max-wait-seconds": 600,
+    "include-in-reporting": false
+  }
+}
