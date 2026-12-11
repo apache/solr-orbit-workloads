@@ -1,0 +1,37 @@
+{
+    "name": "index-append-linestrings",
+    "operation-type": "bulk-index",
+    "bulk-size": {{linestring_bulk_size | default(100)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "corpora": "linestrings"
+  },
+  {
+    "name": "index-append-multilinestrings",
+    "operation-type": "bulk-index",
+    "bulk-size": {{multilinestring_bulk_size | default(100)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "corpora": "multilinestrings"
+  },
+  {
+    "name": "index-append-polygons",
+    "operation-type": "bulk-index",
+    "bulk-size": {{polygon_bulk_size | default(100)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "corpora": "polygons"
+  },
+  {
+    "name": "polygon",
+    "operation-type": "search",
+    "body": {
+      "query": "{!field f=shape}Intersects(POLYGON((-0.1 49,5 48,15 49,14 60,-0.1 61,-0.1 49))) distErrPct=0"
+    },
+    "collection": "osmlinestrings,osmmultilinestrings,osmpolygons"
+  },
+  {
+    "name": "bbox",
+    "operation-type": "search",
+    "body": {
+      "query": "{!field f=shape}Intersects(ENVELOPE(-0.1,15,61,48)) distErrPct=0"
+    },
+    "collection": "osmlinestrings,osmmultilinestrings,osmpolygons"
+  }
