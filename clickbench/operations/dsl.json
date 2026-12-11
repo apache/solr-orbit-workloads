@@ -1,0 +1,958 @@
+{
+    "name": "dsl-q01-count-all",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q02-count-adv-engine",
+    "operation-type": "search",
+    "body": {
+      "query": "+(AdvEngineID:[* TO *]) -(AdvEngineID:0)",
+      "limit": 0,
+      "fields": "AdvEngineID",
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q03-sum-count-avg",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "sum(AdvEngineID)": "sum(AdvEngineID)",
+        "count()": "countvals(id)",
+        "avg(ResolutionWidth)": "avg(ResolutionWidth)"
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q04-avg-userid",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "avg(UserID)": "avg(UserID)"
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q05-distinct-userid",
+    "operation-type": "search",
+    "body": {
+      "query": "UserID:[* TO *]",
+      "limit": 0,
+      "facet": {
+        "dc(UserID)": "hll(UserID)"
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q06-distinct-searchphrase",
+    "operation-type": "search",
+    "body": {
+      "query": "SearchPhrase:[* TO *]",
+      "limit": 0,
+      "facet": {
+        "dc(SearchPhrase)": "hll(SearchPhrase)"
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q07-min-max-eventdate",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "min(EventDate)": "min(EventDate)",
+        "max(EventDate)": "max(EventDate)"
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q08-group-by-adv-engine",
+    "operation-type": "search",
+    "body": {
+      "query": "+(AdvEngineID:[* TO *]) -(AdvEngineID:0)",
+      "limit": 0,
+      "facet": {
+        "AdvEngineID": {
+          "type": "terms",
+          "field": "AdvEngineID",
+          "limit": 10000
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q09-region-users",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "RegionID": {
+          "type": "terms",
+          "field": "RegionID",
+          "limit": 10,
+          "facet": {
+            "u": "hll(UserID)"
+          },
+          "sort": {
+            "u": "desc"
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q10-region-stats",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "RegionID": {
+          "type": "terms",
+          "field": "RegionID",
+          "limit": 10,
+          "facet": {
+            "sum(AdvEngineID)": "sum(AdvEngineID)",
+            "avg(ResolutionWidth)": "avg(ResolutionWidth)",
+            "dc(UserID)": "hll(UserID)",
+            "c": "countvals(id)"
+          },
+          "sort": {
+            "c": "desc"
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q11-mobile-phone-model",
+    "operation-type": "search",
+    "body": {
+      "query": "+(MobilePhoneModel:[* TO *]) -(MobilePhoneModel:\"\")",
+      "limit": 0,
+      "facet": {
+        "MobilePhoneModel": {
+          "type": "terms",
+          "field": "MobilePhoneModel",
+          "limit": 10,
+          "facet": {
+            "u": "hll(UserID)"
+          },
+          "sort": {
+            "u": "desc"
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q12-mobile-phone-stats",
+    "operation-type": "search",
+    "body": {
+      "query": "+(+(MobilePhoneModel:[* TO *]) -(MobilePhoneModel:\"\")) +(MobilePhone:[* TO *])",
+      "limit": 0,
+      "fields": "MobilePhoneModel,MobilePhone,UserID",
+      "facet": {
+        "MobilePhone|MobilePhoneModel": {
+          "type": "terms",
+          "field": "MobilePhone",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "MobilePhoneModel",
+              "sort": {
+                "u": "desc"
+              },
+              "refine": true,
+              "limit": 10,
+              "facet": {
+                "u": "hll(UserID)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q13-search-phrase-count",
+    "operation-type": "search",
+    "body": {
+      "query": "+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")",
+      "limit": 0,
+      "facet": {
+        "SearchPhrase": {
+          "type": "terms",
+          "field": "SearchPhrase",
+          "limit": 10
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q14-search-phrase-users",
+    "operation-type": "search",
+    "body": {
+      "query": "+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")",
+      "limit": 0,
+      "facet": {
+        "SearchPhrase": {
+          "type": "terms",
+          "field": "SearchPhrase",
+          "limit": 10,
+          "facet": {
+            "u": "hll(UserID)"
+          },
+          "sort": {
+            "u": "desc"
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q15-search-engine-phrase",
+    "operation-type": "search",
+    "body": {
+      "query": "+(+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")) +(SearchEngineID:[* TO *])",
+      "limit": 0,
+      "fields": "SearchPhrase,SearchEngineID",
+      "facet": {
+        "SearchEngineID|SearchPhrase": {
+          "type": "terms",
+          "field": "SearchEngineID",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "SearchPhrase",
+              "sort": "count desc",
+              "refine": true,
+              "limit": 10
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q16-user-activity",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "UserID": {
+          "type": "terms",
+          "field": "UserID",
+          "limit": 10
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q17-user-search-activity",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "UserID|SearchPhrase": {
+          "type": "terms",
+          "field": "UserID",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "SearchPhrase",
+              "sort": "count desc",
+              "refine": true,
+              "limit": 10
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q18-user-search-limit",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "composite_buckets": {
+          "type": "terms",
+          "field": "UserID",
+          "sort": "index asc",
+          "limit": 10,
+          "facet": {
+            "SearchPhrase": {
+              "type": "terms",
+              "field": "SearchPhrase",
+              "sort": "index asc",
+              "limit": 10
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q20-specific-user",
+    "operation-type": "search",
+    "body": {
+      "query": "UserID:435090932899640449",
+      "limit": 10000,
+      "fields": "UserID",
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q21-google-urls",
+    "operation-type": "search",
+    "body": {
+      "query": "URL:*google*",
+      "limit": 0,
+      "fields": "URL",
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q22-google-search-phrases",
+    "operation-type": "search",
+    "body": {
+      "query": "+(URL:*google*) +(+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\"))",
+      "limit": 0,
+      "fields": "URL,SearchPhrase",
+      "facet": {
+        "SearchPhrase": {
+          "type": "terms",
+          "field": "SearchPhrase",
+          "limit": 10
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q23-google-title-search",
+    "operation-type": "search",
+    "body": {
+      "query": "+(Title:*Google*) +(+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")) +(*:* -(URL:*.google.*))",
+      "limit": 0,
+      "fields": "URL,SearchPhrase,UserID,Title",
+      "facet": {
+        "SearchPhrase": {
+          "type": "terms",
+          "field": "SearchPhrase",
+          "limit": 10,
+          "facet": {
+            "dc(UserID)": "hll(UserID)",
+            "c": "countvals(id)"
+          },
+          "sort": {
+            "c": "desc"
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q24-google-urls-sorted",
+    "operation-type": "search",
+    "body": {
+      "query": "URL:*google*",
+      "limit": 10,
+      "fields": "EventDate,URLRegionID,HasGCLID,Income,Interests,Robotness,BrowserLanguage,CounterClass,BrowserCountry,OriginalURL,ClientTimeZone,RefererHash,TraficSourceID,HitColor,RefererRegionID,URLCategoryID,LocalEventTime,EventTime,UTMTerm,AdvEngineID,UserAgentMinor,UserAgentMajor,RemoteIP,Sex,JavaEnable,URLHash,URL,ParamOrderID,OpenstatSourceID,HTTPError,SilverlightVersion3,MobilePhoneModel,SilverlightVersion4,SilverlightVersion1,SilverlightVersion2,IsDownload,IsParameter,CLID,FlashMajor,FlashMinor,UTMMedium,WatchID,DontCountHits,CookieEnable,HID,SocialAction,WindowName,ConnectTiming,PageCharset,IsLink,IsArtifical,JavascriptEnable,ClientEventTime,DNSTiming,CodeVersion,ResponseEndTiming,FUniqID,WindowClientHeight,OpenstatServiceName,UTMContent,HistoryLength,IsOldCounter,MobilePhone,SearchPhrase,FlashMinor2,SearchEngineID,IsEvent,UTMSource,RegionID,OpenstatAdID,UTMCampaign,GoodEvent,IsRefresh,ParamCurrency,Params,ResolutionHeight,ClientIP,FromTag,ParamCurrencyID,ResponseStartTiming,ResolutionWidth,SendTiming,RefererCategoryID,OpenstatCampaignID,UserID,WithHash,UserAgent,ParamPrice,ResolutionDepth,IsMobile,Age,SocialSourceNetworkID,OpenerName,OS,IsNotBounce,Referer,NetMinor,Title,NetMajor,IPNetworkID,FetchTiming,SocialNetwork,SocialSourcePage,CounterID,WindowClientWidth",
+      "sort": "EventTime asc",
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q25-search-phrases-by-time",
+    "operation-type": "search",
+    "body": {
+      "query": "+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")",
+      "limit": 10,
+      "fields": "SearchPhrase",
+      "sort": "EventTime asc",
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q26-search-phrases-sorted",
+    "operation-type": "search",
+    "body": {
+      "query": "+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")",
+      "limit": 10,
+      "fields": "SearchPhrase",
+      "sort": "SearchPhrase asc",
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q27-search-phrases-multi-sort",
+    "operation-type": "search",
+    "body": {
+      "query": "+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")",
+      "limit": 10,
+      "fields": "SearchPhrase",
+      "sort": "EventTime asc, SearchPhrase asc",
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q30-resolution-width-sums",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "sum(ResolutionWidth)": "sum(ResolutionWidth)",
+        "sum(ResolutionWidth+1)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,1),0))",
+        "sum(ResolutionWidth+2)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,2),0))",
+        "sum(ResolutionWidth+3)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,3),0))",
+        "sum(ResolutionWidth+4)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,4),0))",
+        "sum(ResolutionWidth+5)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,5),0))",
+        "sum(ResolutionWidth+6)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,6),0))",
+        "sum(ResolutionWidth+7)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,7),0))",
+        "sum(ResolutionWidth+8)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,8),0))",
+        "sum(ResolutionWidth+9)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,9),0))",
+        "sum(ResolutionWidth+10)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,10),0))",
+        "sum(ResolutionWidth+11)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,11),0))",
+        "sum(ResolutionWidth+12)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,12),0))",
+        "sum(ResolutionWidth+13)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,13),0))",
+        "sum(ResolutionWidth+14)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,14),0))",
+        "sum(ResolutionWidth+15)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,15),0))",
+        "sum(ResolutionWidth+16)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,16),0))",
+        "sum(ResolutionWidth+17)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,17),0))",
+        "sum(ResolutionWidth+18)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,18),0))",
+        "sum(ResolutionWidth+19)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,19),0))",
+        "sum(ResolutionWidth+20)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,20),0))",
+        "sum(ResolutionWidth+21)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,21),0))",
+        "sum(ResolutionWidth+22)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,22),0))",
+        "sum(ResolutionWidth+23)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,23),0))",
+        "sum(ResolutionWidth+24)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,24),0))",
+        "sum(ResolutionWidth+25)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,25),0))",
+        "sum(ResolutionWidth+26)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,26),0))",
+        "sum(ResolutionWidth+27)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,27),0))",
+        "sum(ResolutionWidth+28)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,28),0))",
+        "sum(ResolutionWidth+29)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,29),0))",
+        "sum(ResolutionWidth+30)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,30),0))",
+        "sum(ResolutionWidth+31)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,31),0))",
+        "sum(ResolutionWidth+32)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,32),0))",
+        "sum(ResolutionWidth+33)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,33),0))",
+        "sum(ResolutionWidth+34)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,34),0))",
+        "sum(ResolutionWidth+35)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,35),0))",
+        "sum(ResolutionWidth+36)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,36),0))",
+        "sum(ResolutionWidth+37)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,37),0))",
+        "sum(ResolutionWidth+38)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,38),0))",
+        "sum(ResolutionWidth+39)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,39),0))",
+        "sum(ResolutionWidth+40)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,40),0))",
+        "sum(ResolutionWidth+41)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,41),0))",
+        "sum(ResolutionWidth+42)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,42),0))",
+        "sum(ResolutionWidth+43)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,43),0))",
+        "sum(ResolutionWidth+44)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,44),0))",
+        "sum(ResolutionWidth+45)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,45),0))",
+        "sum(ResolutionWidth+46)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,46),0))",
+        "sum(ResolutionWidth+47)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,47),0))",
+        "sum(ResolutionWidth+48)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,48),0))",
+        "sum(ResolutionWidth+49)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,49),0))",
+        "sum(ResolutionWidth+50)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,50),0))",
+        "sum(ResolutionWidth+51)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,51),0))",
+        "sum(ResolutionWidth+52)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,52),0))",
+        "sum(ResolutionWidth+53)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,53),0))",
+        "sum(ResolutionWidth+54)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,54),0))",
+        "sum(ResolutionWidth+55)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,55),0))",
+        "sum(ResolutionWidth+56)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,56),0))",
+        "sum(ResolutionWidth+57)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,57),0))",
+        "sum(ResolutionWidth+58)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,58),0))",
+        "sum(ResolutionWidth+59)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,59),0))",
+        "sum(ResolutionWidth+60)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,60),0))",
+        "sum(ResolutionWidth+61)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,61),0))",
+        "sum(ResolutionWidth+62)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,62),0))",
+        "sum(ResolutionWidth+63)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,63),0))",
+        "sum(ResolutionWidth+64)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,64),0))",
+        "sum(ResolutionWidth+65)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,65),0))",
+        "sum(ResolutionWidth+66)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,66),0))",
+        "sum(ResolutionWidth+67)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,67),0))",
+        "sum(ResolutionWidth+68)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,68),0))",
+        "sum(ResolutionWidth+69)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,69),0))",
+        "sum(ResolutionWidth+70)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,70),0))",
+        "sum(ResolutionWidth+71)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,71),0))",
+        "sum(ResolutionWidth+72)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,72),0))",
+        "sum(ResolutionWidth+73)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,73),0))",
+        "sum(ResolutionWidth+74)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,74),0))",
+        "sum(ResolutionWidth+75)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,75),0))",
+        "sum(ResolutionWidth+76)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,76),0))",
+        "sum(ResolutionWidth+77)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,77),0))",
+        "sum(ResolutionWidth+78)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,78),0))",
+        "sum(ResolutionWidth+79)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,79),0))",
+        "sum(ResolutionWidth+80)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,80),0))",
+        "sum(ResolutionWidth+81)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,81),0))",
+        "sum(ResolutionWidth+82)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,82),0))",
+        "sum(ResolutionWidth+83)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,83),0))",
+        "sum(ResolutionWidth+84)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,84),0))",
+        "sum(ResolutionWidth+85)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,85),0))",
+        "sum(ResolutionWidth+86)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,86),0))",
+        "sum(ResolutionWidth+87)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,87),0))",
+        "sum(ResolutionWidth+88)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,88),0))",
+        "sum(ResolutionWidth+89)": "sum(if(exists(ResolutionWidth),add(ResolutionWidth,89),0))"
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q31-search-engine-client-stats",
+    "operation-type": "search",
+    "body": {
+      "query": "+(+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")) +(SearchEngineID:[* TO *]) +(ClientIP:[* TO *])",
+      "limit": 0,
+      "fields": "SearchPhrase,SearchEngineID,IsRefresh,ClientIP,ResolutionWidth",
+      "facet": {
+        "SearchEngineID|ClientIP": {
+          "type": "terms",
+          "field": "SearchEngineID",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "ClientIP",
+              "sort": {
+                "c": "desc"
+              },
+              "refine": true,
+              "limit": 10,
+              "facet": {
+                "sum(IsRefresh)": "sum(IsRefresh)",
+                "avg(ResolutionWidth)": "avg(ResolutionWidth)",
+                "c": "countvals(id)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q32-watch-client-stats",
+    "operation-type": "search",
+    "body": {
+      "query": "+(+(SearchPhrase:[* TO *]) -(SearchPhrase:\"\")) +(WatchID:[* TO *]) +(ClientIP:[* TO *])",
+      "limit": 0,
+      "fields": "WatchID,SearchPhrase,IsRefresh,ClientIP,ResolutionWidth",
+      "facet": {
+        "WatchID|ClientIP": {
+          "type": "terms",
+          "field": "WatchID",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "ClientIP",
+              "sort": {
+                "c": "desc"
+              },
+              "refine": true,
+              "limit": 10,
+              "facet": {
+                "sum(IsRefresh)": "sum(IsRefresh)",
+                "avg(ResolutionWidth)": "avg(ResolutionWidth)",
+                "c": "countvals(id)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q33-watch-client-all",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "WatchID|ClientIP": {
+          "type": "terms",
+          "field": "WatchID",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "ClientIP",
+              "sort": {
+                "c": "desc"
+              },
+              "refine": true,
+              "limit": 10,
+              "facet": {
+                "sum(IsRefresh)": "sum(IsRefresh)",
+                "avg(ResolutionWidth)": "avg(ResolutionWidth)",
+                "c": "countvals(id)"
+              }
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q34-url-popularity",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "URL": {
+          "type": "terms",
+          "field": "URL",
+          "limit": 10
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q35-url-with-constant",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "URL": {
+          "type": "terms",
+          "field": "URL",
+          "limit": 10
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q36-client-ip-variations",
+    "operation-type": "search",
+    "body": {
+      "query": "ClientIP:[* TO *]",
+      "limit": 0,
+      "facet": {
+        "ClientIP": {
+          "type": "terms",
+          "field": "ClientIP",
+          "limit": 10
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q37-counter-62-urls",
+    "operation-type": "search",
+    "body": {
+      "query": "+(CounterID:62) +(EventDate:[2013-07-01T00:00:00.000Z TO 2013-07-31T00:00:00.000Z]) +(DontCountHits:0) +(IsRefresh:0) +(+(URL:[* TO *]) -(URL:\"\"))",
+      "limit": 0,
+      "fields": "EventDate,URL,DontCountHits,IsRefresh,CounterID",
+      "facet": {
+        "URL": {
+          "type": "terms",
+          "field": "URL",
+          "limit": 10
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q38-counter-62-titles",
+    "operation-type": "search",
+    "body": {
+      "query": "+(CounterID:62) +(EventDate:[2013-07-01T00:00:00.000Z TO 2013-07-31T00:00:00.000Z]) +(DontCountHits:0) +(IsRefresh:0) +(+(Title:[* TO *]) -(Title:\"\"))",
+      "limit": 0,
+      "fields": "EventDate,DontCountHits,IsRefresh,Title,CounterID",
+      "facet": {
+        "Title": {
+          "type": "terms",
+          "field": "Title",
+          "limit": 10
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q39-counter-62-links",
+    "operation-type": "search",
+    "body": {
+      "query": "+(CounterID:62) +(EventDate:[2013-07-01T00:00:00.000Z TO 2013-07-31T00:00:00.000Z]) +(IsRefresh:0) +(+(IsLink:[* TO *]) -(IsLink:0)) +(IsDownload:0) +(URL:[* TO *])",
+      "limit": 0,
+      "fields": "EventDate,URL,IsDownload,IsLink,IsRefresh,CounterID",
+      "facet": {
+        "URL": {
+          "type": "terms",
+          "field": "URL",
+          "limit": 1010
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q41-url-hash-date",
+    "operation-type": "search",
+    "body": {
+      "query": "+(CounterID:62) +(EventDate:[2013-07-01T00:00:00.000Z TO 2013-07-31T00:00:00.000Z]) +(IsRefresh:0) +(TraficSourceID:(\\-1 6)) +(RefererHash:3594120000172545465) +(URLHash:[* TO *])",
+      "limit": 0,
+      "fields": "EventDate,RefererHash,TraficSourceID,URLHash,IsRefresh,CounterID",
+      "facet": {
+        "URLHash|EventDate": {
+          "type": "terms",
+          "field": "URLHash",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "EventDate",
+              "sort": "count desc",
+              "refine": true,
+              "limit": 110
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q42-window-client-dimensions",
+    "operation-type": "search",
+    "body": {
+      "query": "+(CounterID:62) +(EventDate:[2013-07-01T00:00:00.000Z TO 2013-07-31T00:00:00.000Z]) +(IsRefresh:0) +(DontCountHits:0) +(URLHash:2868770270353813622) +(WindowClientWidth:[* TO *]) +(WindowClientHeight:[* TO *])",
+      "limit": 0,
+      "fields": "EventDate,URLHash,DontCountHits,WindowClientHeight,IsRefresh,CounterID,WindowClientWidth",
+      "facet": {
+        "WindowClientWidth|WindowClientHeight": {
+          "type": "terms",
+          "field": "WindowClientWidth",
+          "sort": "count desc",
+          "refine": true,
+          "limit": -1,
+          "facet": {
+            "t1": {
+              "type": "terms",
+              "field": "WindowClientHeight",
+              "sort": "count desc",
+              "refine": true,
+              "limit": 10000
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q43-hourly-pageviews",
+    "operation-type": "search",
+    "body": {
+      "query": "+(CounterID:62) +(EventDate:[2013-07-14T00:00:00.000Z TO 2013-07-15T00:00:00.000Z]) +(IsRefresh:0) +(DontCountHits:0) +(EventTime:[* TO *])",
+      "limit": 0,
+      "fields": "EventDate,EventTime,DontCountHits,IsRefresh,CounterID",
+      "facet": {
+        "composite_buckets": {
+          "type": "range",
+          "field": "EventTime",
+          "gap": "+1MINUTE",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('REPLACE_WITH_START') }}",
+          "end": "{{ date_range_end | default('REPLACE_WITH_END') }}"
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q44-multi-range-no-sort",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "filter": [
+        "RegionID:[200 TO 300]",
+        "ResolutionWidth:[1200 TO 1400]",
+        "ClientIP:[500000000 TO 1500000000]",
+        "ResolutionHeight:[700 TO 900]",
+        "Age:[20 TO 40]"
+      ],
+      "limit": 0,
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-q45-multi-range-with-sort",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "filter": [
+        "CounterID:[50 TO 100]",
+        "RegionID:[200 TO 300]",
+        "ResolutionWidth:[1200 TO 1400]",
+        "ClientIP:[500000000 TO 1500000000]",
+        "ResolutionHeight:[700 TO 900]"
+      ],
+      "limit": 0,
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  },
+  {
+    "name": "dsl-streaming-nested-string-terms",
+    "operation-type": "search",
+    "body": {
+      "query": "+(SearchPhrase:[* TO *]) +(URL:[* TO *]) -(SearchPhrase:\"\") -(URL:\"\")",
+      "limit": 0,
+      "facet": {
+        "SearchPhrase": {
+          "type": "terms",
+          "field": "SearchPhrase",
+          "limit": 10,
+          "facet": {
+            "URL": {
+              "type": "terms",
+              "field": "URL",
+              "limit": 10
+            }
+          }
+        }
+      },
+      "params": {
+        "timeAllowed": 60000
+      }
+    }
+  }
