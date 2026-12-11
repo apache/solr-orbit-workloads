@@ -1,0 +1,9 @@
+{
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "so",
+      "configset-path": "configsets/so",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  }
