@@ -66,7 +66,7 @@ This workload allows the following parameters via `--workload-params`:
 
 ### How the result was checked
 
-With the 1,000-document test corpus on Solr 10.1.0 (`--test-mode`), all 1,000 documents were indexed with a 0 % error rate on every task. The same 1,000 posts were indexed into OpenSearch 3.10.0 with a mapping of the same field types: the posts, with their tags, were equal, and a count of the posts that carry `c#` (46), `php` (18) and `javascript` (4) was equal. The full corpus was not run.
+With the 1,000-document test corpus on Solr 10.1.0 (`--test-mode`), all 1,000 documents were indexed with a 0 % error rate on every task. The same 1,000 posts were indexed into OpenSearch 3.10.0 with a mapping of the same field types: the posts, with their tags, were equal, and a count of the posts that carry `c#` (46), `php` (18) and `javascript` (4) was equal. The full corpus (36,062,278 posts, 9.6 GB compressed) was also run once on Solr 10.1.0 with a single node: 35,969,600 posts were indexed (92,678 fewer than the corpus holds), `index-append` reported an error rate of 0.0067 and every other task 0 %. The run took 11,205 seconds.
 
 ### License
 
