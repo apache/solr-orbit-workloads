@@ -1,0 +1,27 @@
+{
+    "name": "delete-collection-osmlinestrings",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "osmlinestrings",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-osmmultilinestrings",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "osmmultilinestrings",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-osmpolygons",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "osmpolygons",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  }

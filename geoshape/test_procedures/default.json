@@ -1,0 +1,194 @@
+    {
+      "name": "append-no-conflicts",
+      "description": "Indexes the whole document corpus using Solr default settings. We only adjust the number of replicas as we benchmark a single node cluster and Benchmark will only start the benchmark if the cluster turns green. Document ids are unique so all index operations are append only. After that a couple of queries are run.",
+      "default": true,
+      "schedule": [
+        {{ benchmark.collect(parts="../common_operations/delete_index.json") }},
+        {{ benchmark.collect(parts="../common_operations/create_index.json") }},
+        {% with default_index_settings={}, collection_name="osm*" %}
+        {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
+        {% endwith %}
+        {
+          "operation": "index-append-linestrings",
+          "warmup-time-period": 120,
+          "clients": {{bulk_indexing_clients | default(8)}},
+          "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+        },
+        {
+          "name": "commit-after-linestrings-index-osmlinestrings",
+          "operation": {"operation-type": "commit", "collection": "osmlinestrings"},
+          "index": "osmlinestrings"
+        },
+{
+          "name": "commit-after-linestrings-index-osmmultilinestrings",
+          "operation": {"operation-type": "commit", "collection": "osmmultilinestrings"},
+          "index": "osmlinestrings"
+        },
+{
+          "name": "commit-after-linestrings-index-osmpolygons",
+          "operation": {"operation-type": "commit", "collection": "osmpolygons"},
+          "index": "osmlinestrings"
+        },
+        {
+          "name": "force-merge-linestrings",
+          "operation": {"operation-type": "optimize", "collection": "osmlinestrings", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+        {
+          "name": "wait-until-linestrings-merges-finish-osmlinestrings",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmlinestrings",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-linestrings-merges-finish-osmmultilinestrings",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmmultilinestrings",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-linestrings-merges-finish-osmpolygons",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmpolygons",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+        {
+          "operation": "index-append-multilinestrings",
+          "warmup-time-period": 120,
+          "clients": {{bulk_indexing_clients | default(8)}},
+          "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+        },
+        {
+          "name": "commit-after-multilinestrings-index-osmlinestrings",
+          "operation": {"operation-type": "commit", "collection": "osmlinestrings"},
+          "index": "osmmultilinestrings"
+        },
+{
+          "name": "commit-after-multilinestrings-index-osmmultilinestrings",
+          "operation": {"operation-type": "commit", "collection": "osmmultilinestrings"},
+          "index": "osmmultilinestrings"
+        },
+{
+          "name": "commit-after-multilinestrings-index-osmpolygons",
+          "operation": {"operation-type": "commit", "collection": "osmpolygons"},
+          "index": "osmmultilinestrings"
+        },
+        {
+          "name": "force-merge-multilinestrings",
+          "operation": {"operation-type": "optimize", "collection": "osmmultilinestrings", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+        {
+          "name": "wait-until-multilinestrings-merges-finish-osmlinestrings",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmlinestrings",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-multilinestrings-merges-finish-osmmultilinestrings",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmmultilinestrings",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-multilinestrings-merges-finish-osmpolygons",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmpolygons",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+        {
+          "operation": "index-append-polygons",
+          "warmup-time-period": 120,
+          "clients": {{bulk_indexing_clients | default(8)}},
+          "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+        },
+        {
+          "name": "commit-after-polygons-index-osmlinestrings",
+          "operation": {"operation-type": "commit", "collection": "osmlinestrings"},
+          "index": "osmpolygons"
+        },
+{
+          "name": "commit-after-polygons-index-osmmultilinestrings",
+          "operation": {"operation-type": "commit", "collection": "osmmultilinestrings"},
+          "index": "osmpolygons"
+        },
+{
+          "name": "commit-after-polygons-index-osmpolygons",
+          "operation": {"operation-type": "commit", "collection": "osmpolygons"},
+          "index": "osmpolygons"
+        },
+        {
+          "name": "force-merge-polygons",
+          "operation": {"operation-type": "optimize", "collection": "osmpolygons", "request-timeout": 7200{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+        {
+          "name": "commit-after-all-indices-osmlinestrings",
+          "operation": {"operation-type": "commit", "collection": "osmlinestrings"}
+        },
+{
+          "name": "commit-after-all-indices-osmmultilinestrings",
+          "operation": {"operation-type": "commit", "collection": "osmmultilinestrings"}
+        },
+{
+          "name": "commit-after-all-indices-osmpolygons",
+          "operation": {"operation-type": "commit", "collection": "osmpolygons"}
+        },
+        {
+          "name": "wait-until-polygon-merges-finish-osmlinestrings",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmlinestrings",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-polygon-merges-finish-osmmultilinestrings",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmmultilinestrings",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+{
+          "name": "wait-until-polygon-merges-finish-osmpolygons",
+          "operation": {
+            "operation-type": "wait-for-merges", "collection": "osmpolygons",
+            "retry-wait-period": 2.0,
+            "max-wait-seconds": 600,
+            "include-in-reporting": false
+          }
+        },
+        {
+          "operation": "polygon",
+          "warmup-iterations": {{ polygon_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ polygon_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ polygon_target_throughput or target_throughput | default(0.3) | tojson }},
+          "clients": {{ polygon_search_clients or search_clients | default(1) }}
+        },
+        {
+          "operation": "bbox",
+          "warmup-iterations": {{ bbox_warmup_iterations or warmup_iterations | default(200) | tojson }},
+          "iterations": {{ bbox_iterations or iterations | default(100) | tojson }},
+          "target-throughput": {{ bbox_target_throughput or target_throughput | default(0.25) | tojson }},
+          "clients": {{ bbox_search_clients or search_clients | default(1) }}
+        }
+      ]
+    }
