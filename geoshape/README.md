@@ -20,7 +20,7 @@ solr-orbit run --pipeline=benchmark-only --target-hosts=localhost:8983 \
   --workload-path=./geoshape --client-options=timeout:600
 ```
 
-Shapes with thousands of vertices make a bulk request and the commit after it slow. With the default client timeout of 60 seconds some of them time out, so the example raises it.
+Shapes with thousands of vertices make a bulk request and the commit after it slow, and a request that outlasts the client timeout (60 seconds by default, `--client-options=timeout:<seconds>`) is counted as an error. On the first 1,000 polygons of the corpus, one Solr 10.1.0 node, a bulk request of 100 documents took up to 613 seconds on the default field type and up to 76 seconds with `--shape-field-type rptg`; with `timeout:600` one request of the default type still timed out, with `rptg` none did. The full corpus was not run, so no timeout is known to be enough for it; a smaller `polygon_bulk_size` shortens each request.
 
 ## The field type needs JTS on the server
 
