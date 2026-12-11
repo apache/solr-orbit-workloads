@@ -1,5 +1,7 @@
 # geopointshape workload
 
+> **The corpus is not hosted.** The data is OpenStreetMap, licensed under the [Open Database License](http://wiki.openstreetmap.org/wiki/Open_Database_License), and `workload.json` has no download URL. To run this workload, get the source data from [Planet.osm](https://wiki.openstreetmap.org/wiki/Planet.osm) and write one WKT point per JSON line in the field `location`, as in the example below. Compress it as `documents.json.bz2`, put it in `~/.solr-orbit/benchmarks/data/geopointshape/` and run with `--offline`. For `--test-mode` the same directory needs `documents-1k.json.bz2`, a file of 1,000 lines.
+
 Points of OpenStreetMap ([PlanetOSM](http://wiki.openstreetmap.org/wiki/Planet.osm)), 60,844,404 documents, each point written as a shape (WKT) in one field, `location`. It holds the same data as the geopoint workload; the two operations are `geo_shape` queries, a polygon and a bounding box.
 
 ## Example document
