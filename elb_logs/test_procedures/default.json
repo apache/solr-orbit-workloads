@@ -1,0 +1,34 @@
+    
+    
+    {
+      "name": "append-no-conflicts-index-only",
+      "description": "Indexes the whole document corpus. Document ids are unique so all index operations are append only.",
+      "default": true,
+      "schedule": [
+        {% with default_index_settings={}, collection_name=collection_name | default("elb_logs") %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
+        {% endwith %}
+      ]
+    },
+    {
+      "name": "sql",
+      "description": "Indexes the whole document corpus, then runs 37 hand-written Solr requests for the PPL queries of the original, as Solr SQL (/sql) and streaming expressions (/stream). Needs the sql module on the node (SOLR_MODULES=sql).",
+      "default": false,
+      "schedule": [
+        {% with default_index_settings={}, collection_name=collection_name | default("elb_logs") %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {{ benchmark.collect(parts="sql/sql-schedule.json") }}
+      ]
+    },
+    {
+      "name": "sql-test",
+      "description": "The setup, then one iteration of each of the 37 requests of sql: a short run to check the setup. Needs SOLR_MODULES=sql.",
+      "default": false,
+      "schedule": [
+        {% with default_index_settings={}, collection_name=collection_name | default("elb_logs") %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {{ benchmark.collect(parts="sql/sql-test-schedule.json") }}
+      ]
+    }

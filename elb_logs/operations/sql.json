@@ -1,0 +1,222 @@
+  {
+      "name": "t1-01-status-504",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10000%2C+search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22elb_status_code%3A504%22%2C+fl%3D%22trace_id%2C%40timestamp%22%2C+sort%3D%22%40timestamp+asc%2Ctrace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+sort%3D%22%40timestamp+asc%2Ctrace_id+asc%22%29"
+  },
+  {
+      "name": "t1-03-5xx-count-5min-by-status",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=rollup%28sort%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22elb_status_code%3A%5B500+TO+%2A%5D%22%2C+fl%3D%22elb_status_code%2C%40timestamp%22%2C+sort%3D%22elb_status_code+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+elb_status_code%2C+mult%28floor%28div%28epoch%28%40timestamp%29%2C300000%29%29%2C300000%29+as+span%29%2C+by%3D%22elb_status_code+asc%2Cspan+asc%22%29%2C+over%3D%22elb_status_code%2Cspan%22%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "t1-04-status-mix-over-time",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=rollup%28sort%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22elb_status_code%2C%40timestamp%22%2C+sort%3D%22elb_status_code+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+elb_status_code%2C+mult%28floor%28div%28epoch%28%40timestamp%29%2C300000%29%29%2C300000%29+as+span%29%2C+by%3D%22elb_status_code+asc%2Cspan+asc%22%29%2C+over%3D%22elb_status_code%2Cspan%22%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "t1-05-hourly-requests-errors",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=rollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22elb_status_code%2C%40timestamp%22%2C+sort%3D%22%40timestamp+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+mult%28floor%28div%28epoch%28%40timestamp%29%2C3600000%29%29%2C3600000%29+as+hour%2C+if%28gteq%28elb_status_code%2C400%29%2C1%2C0%29+as+is_err%29%2C+over%3D%22hour%22%2C+count%28%2A%29%2C+sum%28is_err%29%29"
+  },
+  {
+      "name": "t1-06-5xx-rate",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=select%28rollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22elb_status_code%22%2C+sort%3D%22elb_status_code+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+1+as+k%2C+if%28gteq%28elb_status_code%2C500%29%2C1%2C0%29+as+e%29%2C+over%3D%22k%22%2C+count%28%2A%29%2C+sum%28e%29%29%2C+count%28%2A%29+as+total_requests%2C+sum%28e%29+as+errors%2C+precision%28div%28mult%28sum%28e%29%2C100.0%29%2Ccount%28%2A%29%29%2C4%29+as+error_rate_pct%29"
+  },
+  {
+      "name": "t1-07-top-urls-5xx",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=select+url_path%2C+count%28%2A%29+as+requestCount+from+{{collection_name | default('elb_logs')}}+where+elb_status_code+%3E%3D+500+group+by+url_path+order+by+requestCount+desc"
+  },
+  {
+      "name": "t1-08-5xx-newest-1000",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D1000%2C+search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22elb_status_code%3A%5B500+TO+%2A%5D%22%2C+fl%3D%22trace_id%2C%40timestamp%22%2C+sort%3D%22%40timestamp+desc%2Ctrace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+sort%3D%22%40timestamp+desc%2Ctrace_id+asc%22%29"
+  },
+  {
+      "name": "t1-09-elb-vs-target-status",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D100000%2C+sort%28hashRollup%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22elb_status_code%2Ctarget_status_code%22%2C+sort%3D%22elb_status_code+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22elb_status_code%2Ctarget_status_code%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%2Celb_status_code+asc%2Ctarget_status_code+asc%22%29%2C+sort%3D%22count%28%2A%29+desc%2Celb_status_code+asc%2Ctarget_status_code+asc%22%29"
+  },
+  {
+      "name": "t1-11-requests-per-client",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=select+client_ip%2C+count%28%2A%29+as+%60count%60+from+{{collection_name | default('elb_logs')}}+group+by+client_ip+order+by+%60count%60+desc"
+  },
+  {
+      "name": "t1-13-top-verb-client",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D100%2C+sort%28hashRollup%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22http_method%2Cclient_ip%22%2C+sort%3D%22http_method+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22http_method%2Cclient_ip%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%2Chttp_method+asc%2Cclient_ip+asc%22%29%2C+sort%3D%22count%28%2A%29+desc%2Chttp_method+asc%2Cclient_ip+asc%22%29"
+  },
+  {
+      "name": "t1-14-client-elb-url-counts",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=sort%28hashRollup%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22client_ip%2Celb%2Crequest_url%22%2C+sort%3D%22client_ip+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22client_ip%2Celb%2Crequest_url%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%22%29"
+  },
+  {
+      "name": "t1-15-safari-urls",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22user_agent%3A%2F.%2A%28%5BsS%5D%5BaA%5D%5BfF%5D%5BaA%5D%5BrR%5D%5BiI%5D%29.%2A%2F%22%2C+fl%3D%22request_url%2Ctrace_id%2C%40timestamp%22%2C+sort%3D%22%40timestamp+asc%2Ctrace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+sort%3D%22%40timestamp+asc%2Ctrace_id+asc%22%29"
+  },
+  {
+      "name": "t1-17-scanner-hunting",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D20%2C+sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22request%3A%2F.%2A%28%5B.%5D%5BeE%5D%5BnN%5D%5BvV%5D%7C%5BaA%5D%5BdD%5D%5BmM%5D%5BiI%5D%5BnN%5D%7C%5BlL%5D%5BoO%5D%5BgG%5D%5BiI%5D%5BnN%5D%7C%5BcC%5D%5BgG%5D%5BiI%5D-%5BbB%5D%5BiI%5D%5BnN%5D%7C%5BrR%5D%5BeE%5D%5BmM%5D%5BoO%5D%5BtT%5D%5BeE%5D%5C%2F%5BlL%5D%5BoO%5D%5BgG%5D%5BiI%5D%5BnN%5D%7C%5B%2B%5D%5BcC%5D%5BsS%5D%5BcC%5D%5BoO%5D%5BeE%5D%5B%2B%5D%29.%2A%2F%22%2C+fl%3D%22client_ip%2Cuser_agent%2C%40timestamp%22%2C+sort%3D%22client_ip+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+client_ip%2C+user_agent%2C+epoch%28%40timestamp%29+as+ts%29%2C+over%3D%22client_ip%2Cuser_agent%22%2C+count%28%2A%29%2C+min%28ts%29%2C+max%28ts%29%29%2C+by%3D%22count%28%2A%29+desc%22%29%2C+sort%3D%22count%28%2A%29+desc%22%29"
+  },
+  {
+      "name": "t1-24-slowest-requests",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D1000%2C+search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%7B5+TO+%2A%5D%22%2C+fl%3D%22trace_id%2Crequest_url%2Ctarget_processing_time%2Celb_status_code%2Ctarget_status_code%2C%40timestamp%22%2C+sort%3D%22target_processing_time+desc%2Ctrace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+sort%3D%22target_processing_time+desc%2Ctrace_id+asc%22%29"
+  },
+  {
+      "name": "t1-23-avg-processing-times",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=select+avg%28request_processing_time%29+as+average_request_processing_time%2C+avg%28target_processing_time%29+as+average_target_processing_time%2C+avg%28response_processing_time%29+as+average_response_processing_time+from+{{collection_name | default('elb_logs')}}"
+  },
+  {
+      "name": "t1-28-distinct-clients",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=select+count%28distinct+client_ip%29+as+unique_clients+from+{{collection_name | default('elb_logs')}}"
+  },
+  {
+      "name": "t1-33-one-day-rows",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D5000%2C+search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%40timestamp%3A%5B2026-09-23T00%3A00%3A00Z+TO+2026-09-24T00%3A00%3A00Z%7D%22%2C+fl%3D%22trace_id%2C%40timestamp%22%2C+sort%3D%22%40timestamp+asc%2Ctrace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+sort%3D%22%40timestamp+asc%2Ctrace_id+asc%22%29"
+  },
+  {
+      "name": "t1-34-oldest-100",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D100%2C+search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22trace_id%2C%40timestamp%22%2C+sort%3D%22%40timestamp+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+sort%3D%22%40timestamp+asc%22%29"
+  },
+  {
+      "name": "t2-01-count-all",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=select+count%28%2A%29+as+c+from+{{collection_name | default('elb_logs')}}"
+  },
+  {
+      "name": "t2-04-two-key-topn",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=select+client_ip%2C+url_path%2C+count%28%2A%29+as+c+from+{{collection_name | default('elb_logs')}}+where+url_path+is+not+null+group+by+client_ip%2C+url_path+order+by+c+desc+limit+10"
+  },
+  {
+      "name": "t2-07-topn-no-order",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=select+conn_trace_id%2C+url_path%2C+count%28%2A%29+as+c+from+{{collection_name | default('elb_logs')}}+where+url_path+is+not+null+group+by+conn_trace_id%2C+url_path+limit+10"
+  },
+  {
+      "name": "t2-09-ten-key-groupby",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+sort%28hashRollup%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22type%2Celb%2Ctarget_port%2Celb_status_code%2Ctarget_status_code%2Chttp_method%2Chttp_version%2Cssl_cipher%2Cssl_protocol%2Ctarget_group_arn%22%2C+sort%3D%22type+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22type%2Celb%2Ctarget_port%2Celb_status_code%2Ctarget_status_code%2Chttp_method%2Chttp_version%2Cssl_cipher%2Cssl_protocol%2Ctarget_group_arn%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%22%29%2C+sort%3D%22count%28%2A%29+desc%22%29"
+  },
+  {
+      "name": "t2-16-numeric-point-lookup",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/sql?stmt=select+count%28%2A%29+as+c+from+{{collection_name | default('elb_logs')}}+where+client_port+%3D+2829"
+  },
+  {
+      "name": "t1-19-latency-per-backend",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=facet%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%7B0+TO+%2A%5D%22%2C+buckets%3D%22target_ip%22%2C+bucketSorts%3D%22avg%28target_processing_time%29+desc%22%2C+bucketSizeLimit%3D100000%2C+count%28%2A%29%2C+avg%28target_processing_time%29%2C+per%28target_processing_time%2C99%29%29"
+  },
+  {
+      "name": "t1-21-p95-latency-per-status",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=facet%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%5B0+TO+%2A%5D%22%2C+buckets%3D%22elb_status_code%22%2C+bucketSorts%3D%22elb_status_code+asc%22%2C+bucketSizeLimit%3D100000%2C+per%28target_processing_time%2C95%29%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "t1-20-latency-percentiles-over-time",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=timeseries%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%5B%2A+TO+-1%7D+OR+target_processing_time%3A%7B-1+TO+%2A%5D%22%2C+field%3D%22%40timestamp%22%2C+start%3D%22{{ date_range_start | default('2026-09-14T05:05:00Z') }}%22%2C+end%3D%22{{ date_range_end | default('2026-10-09T21:00:00Z') }}%22%2C+gap%3D%22%2B5MINUTE%22%2C+format%3D%22yyyy-MM-dd+HH%3Amm%3Ass%22%2C+avg%28target_processing_time%29%2C+per%28target_processing_time%2C50%29%2C+per%28target_processing_time%2C90%29%2C+per%28target_processing_time%2C99%29%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "t1-27-timechart-by-status",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=rollup%28sort%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22elb_status_code%2C%40timestamp%22%2C+sort%3D%22elb_status_code+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+elb_status_code%2C+mult%28floor%28div%28epoch%28%40timestamp%29%2C3600000%29%29%2C3600000%29+as+span%29%2C+by%3D%22elb_status_code+asc%2Cspan+asc%22%29%2C+over%3D%22elb_status_code%2Cspan%22%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "t1-29-bytes-per-client",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22client_ip%2Creceived_bytes%22%2C+sort%3D%22client_ip+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+client_ip%2C+div%28coalesce%28received_bytes%2C0%29%2C1000000.0%29+as+mb%29%2C+over%3D%22client_ip%22%2C+sum%28mb%29%29%2C+by%3D%22sum%28mb%29+desc%22%29"
+  },
+  {
+      "name": "t1-32-traffic-per-lb",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+sort%28select%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22elb%2Creceived_bytes%2Csent_bytes%2C%40timestamp%22%2C+sort%3D%22elb+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+elb%2C+coalesce%28received_bytes%2C0%29+as+rb%2C+coalesce%28sent_bytes%2C0%29+as+sb%2C+if%28or%28isNull%28received_bytes%29%2CisNull%28sent_bytes%29%29%2C0%2Cadd%28received_bytes%2Csent_bytes%29%29+as+tb%2C+if%28or%28isNull%28received_bytes%29%2CisNull%28sent_bytes%29%29%2C0%2C1%29+as+hn%2C+epoch%28%40timestamp%29+as+ts%29%2C+over%3D%22elb%22%2C+count%28%2A%29%2C+min%28ts%29%2C+max%28ts%29%2C+sum%28tb%29%2C+sum%28hn%29%2C+sum%28rb%29%2C+sum%28sb%29%29%2C+elb%2C+count%28%2A%29+as+n%2C+min%28ts%29+as+mn%2C+max%28ts%29+as+mx%2C+div%28sum%28tb%29%2Csum%28hn%29%29+as+avgtb%2C+sum%28rb%29+as+srb%2C+sum%28sb%29+as+ssb%2C+sum%28tb%29+as+stb%29%2C+by%3D%22n+desc%22%29%2C+sort%3D%22n+desc%22%29"
+  },
+  {
+      "name": "t2-05-near-unique-two-key",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22trace_id%2Cclient_ip%2Creceived_bytes%2Celb_status_code%22%2C+sort%3D%22trace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+trace_id%2C+client_ip%2C+received_bytes%2C+if%28gteq%28elb_status_code%2C400%29%2C1%2C0%29+as+r%29%2C+over%3D%22trace_id%2Cclient_ip%22%2C+count%28%2A%29%2C+sum%28r%29%2C+avg%28received_bytes%29%29%2C+by%3D%22count%28%2A%29+desc%22%29%2C+sort%3D%22count%28%2A%29+desc%22%29"
+  },
+  {
+      "name": "t2-06-three-key-expression",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22url_path%3A%2A%22%2C+fl%3D%22conn_trace_id%2Curl_path%2C%40timestamp%22%2C+sort%3D%22conn_trace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+conn_trace_id%2C+url_path%2C+floor%28mod%28div%28epoch%28%40timestamp%29%2C60000%29%2C60%29%29+as+m%29%2C+over%3D%22conn_trace_id%2Cm%2Curl_path%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%22%29%2C+sort%3D%22count%28%2A%29+desc%22%29"
+  },
+  {
+      "name": "t2-13-regex-alternation",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=stats%28{{collection_name | default('elb_logs')}}%2C+q%3D%22url_path%3A%2F.%2A%5B.%5D%28env%7Cgit%7Cphp%29%28%5B.%5D.%2A%29%3F%2F%22%2C+count%28%2A%29%29"
+  },
+  {
+      "name": "t2-15-dedup-latest-per-key",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=sort%28unique%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22http_method%3A%2A%22%2C+fl%3D%22http_method%2Celb_status_code%2Ctrace_id%2C%40timestamp%22%2C+sort%3D%22http_method+asc%2Celb_status_code+asc%2C%40timestamp+desc%2Ctrace_id+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22http_method%2Celb_status_code%22%29%2C+by%3D%22http_method+asc%2Celb_status_code+asc%22%29"
+  },
+  {
+      "name": "t2-10-twenty-key-groupby",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D5%2C+sort%28hashRollup%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22%2A%3A%2A%22%2C+fl%3D%22type%2Celb%2Ctarget_port%2Celb_status_code%2Ctarget_status_code%2Chttp_method%2Chttp_version%2Cssl_cipher%2Cssl_protocol%2Ctarget_group_arn%2Cchosen_cert_arn%2Cmatched_rule_priority%2Cactions_executed%2Ctarget_status_code_list%2Cclassification%2Cclassification_reason%2Clb_node_ip%2Cdomain_name%2Curl_host%2Ctarget_ip%22%2C+sort%3D%22type+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+over%3D%22type%2Celb%2Ctarget_port%2Celb_status_code%2Ctarget_status_code%2Chttp_method%2Chttp_version%2Cssl_cipher%2Cssl_protocol%2Ctarget_group_arn%2Cchosen_cert_arn%2Cmatched_rule_priority%2Cactions_executed%2Ctarget_status_code_list%2Cclassification%2Cclassification_reason%2Clb_node_ip%2Cdomain_name%2Curl_host%2Ctarget_ip%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%22%29%2C+sort%3D%22count%28%2A%29+desc%22%29"
+  },
+  {
+      "name": "t2-14-rex-extraction-topn",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D10%2C+sort%28hashRollup%28select%28search%28{{collection_name | default('elb_logs')}}%2C+q%3D%22url_path%3A%2F.%2A%5B.%5D%5BA-Za-z0-9%5D%2B%2F%22%2C+fl%3D%22url_path%22%2C+sort%3D%22url_path+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+valueAt%28rev%28split%28url_path%2C%22%5B.%5D%22%29%29%2C0%29+as+ext%29%2C+over%3D%22ext%22%2C+count%28%2A%29%29%2C+by%3D%22count%28%2A%29+desc%2Cext+asc%22%29%2C+sort%3D%22count%28%2A%29+desc%2Cext+asc%22%29"
+  },
+  {
+      "name": "t1-18-latency-errors-by-consumer",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=top%28n%3D25%2C+sort%28having%28select%28leftOuterJoin%28facet%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%7B0+TO+%2A%5D%22%2C+buckets%3D%22user_agent%2Chttp_method%2Curl_path%22%2C+bucketSorts%3D%22user_agent+asc%2Chttp_method+asc%2Curl_path+asc%22%2C+bucketSizeLimit%3D-1%2C+count%28%2A%29%2C+per%28target_processing_time%2C99%29%29%2C+select%28facet%28{{collection_name | default('elb_logs')}}%2C+q%3D%22target_processing_time%3A%7B0+TO+%2A%5D+AND+elb_status_code%3A%5B500+TO+%2A%5D%22%2C+buckets%3D%22user_agent%2Chttp_method%2Curl_path%22%2C+bucketSorts%3D%22user_agent+asc%2Chttp_method+asc%2Curl_path+asc%22%2C+bucketSizeLimit%3D-1%2C+count%28%2A%29%29%2C+user_agent%2C+http_method%2C+url_path%2C+count%28%2A%29+as+errors%29%2C+on%3D%22user_agent%2Chttp_method%2Curl_path%22%29%2C+user_agent%2C+http_method%2C+url_path%2C+count%28%2A%29+as+requests%2C+per%28target_processing_time%2C99%29+as+latency_p99%2C+coalesce%28errors%2C0%29+as+errors%29%2C+gteq%28requests%2C10%29%29%2C+by%3D%22latency_p99+desc%22%29%2C+sort%3D%22latency_p99+desc%22%29"
+  },
+  {
+      "name": "t2-08-ninety-aggregates",
+      "operation-type": "raw-request",
+      "method": "GET",
+      "path": "/solr/{{collection_name | default('elb_logs')}}/stream?expr=select%28stats%28{{collection_name | default('elb_logs')}}%2C+q%3D%22received_bytes%3A%5B%2A+TO+%2A%5D%22%2C+sum%28received_bytes%29%2C+count%28%2A%29%29%2C+sum%28received_bytes%29+as+s0%2C+add%28sum%28received_bytes%29%2Cmult%281%2Ccount%28%2A%29%29%29+as+s1%2C+add%28sum%28received_bytes%29%2Cmult%282%2Ccount%28%2A%29%29%29+as+s2%2C+add%28sum%28received_bytes%29%2Cmult%283%2Ccount%28%2A%29%29%29+as+s3%2C+add%28sum%28received_bytes%29%2Cmult%284%2Ccount%28%2A%29%29%29+as+s4%2C+add%28sum%28received_bytes%29%2Cmult%285%2Ccount%28%2A%29%29%29+as+s5%2C+add%28sum%28received_bytes%29%2Cmult%286%2Ccount%28%2A%29%29%29+as+s6%2C+add%28sum%28received_bytes%29%2Cmult%287%2Ccount%28%2A%29%29%29+as+s7%2C+add%28sum%28received_bytes%29%2Cmult%288%2Ccount%28%2A%29%29%29+as+s8%2C+add%28sum%28received_bytes%29%2Cmult%289%2Ccount%28%2A%29%29%29+as+s9%2C+add%28sum%28received_bytes%29%2Cmult%2810%2Ccount%28%2A%29%29%29+as+s10%2C+add%28sum%28received_bytes%29%2Cmult%2811%2Ccount%28%2A%29%29%29+as+s11%2C+add%28sum%28received_bytes%29%2Cmult%2812%2Ccount%28%2A%29%29%29+as+s12%2C+add%28sum%28received_bytes%29%2Cmult%2813%2Ccount%28%2A%29%29%29+as+s13%2C+add%28sum%28received_bytes%29%2Cmult%2814%2Ccount%28%2A%29%29%29+as+s14%2C+add%28sum%28received_bytes%29%2Cmult%2815%2Ccount%28%2A%29%29%29+as+s15%2C+add%28sum%28received_bytes%29%2Cmult%2816%2Ccount%28%2A%29%29%29+as+s16%2C+add%28sum%28received_bytes%29%2Cmult%2817%2Ccount%28%2A%29%29%29+as+s17%2C+add%28sum%28received_bytes%29%2Cmult%2818%2Ccount%28%2A%29%29%29+as+s18%2C+add%28sum%28received_bytes%29%2Cmult%2819%2Ccount%28%2A%29%29%29+as+s19%2C+add%28sum%28received_bytes%29%2Cmult%2820%2Ccount%28%2A%29%29%29+as+s20%2C+add%28sum%28received_bytes%29%2Cmult%2821%2Ccount%28%2A%29%29%29+as+s21%2C+add%28sum%28received_bytes%29%2Cmult%2822%2Ccount%28%2A%29%29%29+as+s22%2C+add%28sum%28received_bytes%29%2Cmult%2823%2Ccount%28%2A%29%29%29+as+s23%2C+add%28sum%28received_bytes%29%2Cmult%2824%2Ccount%28%2A%29%29%29+as+s24%2C+add%28sum%28received_bytes%29%2Cmult%2825%2Ccount%28%2A%29%29%29+as+s25%2C+add%28sum%28received_bytes%29%2Cmult%2826%2Ccount%28%2A%29%29%29+as+s26%2C+add%28sum%28received_bytes%29%2Cmult%2827%2Ccount%28%2A%29%29%29+as+s27%2C+add%28sum%28received_bytes%29%2Cmult%2828%2Ccount%28%2A%29%29%29+as+s28%2C+add%28sum%28received_bytes%29%2Cmult%2829%2Ccount%28%2A%29%29%29+as+s29%2C+add%28sum%28received_bytes%29%2Cmult%2830%2Ccount%28%2A%29%29%29+as+s30%2C+add%28sum%28received_bytes%29%2Cmult%2831%2Ccount%28%2A%29%29%29+as+s31%2C+add%28sum%28received_bytes%29%2Cmult%2832%2Ccount%28%2A%29%29%29+as+s32%2C+add%28sum%28received_bytes%29%2Cmult%2833%2Ccount%28%2A%29%29%29+as+s33%2C+add%28sum%28received_bytes%29%2Cmult%2834%2Ccount%28%2A%29%29%29+as+s34%2C+add%28sum%28received_bytes%29%2Cmult%2835%2Ccount%28%2A%29%29%29+as+s35%2C+add%28sum%28received_bytes%29%2Cmult%2836%2Ccount%28%2A%29%29%29+as+s36%2C+add%28sum%28received_bytes%29%2Cmult%2837%2Ccount%28%2A%29%29%29+as+s37%2C+add%28sum%28received_bytes%29%2Cmult%2838%2Ccount%28%2A%29%29%29+as+s38%2C+add%28sum%28received_bytes%29%2Cmult%2839%2Ccount%28%2A%29%29%29+as+s39%2C+add%28sum%28received_bytes%29%2Cmult%2840%2Ccount%28%2A%29%29%29+as+s40%2C+add%28sum%28received_bytes%29%2Cmult%2841%2Ccount%28%2A%29%29%29+as+s41%2C+add%28sum%28received_bytes%29%2Cmult%2842%2Ccount%28%2A%29%29%29+as+s42%2C+add%28sum%28received_bytes%29%2Cmult%2843%2Ccount%28%2A%29%29%29+as+s43%2C+add%28sum%28received_bytes%29%2Cmult%2844%2Ccount%28%2A%29%29%29+as+s44%2C+add%28sum%28received_bytes%29%2Cmult%2845%2Ccount%28%2A%29%29%29+as+s45%2C+add%28sum%28received_bytes%29%2Cmult%2846%2Ccount%28%2A%29%29%29+as+s46%2C+add%28sum%28received_bytes%29%2Cmult%2847%2Ccount%28%2A%29%29%29+as+s47%2C+add%28sum%28received_bytes%29%2Cmult%2848%2Ccount%28%2A%29%29%29+as+s48%2C+add%28sum%28received_bytes%29%2Cmult%2849%2Ccount%28%2A%29%29%29+as+s49%2C+add%28sum%28received_bytes%29%2Cmult%2850%2Ccount%28%2A%29%29%29+as+s50%2C+add%28sum%28received_bytes%29%2Cmult%2851%2Ccount%28%2A%29%29%29+as+s51%2C+add%28sum%28received_bytes%29%2Cmult%2852%2Ccount%28%2A%29%29%29+as+s52%2C+add%28sum%28received_bytes%29%2Cmult%2853%2Ccount%28%2A%29%29%29+as+s53%2C+add%28sum%28received_bytes%29%2Cmult%2854%2Ccount%28%2A%29%29%29+as+s54%2C+add%28sum%28received_bytes%29%2Cmult%2855%2Ccount%28%2A%29%29%29+as+s55%2C+add%28sum%28received_bytes%29%2Cmult%2856%2Ccount%28%2A%29%29%29+as+s56%2C+add%28sum%28received_bytes%29%2Cmult%2857%2Ccount%28%2A%29%29%29+as+s57%2C+add%28sum%28received_bytes%29%2Cmult%2858%2Ccount%28%2A%29%29%29+as+s58%2C+add%28sum%28received_bytes%29%2Cmult%2859%2Ccount%28%2A%29%29%29+as+s59%2C+add%28sum%28received_bytes%29%2Cmult%2860%2Ccount%28%2A%29%29%29+as+s60%2C+add%28sum%28received_bytes%29%2Cmult%2861%2Ccount%28%2A%29%29%29+as+s61%2C+add%28sum%28received_bytes%29%2Cmult%2862%2Ccount%28%2A%29%29%29+as+s62%2C+add%28sum%28received_bytes%29%2Cmult%2863%2Ccount%28%2A%29%29%29+as+s63%2C+add%28sum%28received_bytes%29%2Cmult%2864%2Ccount%28%2A%29%29%29+as+s64%2C+add%28sum%28received_bytes%29%2Cmult%2865%2Ccount%28%2A%29%29%29+as+s65%2C+add%28sum%28received_bytes%29%2Cmult%2866%2Ccount%28%2A%29%29%29+as+s66%2C+add%28sum%28received_bytes%29%2Cmult%2867%2Ccount%28%2A%29%29%29+as+s67%2C+add%28sum%28received_bytes%29%2Cmult%2868%2Ccount%28%2A%29%29%29+as+s68%2C+add%28sum%28received_bytes%29%2Cmult%2869%2Ccount%28%2A%29%29%29+as+s69%2C+add%28sum%28received_bytes%29%2Cmult%2870%2Ccount%28%2A%29%29%29+as+s70%2C+add%28sum%28received_bytes%29%2Cmult%2871%2Ccount%28%2A%29%29%29+as+s71%2C+add%28sum%28received_bytes%29%2Cmult%2872%2Ccount%28%2A%29%29%29+as+s72%2C+add%28sum%28received_bytes%29%2Cmult%2873%2Ccount%28%2A%29%29%29+as+s73%2C+add%28sum%28received_bytes%29%2Cmult%2874%2Ccount%28%2A%29%29%29+as+s74%2C+add%28sum%28received_bytes%29%2Cmult%2875%2Ccount%28%2A%29%29%29+as+s75%2C+add%28sum%28received_bytes%29%2Cmult%2876%2Ccount%28%2A%29%29%29+as+s76%2C+add%28sum%28received_bytes%29%2Cmult%2877%2Ccount%28%2A%29%29%29+as+s77%2C+add%28sum%28received_bytes%29%2Cmult%2878%2Ccount%28%2A%29%29%29+as+s78%2C+add%28sum%28received_bytes%29%2Cmult%2879%2Ccount%28%2A%29%29%29+as+s79%2C+add%28sum%28received_bytes%29%2Cmult%2880%2Ccount%28%2A%29%29%29+as+s80%2C+add%28sum%28received_bytes%29%2Cmult%2881%2Ccount%28%2A%29%29%29+as+s81%2C+add%28sum%28received_bytes%29%2Cmult%2882%2Ccount%28%2A%29%29%29+as+s82%2C+add%28sum%28received_bytes%29%2Cmult%2883%2Ccount%28%2A%29%29%29+as+s83%2C+add%28sum%28received_bytes%29%2Cmult%2884%2Ccount%28%2A%29%29%29+as+s84%2C+add%28sum%28received_bytes%29%2Cmult%2885%2Ccount%28%2A%29%29%29+as+s85%2C+add%28sum%28received_bytes%29%2Cmult%2886%2Ccount%28%2A%29%29%29+as+s86%2C+add%28sum%28received_bytes%29%2Cmult%2887%2Ccount%28%2A%29%29%29+as+s87%2C+add%28sum%28received_bytes%29%2Cmult%2888%2Ccount%28%2A%29%29%29+as+s88%2C+add%28sum%28received_bytes%29%2Cmult%2889%2Ccount%28%2A%29%29%29+as+s89%29"
+  }
