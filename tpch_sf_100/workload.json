@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "description": "TPC-H scale factor 100 (8 tables, 866,037,932 rows) run as 22 Solr streaming expressions",
+  "collections": [
+    { "name": "lineitem", "configset-path": "configsets/lineitem" },
+    { "name": "orders",   "configset-path": "configsets/orders" },
+    { "name": "partsupp", "configset-path": "configsets/partsupp" },
+    { "name": "part",     "configset-path": "configsets/part" },
+    { "name": "customer", "configset-path": "configsets/customer" },
+    { "name": "supplier", "configset-path": "configsets/supplier" },
+    { "name": "nation",   "configset-path": "configsets/nation" },
+    { "name": "region",   "configset-path": "configsets/region" }
+  ],
+  "corpora": [
+    {
+      "name": "tpch_sf_100",
+      "base-url": "https://dbyiw3u3rf9yr.cloudfront.net/corpora/tpch",
+      "documents": [
+        { "source-file": "lineitem.json.bz2", "target-collection": "lineitem", "document-count": 600037902, "compressed-bytes": 16580889617, "uncompressed-bytes": 221450878888 },
+        { "source-file": "orders.json.bz2",   "target-collection": "orders",   "document-count": 150000000, "compressed-bytes": 3564779397, "uncompressed-bytes": 38478057782 },
+        { "source-file": "partsupp.json.bz2", "target-collection": "partsupp", "document-count": 80000000, "compressed-bytes": 1850766877, "uncompressed-bytes": 17961210584 },
+        { "source-file": "part.json", "target-collection": "part", "document-count": 20000000, "uncompressed-bytes": 4711233259 },
+        { "source-file": "customer.json", "target-collection": "customer", "document-count": 15000000, "uncompressed-bytes": 4066991331 },
+        { "source-file": "supplier.json", "target-collection": "supplier", "document-count": 1000000, "uncompressed-bytes": 232769935 },
+        { "source-file": "nation.json",   "target-collection": "nation",   "document-count": 25, "uncompressed-bytes": 3574 },
+        { "source-file": "region.json",   "target-collection": "region",   "document-count": 5, "uncompressed-bytes": 589 }
+      ]
+    }
+  ],
+  "operations": [
+    {{ benchmark.collect(parts="operations/*.json") }}
+  ],
+  "test_procedures": [
+    {{ benchmark.collect(parts="test_procedures/*.json") }}
+  ]
+}

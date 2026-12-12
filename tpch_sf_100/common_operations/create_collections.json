@@ -1,0 +1,80 @@
+{
+    "name": "create-lineitem",
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "lineitem",
+      "configset-path": "configsets/lineitem",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {
+    "name": "create-orders",
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "orders",
+      "configset-path": "configsets/orders",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {
+    "name": "create-partsupp",
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "partsupp",
+      "configset-path": "configsets/partsupp",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {
+    "name": "create-part",
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "part",
+      "configset-path": "configsets/part",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {
+    "name": "create-customer",
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "customer",
+      "configset-path": "configsets/customer",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {
+    "name": "create-supplier",
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "supplier",
+      "configset-path": "configsets/supplier",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {
+    "name": "create-nation",
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "nation",
+      "configset-path": "configsets/nation",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {
+    "name": "create-region",
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "region",
+      "configset-path": "configsets/region",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  }
