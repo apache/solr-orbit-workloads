@@ -1,0 +1,8 @@
+{
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "elb_logs",
+      {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true,
+      "ignore-missing": true
+    }
+  }

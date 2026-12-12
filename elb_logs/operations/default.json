@@ -1,0 +1,44 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "zoneless-date-fields": [
+      "@timestamp",
+      "request_creation_time"
+    ],
+    "coerce-integer-fields": [
+      "client_port",
+      "elb_status_code",
+      "matched_rule_priority",
+      "received_bytes",
+      "sent_bytes",
+      "target_port",
+      "target_status_code"
+    ]
+  },
+  {
+    "name": "flush-index",
+    "operation-type": "raw-request",
+    "path": "/{{ collection_name | default('elb_logs') }}/_flush",
+    "method": "POST"
+  },
+  {
+    "name": "refresh-index",
+    "operation-type": "commit",
+    "collection": "{{ collection_name | default('elb_logs') }}"
+  },
+  {
+    "name": "force-merge-index",
+    "operation-type": "optimize",
+    "request-timeout": {{ request_timeout | default(7200) | tojson }},
+    "collection": "{{ collection_name | default('elb_logs') }}",
+    "max-segments": {{ max_num_segments | default(1) | tojson }}
+  },
+  {
+    "name": "wait-until-merges-finish-index",
+    "operation-type": "wait-for-merges",
+    "retry-wait-period": 2.0,
+    "max-wait-seconds": 600,
+    "include-in-reporting": false
+  }
