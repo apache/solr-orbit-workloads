@@ -1,0 +1,56 @@
+{
+    "name": "commit-lineitem",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "lineitem"
+    }
+  },
+  {
+    "name": "commit-orders",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "orders"
+    }
+  },
+  {
+    "name": "commit-partsupp",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "partsupp"
+    }
+  },
+  {
+    "name": "commit-part",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "part"
+    }
+  },
+  {
+    "name": "commit-customer",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "customer"
+    }
+  },
+  {
+    "name": "commit-supplier",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "supplier"
+    }
+  },
+  {
+    "name": "commit-nation",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "nation"
+    }
+  },
+  {
+    "name": "commit-region",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "region"
+    }
+  }
