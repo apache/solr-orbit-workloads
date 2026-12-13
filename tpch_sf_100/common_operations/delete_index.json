@@ -1,0 +1,72 @@
+{
+    "name": "delete-collection-lineitem",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "lineitem",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-orders",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "orders",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-partsupp",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "partsupp",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-part",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "part",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-customer",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "customer",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-supplier",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "supplier",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-nation",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "nation",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "name": "delete-collection-region",
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "region",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  }

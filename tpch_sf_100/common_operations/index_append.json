@@ -1,0 +1,38 @@
+{
+    "operation": "index-append",
+    "warmup-time-period": {{ warmup_time_period | default(120) | tojson }},
+    "clients": {{bulk_indexing_clients | default(8)}},
+    "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+  },
+  {
+    "name": "commit-after-index-lineitem",
+    "operation": {"operation-type": "commit", "collection": "lineitem"}
+  },
+{
+    "name": "commit-after-index-orders",
+    "operation": {"operation-type": "commit", "collection": "orders"}
+  },
+{
+    "name": "commit-after-index-partsupp",
+    "operation": {"operation-type": "commit", "collection": "partsupp"}
+  },
+{
+    "name": "commit-after-index-part",
+    "operation": {"operation-type": "commit", "collection": "part"}
+  },
+{
+    "name": "commit-after-index-customer",
+    "operation": {"operation-type": "commit", "collection": "customer"}
+  },
+{
+    "name": "commit-after-index-supplier",
+    "operation": {"operation-type": "commit", "collection": "supplier"}
+  },
+{
+    "name": "commit-after-index-nation",
+    "operation": {"operation-type": "commit", "collection": "nation"}
+  },
+{
+    "name": "commit-after-index-region",
+    "operation": {"operation-type": "commit", "collection": "region"}
+  }

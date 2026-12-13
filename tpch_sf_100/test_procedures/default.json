@@ -1,0 +1,31 @@
+{
+  "name": "tpch_sf_100",
+  "description": "Indexes the TPC-H sf=100 dataset (8 tables, 866M rows) and runs the 22 TPC-H queries as PPL against the analytics engine. Tasks that run an operation left out of the conversion were removed; CONVERTED.md lists them.",
+  "default": true,
+  "schedule": [
+    {% with default_index_settings={}, collection_name="_all" %}
+    {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
+    {% endwith %}
+    
+    
+  ]
+},
+{
+  "name": "streaming",
+  "description": "Indexes the corpus, then runs the 22 TPC-H queries as Solr streaming expressions, which the original writes in PPL.",
+  "default": false,
+  "schedule": [
+    {% with default_index_settings={}, collection_name="_all" %}
+    {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+    {% endwith %}
+    {{ benchmark.collect(parts="streaming/tpch-schedule.json") }}
+  ]
+},
+{
+  "name": "streaming-query-only",
+  "description": "Runs the 22 queries as Solr streaming expressions on collections that are already loaded: no indexing, no deletion of collections.",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="streaming/tpch-schedule.json") }}
+  ]
+}

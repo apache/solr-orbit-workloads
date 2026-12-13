@@ -1,0 +1,48 @@
+{"name": "optimize-lineitem", "operation": {
+    "operation-type": "optimize", "collection": "lineitem",
+    "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-orders", "operation": {
+    "operation-type": "optimize", "collection": "orders",
+    "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-partsupp", "operation": {
+    "operation-type": "optimize", "collection": "partsupp",
+    "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-part", "operation": {
+    "operation-type": "optimize", "collection": "part",
+    "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-customer", "operation": {
+    "operation-type": "optimize", "collection": "customer",
+    "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-supplier", "operation": {
+    "operation-type": "optimize", "collection": "supplier",
+    "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-nation", "operation": {
+    "operation-type": "optimize", "collection": "nation",
+    "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+},
+{"name": "optimize-region", "operation": {
+    "operation-type": "optimize", "collection": "region",
+    "request-timeout": {{ request_timeout | default(60) | tojson }}{% if max_segments is defined %},
+    "max-segments": {{ max_segments }}{% endif %}
+  }
+}
