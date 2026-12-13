@@ -1,0 +1,9 @@
+{
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "treccovid",
+      "configset-path": "configsets/treccovid",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(2) }}
+    }
+  }

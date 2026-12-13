@@ -1,0 +1,51 @@
+    {
+      "name": "index-merge-search",
+      "description": "Indexes the corpus with vector embedding and then runs queries with vector embedding.",
+      "default": true,
+      "schedule": [
+        
+        {
+          "operation": {"operation-type": "delete-collection", "collection": "treccovid", "delete-configset": true, "ignore-missing": true}
+        },
+        
+        
+        
+        
+        
+        {% with default_index_settings={
+          "index.refresh_interval": "5s",
+          "index.translog.flush_threshold_size": "1g"
+        } %}
+        {{ benchmark.collect(parts="../common_operations/create_index.json") }},
+        {% endwith %}
+        {% with default_index_settings={}, collection_name="treccovid" %}
+        {{ benchmark.collect(parts="../common_operations/check_cluster_health.json") }},
+        {% endwith %}
+        {"name": "upload-text-to-vector-model", "operation": {"operation-type": "raw-request", "method": "PUT", "path": "/solr/treccovid/schema/text-to-vector-model-store", "body": {"name": "text-to-vector", "class": "dev.langchain4j.model.openai.OpenAiEmbeddingModel", "params": {"baseUrl": "{{ embedding_base_url | default('http://localhost:8000/v1') }}", "apiKey": "{{ embedding_api_key | default('none') }}", "modelName": "{{ embedding_model_name | default('all-mpnet-base-v2') }}", "timeout": 120, "maxRetries": 1}}}}, {"name": "reload-collection-with-the-model", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=RELOAD&name=treccovid&wt=json"}},
+        {
+          "operation": "index-append",
+          "warmup-time-period": 60,
+          "clients": {{bulk_indexing_clients | default(1)}},
+          "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+        },
+        {
+          "name": "commit-after-index",
+          "operation": {"operation-type": "commit", "collection": "treccovid"}
+        },
+        {{ benchmark.collect(parts="../common_operations/force_merge.json") }},
+        {
+          "operation": "match-all",
+          "warmup-iterations": {{warmup_iterations | default(500) | tojson}},
+          "iterations": {{iterations | default(500) | tojson }},
+          "target-throughput": {{ target_throughput | default(100) | tojson}},
+          "clients": {{ search_clients | default(1) }}
+        },
+        {
+          "operation": "semantic-search",
+          "warmup-iterations": {{warmup_iterations | default(100) | tojson}},
+          "iterations": {{iterations | default(100) | tojson }},
+          "target-throughput": {{ target_throughput | default(10) | tojson}},
+          "clients": {{ search_clients | default(1)}}
+        }
+      ]
+    }
