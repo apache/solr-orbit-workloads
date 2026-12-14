@@ -1,0 +1,44 @@
+{% import "benchmark.helpers" as benchmark with context %}
+
+{
+  "version": 2,
+  "description": "Neural Search Benchmark for different search methods",
+  "collections": [
+    {
+      "name": "{{ collection_name }}",
+      "configset-path": "configsets/quora-dense-embedding"
+    }
+  ],
+  "corpora": [
+    {
+      "name": "quora",
+      "base-url": "https://dbyiw3u3rf9yr.cloudfront.net/corpora/neural_search",
+      "documents": [
+        {
+          "source-file": "corpus.json.bz2",
+          "document-count": 522931,
+          "compressed-bytes": 10652253,
+          "uncompressed-bytes": 63335960
+        }
+      ]
+    },
+    {
+      "name": "abo",
+      "base-url": "https://dbyiw3u3rf9yr.cloudfront.net/corpora/neural_search",
+      "documents": [
+        {
+          "source-file": "documents.json.bz2",
+          "document-count": 123511,
+          "compressed-bytes": 805130341,
+          "uncompressed-bytes": 1156323739
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {{ benchmark.collect(parts="operations/*.json") }}
+  ],
+  "test_procedures": [
+    {{ benchmark.collect(parts="test_procedures/*.json") }}
+  ]
+}

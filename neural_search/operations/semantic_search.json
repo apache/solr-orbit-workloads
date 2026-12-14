@@ -1,0 +1,13 @@
+{
+    "name": "semantic-search",
+    "operation-type": "search",
+    "variable-queries": {{variable_queries | default(0)}},
+    "param-source": "neural-search-source",
+    "nested": "{{nested}}",
+    "body": {
+      "query": "_query_:\"{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{ k }}}What are some of the best science projects?\"",
+      "limit": {{query_size | default(10)}},
+      "fields": "text"
+    },
+    "collection": "{{ collection_name }}"
+  }

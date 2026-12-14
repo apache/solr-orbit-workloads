@@ -1,0 +1,24 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(100)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "corpora": "{{ corpora_name }}",
+    "update-handler": "update/json/docs",
+    "collection": "{{ collection_name }}"
+  },
+  {
+    "name": "wait-until-merges-finish",
+    "operation-type": "wait-for-merges",
+    "retry-wait-period": 2.0,
+    "max-wait-seconds": 600,
+    "include-in-reporting": false
+  },
+  {
+    "name": "match-all",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*"
+    },
+    "collection": "{{ collection_name }}"
+  }
