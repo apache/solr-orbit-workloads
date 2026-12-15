@@ -1,0 +1,13 @@
+{
+    "name": "index",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "update-handler": "update/json/docs",
+    "zoneless-date-fields": [
+      "date"
+    ],
+    "geo-point-fields": [
+      "location"
+    ]
+  }

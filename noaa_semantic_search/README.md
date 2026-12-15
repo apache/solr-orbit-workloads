@@ -1,0 +1,67 @@
+## NOAA Semantic Search workload (hybrid queries over weather data)
+
+The workload indexes a daily weather measurement dataset from [NOAA](ftp://ftp.ncdc.noaa.gov/pub/data/ghcn/daily/by_year/) and compares a hybrid query with the plain `bool` query over the same three conditions.
+
+**Despite its name there is no embedding, no model and no vector in it.** Every query is a plain `term`, `range` or date range over weather fields; a hybrid query runs them as separate queries and merges the lists with Solr's combiner.
+
+### Dataset
+
+33,659,481 documents (995,480,468 bytes compressed). The `--test-mode` files of 1,000 documents are hosted.
+
+### Example document
+
+```json
+{
+  "date": "2016-01-01T00:00:00",
+  "TAVG": 22.9,
+  "station": {
+    "elevation": 34.0,
+    "name": "SHARJAH INTER. AIRP",
+    "country": "United",
+    "gsn_flag": "GSN",
+    "location": {"lat": 25.333, "lon": 55.517},
+    "country_code": "AE",
+    "wmo_id": "41196",
+    "id": "AE000041196"
+  },
+  "TMIN": 15.5
+}
+```
+
+`TRANGE` is a range field: a document holds its two bounds, and a query on it asks for the stored range to intersect the query's.
+
+### Procedures
+
+* `hybrid-query-aggs-light` (the default): deletes and creates the collection, indexes the corpus, then runs the single-query hybrid and aggregation operations over a small set of documents.
+* `hybrid-query-aggs-full`: the same, followed by the multi-query operations and the single-query ones over a medium and a large set.
+* `create-and-index`: creates the collection and indexes the corpus, no queries.
+* `hybrid-query-aggs-no-index`: the queries of `hybrid-query-aggs-full` against a collection that is already loaded.
+* `hybrid-search-sorting`: hybrid and `bool` queries with a sort on two fields, against a loaded collection.
+* `search-profiling`: two hybrid queries with aggregations, for looking at what a request does.
+* `hybrid-search-create-index-and-complex-queries`: indexes the corpus, then runs the hybrid queries with several queries, aggregations and a sort.
+
+### Parameters
+
+* `num_shards` (default: `1`), `replication_factor` (default: `1`): shape of the collection.
+* `max_segments`: segments to optimize to; the optimize runs without a segment limit when it is not set.
+* `bulk_size` (default: `5000`), `bulk_indexing_clients` (default: `8`), `ingest_percentage` (default: `100`), `error_level` (default: `non-fatal`).
+* `search_clients` (default: `1`), `warmup_iterations` (default: `25`), `test_iterations` (default: `100`), `target_throughput` (default: `2`).
+* Each hybrid and aggregation operation also reads `<operation>_warmup_iterations`, `<operation>_test_iteration` and `<operation>_target_throughput`, with the operation's name written with underscores (`aggs_query_term_min_hybrid_target_throughput`).
+
+### Hybrid queries
+
+Solr's combiner has one built-in algorithm, reciprocal rank fusion. The workload merges the lists with it, `rank_constant` 60 (`combiner.rrf.k`), and every list contributes `shards.rows` documents from each shard. The OpenSearch workload of this name merges them with its normalization processor, which scales each list to 0..1 (`min_max`) and averages the scores. The two orders are not the same: on the first 100,000 documents the ten operations that return a top 100 returned the same documents on both engines, and the order of the lists beyond the first ten differs where three queries are merged.
+
+A hybrid query with one query is accepted. The combiner takes up to five (`maxCombinerQueries`).
+
+### Aggregations next to a hybrid query
+
+The `min`, `max`, `avg` and `sum` aggregations and a `terms` aggregation that holds them run as JSON facets. Solr computes them over every document that any of the queries matches. OpenSearch 3.10.0 computes them over a subset whose size depends on the `size` of the request, so the buckets and values of the two engines are not equal, and a time measured here is not a time for the same amount of work.
+
+### Left out
+
+* the aggregations with a geohash grid and a date histogram, and with a range and significant terms next to a hybrid query;
+* the operations with `search_after` next to a hybrid or a `bool` query, and a hybrid query sorted by `_score` (OpenSearch 3.10.0 itself refuses the ascending one);
+* the creation of the search pipeline and the concurrent segment search setting, which Solr does not have.
+
+The parameter files of the OpenSearch workload are not shipped: all four exist to switch concurrent segment search.

@@ -1,0 +1,380 @@
+{
+    "name": "bool-only-term-range-date",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA (TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *]) date:[2016-06-04T00:00:00Z TO *])",
+      "limit": 100
+    }
+  },
+  {
+    "name": "hybrid-query-only-term-range-date",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      }
+    }
+  },
+  {
+    "name": "aggs-query-term-min-hybrid",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 500,
+          "facet": {
+            "tmin": "min(TMIN)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-min-avg-sum-hybrid",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "max_temp": "max(TMAX)",
+        "avg_temp": "avg(TAVG)",
+        "sum_temp": "sum(THIC)"
+      }
+    }
+  },
+  {
+    "name": "hybrid-query-only-range",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -50] AND TRANGE_lte:[-100 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      }
+    }
+  },
+  {
+    "name": "aggs-query-term-min-hybrid-one-subquery",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -50] AND TRANGE_lte:[-100 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 500,
+          "facet": {
+            "tmin": "min(TMIN)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-min-avg-sum-hybrid-one-subquery",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -50] AND TRANGE_lte:[-100 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "max_temp": "max(TMAX)",
+        "avg_temp": "avg(TAVG)",
+        "sum_temp": "sum(THIC)"
+      }
+    }
+  },
+  {
+    "name": "hybrid-query-only-range-medium-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -7] AND TRANGE_lte:[-90 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      }
+    }
+  },
+  {
+    "name": "aggs-query-term-min-hybrid-one-subquery-medium-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -7] AND TRANGE_lte:[-90 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 500,
+          "facet": {
+            "tmin": "min(TMIN)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-min-avg-sum-hybrid-one-subquery-medium-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -7] AND TRANGE_lte:[-90 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "max_temp": "max(TMAX)",
+        "avg_temp": "avg(TAVG)",
+        "sum_temp": "sum(THIC)"
+      }
+    }
+  },
+  {
+    "name": "hybrid-query-only-range-large-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 35] AND TRANGE_lte:[1 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      }
+    }
+  },
+  {
+    "name": "aggs-query-term-min-hybrid-one-subquery-large-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 35] AND TRANGE_lte:[1 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "station": {
+          "type": "terms",
+          "field": "station_id",
+          "limit": 500,
+          "facet": {
+            "tmin": "min(TMIN)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-min-avg-sum-hybrid-one-subquery-large-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 35] AND TRANGE_lte:[1 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "max_temp": "max(TMAX)",
+        "avg_temp": "avg(TAVG)",
+        "sum_temp": "sum(THIC)"
+      }
+    }
+  }
