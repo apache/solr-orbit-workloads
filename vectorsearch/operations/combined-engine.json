@@ -1,0 +1,150 @@
+{
+    "name": "delete-index-lucene-fp32",
+    "operation-type": "delete-collection",
+    "only-if-exists": true,
+    "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
+  },
+  {
+    "name": "create-index-lucene-fp32",
+    "operation-type": "create-collection",
+    "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
+  },
+  {
+    "name": "custom-vector-bulk-lucene-fp32",
+    "operation-type": "bulk-vector-data-set",
+    "field": "{{ target_field_name | default('target_field') }}",
+    "bulk_size": {{ target_index_bulk_size | default(500) }},
+    "data_set_format": "{{ target_index_bulk_index_data_set_format | default('hdf5') }}",
+    "data_set_path": "{{ target_index_bulk_index_data_set_path }}",
+    "data_set_corpus": "{{ target_index_bulk_index_data_set_corpus }}",
+    "num_vectors": {{ target_index_num_vectors | default(-1) }},
+    "id-field-name": "{{ id_field_name }}",
+    "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
+  },
+  {
+    "name": "refresh-index-lucene-fp32",
+    "operation-type": "commit",
+    "retries": 100,
+    "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
+  },
+  {
+    "name": "force-merge-lucene-fp32",
+    "operation-type": "optimize",
+    "request-timeout": {{ target_index_force_merge_timeout | default(7200) }},
+    "mode": "polling",
+    "include-in-results_publishing": true,
+    "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}",
+    "max-segments": {{ target_index_max_num_segments | default(1) }}
+  },
+  {
+    "name": "prod-queries-lucene-fp32",
+    "operation-type": "vector-search",
+    {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
+    "detailed-results": true,
+    "k": {{ query_k | default(100) }},
+    "field": "{{ target_field_name | default('target_field') }}",
+    "data_set_format": "{{ query_data_set_format | default('hdf5') }}",
+    "data_set_path": "{{ query_data_set_path }}",
+    "data_set_corpus": "{{ query_data_set_corpus }}",
+    "neighbors_data_set_path": "{{ neighbors_data_set_path }}",
+    "neighbors_data_set_corpus": "{{ neighbors_data_set_corpus }}",
+    "neighbors_data_set_format": "{{ neighbors_data_set_format | default('hdf5') }}",
+    "num_vectors": {{ lucene_query_count | default(query_count | default(-1)) }},
+    "id-field-name": "{{ id_field_name }}",
+    "body": {{ query_body | default({}) | tojson }},
+    "repetitions": {{ number_of_repetitions | default(1) }},
+    "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
+  },
+  {
+    "name": "radial-queries-lucene-max-distance",
+    "operation-type": "vector-search",
+    {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
+    "detailed-results": true,
+    "field": "{{ target_field_name | default('target_field') }}",
+    "data_set_format": "{{ query_data_set_format | default('hdf5') }}",
+    "data_set_path": "{{ query_data_set_path }}",
+    "data_set_corpus": "{{ query_data_set_corpus }}",
+    "neighbors_data_set_path": "{{ radial_neighbors_data_set_path }}",
+    "neighbors_data_set_corpus": "{{ radial_neighbors_data_set_corpus }}",
+    "neighbors_data_set_format": "{{ neighbors_data_set_format | default('hdf5') }}",
+    "num_vectors": {{ lucene_radial_query_count | default(radial_query_count | default(query_count | default(-1))) }},
+    "id-field-name": "{{ id_field_name }}",
+    "body": {{ radial_query_body | default({} if radial_per_query is defined else {"size": radial_query_size | default(1000)}) | tojson }},
+    "repetitions": {{ number_of_repetitions | default(1) }},
+    "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
+  },
+  {
+    "name": "radial-queries-lucene-min-score",
+    "operation-type": "vector-search",
+    {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
+    "detailed-results": true,
+    "field": "{{ target_field_name | default('target_field') }}",
+    "data_set_format": "{{ query_data_set_format | default('hdf5') }}",
+    "data_set_path": "{{ query_data_set_path }}",
+    "data_set_corpus": "{{ query_data_set_corpus }}",
+    "neighbors_data_set_path": "{{ radial_neighbors_data_set_path }}",
+    "neighbors_data_set_corpus": "{{ radial_neighbors_data_set_corpus }}",
+    "neighbors_data_set_format": "{{ neighbors_data_set_format | default('hdf5') }}",
+    "num_vectors": {{ lucene_radial_query_count | default(radial_query_count | default(query_count | default(-1))) }},
+    "id-field-name": "{{ id_field_name }}",
+    "body": {{ radial_query_body | default({} if radial_per_query is defined else {"size": radial_query_size | default(1000)}) | tojson }},
+    "repetitions": {{ number_of_repetitions | default(1) }},
+    "collection": "{{ lucene_fp32_index_name | default('lucene_fp32_index') }}"
+  },
+  {
+    "name": "delete-index-lucene-sq",
+    "operation-type": "delete-collection",
+    "only-if-exists": true,
+    "collection": "{{ lucene_sq_index_name | default('lucene_sq_index') }}"
+  },
+  {
+    "name": "create-index-lucene-sq",
+    "operation-type": "create-collection",
+    "collection": "{{ lucene_sq_index_name | default('lucene_sq_index') }}"
+  },
+  {
+    "name": "custom-vector-bulk-lucene-sq",
+    "operation-type": "bulk-vector-data-set",
+    "field": "{{ target_field_name | default('target_field') }}",
+    "bulk_size": {{ target_index_bulk_size | default(500) }},
+    "data_set_format": "{{ target_index_bulk_index_data_set_format | default('hdf5') }}",
+    "data_set_path": "{{ target_index_bulk_index_data_set_path }}",
+    "data_set_corpus": "{{ target_index_bulk_index_data_set_corpus }}",
+    "num_vectors": {{ target_index_num_vectors | default(-1) }},
+    "id-field-name": "{{ id_field_name }}",
+    "collection": "{{ lucene_sq_index_name | default('lucene_sq_index') }}"
+  },
+  {
+    "name": "refresh-index-lucene-sq",
+    "operation-type": "commit",
+    "retries": 100,
+    "collection": "{{ lucene_sq_index_name | default('lucene_sq_index') }}"
+  },
+  {
+    "name": "force-merge-lucene-sq",
+    "operation-type": "optimize",
+    "request-timeout": {{ target_index_force_merge_timeout | default(7200) }},
+    "mode": "polling",
+    "include-in-results_publishing": true,
+    "collection": "{{ lucene_sq_index_name | default('lucene_sq_index') }}",
+    "max-segments": {{ target_index_max_num_segments | default(1) }}
+  },
+  {
+    "name": "prod-queries-lucene-sq",
+    "operation-type": "vector-search",
+    {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
+    "detailed-results": true,
+    "k": {{ query_k | default(100) }},
+    "field": "{{ target_field_name | default('target_field') }}",
+    "data_set_format": "{{ query_data_set_format | default('hdf5') }}",
+    "data_set_path": "{{ query_data_set_path }}",
+    "data_set_corpus": "{{ query_data_set_corpus }}",
+    "neighbors_data_set_path": "{{ neighbors_data_set_path }}",
+    "neighbors_data_set_corpus": "{{ neighbors_data_set_corpus }}",
+    "neighbors_data_set_format": "{{ neighbors_data_set_format | default('hdf5') }}",
+    "num_vectors": {{ lucene_sq_query_count | default(query_count | default(-1)) }},
+    "id-field-name": "{{ id_field_name }}",
+    "body": {{ query_body | default({}) | tojson }},
+    "repetitions": {{ number_of_repetitions | default(1) }},
+    "collection": "{{ lucene_sq_index_name | default('lucene_sq_index') }}"
+  }
