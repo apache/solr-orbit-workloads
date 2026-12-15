@@ -1,0 +1,26 @@
+
+  {
+    "operation": {
+      "name": "prod-queries",
+      "operation-type": "vector-search",
+      {% if hnsw_ef_search is defined %}"ef_search": {{ hnsw_ef_search }}, {% endif %}
+      "detailed-results": true,
+      "k": {{ query_k }},
+      "target_index_body": "{{ target_index_body }}",
+      "field": "{{ target_field_name | default('target_field') }}",
+      "data_set_format": "{{ query_data_set_format | default('hdf5') }}",
+      "data_set_path": "{{ query_data_set_path }}",
+      "data_set_corpus": "{{ query_data_set_corpus }}",
+      "neighbors_data_set_path": "{{ neighbors_data_set_path }}",
+      "neighbors_data_set_corpus": "{{ neighbors_data_set_corpus }}",
+      "neighbors_data_set_format": "{{ neighbors_data_set_format | default('hdf5') }}",
+      "num_vectors": {{ query_count | default(-1) }},
+      "id-field-name": "{{ id_field_name }}",
+      "body": {{ query_body | default ({}) | tojson }},
+      "filter_body": {{ filter_body | default ({}) | tojson }},
+      "filter_type": {{filter_type  | default ({}) | tojson }},
+      "repetitions": {{ number_of_repetitions | default(1)}},
+      "collection": "{{ target_index_name | default('target_index') }}"
+    },
+    "clients": {{ search_clients | default(1)}}
+  }

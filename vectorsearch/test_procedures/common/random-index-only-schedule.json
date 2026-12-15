@@ -1,0 +1,38 @@
+{
+    "operation": {
+      "name": "delete-target-index",
+      "operation-type": "delete-collection",
+      "collection": "{{ target_index_name | default('target_index') }}",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "operation": {
+      "name": "create-target-index",
+      "operation-type": "create-collection",
+      "collection": "{{ target_index_name | default('target_index') }}",
+      "configset-path": "configsets/target_index",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {
+    "operation": {
+      "name": "random-vector-indexing",
+      "operation-type": "bulk-index",
+      "param-source": "random-vector-bulk-param-source",
+      "dims": {{ target_index_dimension | default(768) | int }},
+      "collection_name": "{{ target_index_name | default('target_index') }}",
+      "field": "{{ target_field_name | default('target_field') }}",
+      "partitions": {{ partitions | default(1000) | int }},
+      "bulk-size": {{ target_index_bulk_size | default(100)}},
+      "detailed-results": true
+    },
+    "clients": {{ indexing_clients | default(10) | int }},
+    "iterations": {{ index_iterations | default(1) | int }}
+  },
+  {
+    "name": "refresh-target-index",
+    "operation": "refresh-target-index"
+  }

@@ -1,0 +1,48 @@
+{
+    "name": "force-merge",
+    "operation-type": "optimize",
+    "request-timeout": {{ target_index_force_merge_timeout | default(7200) }},
+    "mode": "polling",
+    "include-in-results_publishing": true,
+    "collection": "{{ target_index_name | default('target_index') }}",
+    "max-segments": {{ target_index_max_num_segments | default(1) }}
+  },
+  {
+    "name": "refresh-target-index",
+    "operation-type": "commit",
+    "retries": 100,
+    "collection": "{{ target_index_name | default('target_index') }}"
+  },
+  {
+    "name": "refresh-train-index",
+    "operation-type": "commit",
+    "retries": 100,
+    "collection": "{{ train_index_name | default('train_index') }}"
+  },
+  {
+    "name": "grpc-vector-bulk",
+    "operation-type": "proto-bulk-vector-data-set",
+    "field": "{{ target_field_name | default('target_field') }}",
+    "bulk_size": {{ target_index_bulk_size | default(500)}},
+    "data_set_format": "{{ target_index_bulk_index_data_set_format | default('hdf5') }}",
+    "data_set_path": "{{ target_index_bulk_index_data_set_path  }}",
+    "data_set_corpus": "{{ target_index_bulk_index_data_set_corpus  }}",
+    "num_vectors": {{ target_index_num_vectors | default(-1) }},
+    "id-field-name": "{{ id_field_name }}",
+    "filter_attributes": {{ target_dataset_filter_attributes | default([]) | tojson }},
+    "collection": "{{ target_index_name | default('target_index') }}"
+  },
+  {
+    "name": "grpc-cbor-vector-bulk",
+    "operation-type": "proto-bulk-vector-data-set",
+    "field": "{{ target_field_name | default('target_field') }}",
+    "bulk_size": {{ target_index_bulk_size | default(500)}},
+    "data_set_format": "{{ target_index_bulk_index_data_set_format | default('hdf5') }}",
+    "data_set_path": "{{ target_index_bulk_index_data_set_path  }}",
+    "data_set_corpus": "{{ target_index_bulk_index_data_set_corpus  }}",
+    "num_vectors": {{ target_index_num_vectors | default(-1) }},
+    "id-field-name": "{{ id_field_name }}",
+    "filter_attributes": {{ target_dataset_filter_attributes | default([]) | tojson }},
+    "document-format": "cbor",
+    "collection": "{{ target_index_name | default('target_index') }}"
+  }
