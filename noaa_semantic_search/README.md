@@ -36,9 +36,9 @@ The workload indexes a daily weather measurement dataset from [NOAA](ftp://ftp.n
 * `hybrid-query-aggs-full`: the same, followed by the multi-query operations and the single-query ones over a medium and a large set.
 * `create-and-index`: creates the collection and indexes the corpus, no queries.
 * `hybrid-query-aggs-no-index`: the queries of `hybrid-query-aggs-full` against a collection that is already loaded.
-* `hybrid-search-sorting`: hybrid and `bool` queries with a sort on two fields, against a loaded collection.
-* `search-profiling`: two hybrid queries with aggregations, for looking at what a request does.
-* `hybrid-search-create-index-and-complex-queries`: indexes the corpus, then runs the hybrid queries with several queries, aggregations and a sort.
+* `hybrid-search-sorting`: the three-condition `bool` and hybrid queries, each with and without a sort on two fields, against a loaded collection.
+* `search-profiling`: two hybrid queries, for looking at what a request does.
+* `hybrid-search-create-index-and-complex-queries`: indexes the corpus, then runs hybrid queries of one and of three conditions, two with aggregations and one with a sort.
 
 ### Parameters
 
@@ -50,7 +50,7 @@ The workload indexes a daily weather measurement dataset from [NOAA](ftp://ftp.n
 
 ### Hybrid queries
 
-Solr's combiner has one built-in algorithm, reciprocal rank fusion. The workload merges the lists with it, `rank_constant` 60 (`combiner.rrf.k`), and every list contributes `shards.rows` documents from each shard. The OpenSearch workload of this name merges them with its normalization processor, which scales each list to 0..1 (`min_max`) and averages the scores. The two orders are not the same: on the first 100,000 documents the ten operations that return a top 100 returned the same documents on both engines, and the order of the lists beyond the first ten differs where three queries are merged.
+Solr's combiner has one built-in algorithm, reciprocal rank fusion. The workload merges the lists with it, `rank_constant` 60 (`combiner.rrf.k`), and every list contributes `shards.rows` documents from each shard. The OpenSearch workload of this name merges them with its normalization processor, which scales each list to 0..1 (`min_max`) and averages the scores. The fused order is therefore not the one the `min_max` pipeline gives. Against OpenSearch 3.10.0 running its own reciprocal rank fusion on the first 100,000 documents, the six hybrid operations without aggregations returned the same set of documents; the order beyond the first ten differed in the two that merge three conditions without a sort.
 
 A hybrid query with one query is accepted. The combiner takes up to five (`maxCombinerQueries`).
 
