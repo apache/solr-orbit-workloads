@@ -56,12 +56,16 @@ A hybrid query with one query is accepted. The combiner takes up to five (`maxCo
 
 ### Aggregations next to a hybrid query
 
-The `min`, `max`, `avg` and `sum` aggregations and a `terms` aggregation that holds them run as JSON facets. Solr computes them over every document that any of the queries matches. OpenSearch 3.10.0 computes them over a subset whose size depends on the `size` of the request, so the buckets and values of the two engines are not equal, and a time measured here is not a time for the same amount of work.
+The `min`, `max`, `avg` and `sum` aggregations, a `terms` aggregation that holds them, a `range` on `TMAX` with `significant_terms` on `date` inside, and a monthly `date_histogram` with a `geohash_grid` of precision 2 inside run as JSON facets. Solr computes them over every document that any of the queries matches. OpenSearch 3.10.0 computes them over a subset whose size depends on the `size` of the request (7,876 of 46,633 documents at `size` 100 on the first 100,000 documents), so the buckets and values of the two engines are not equal, and a time measured here is not a time for the same amount of work. Against OpenSearch's plain query over the same union of conditions, the same 100,000 documents give equal document counts in every `TMAX` range, and 98.5 to 98.7 % of the (month, geohash cell) counts equal; a point on the edge of a cell lands in the lower cell in Solr's `heatmap` and in the upper one in OpenSearch. The `significant_terms` are ordered by `relatedness()` against the whole collection, not by OpenSearch's JLH score, so the ten dates of a bucket overlap only partly (5 to 10 of 10). The `date_histogram` starts at `date_range_start` and ends at `date_range_end`, which default to the data's range.
+
+### Sorting with `search_after`
+
+`bool-3-subqueries-sort-by-two-fields-search-after` (sort on `PRCP` descending and `date` ascending after `[5, 2]`) runs as a `cursorMark` built from those values, and returned the same 100 documents in the same order as OpenSearch on the first 100,000 documents.
 
 ### Left out
 
-* the aggregations with a geohash grid and a date histogram, and with a range and significant terms next to a hybrid query;
-* the operations with `search_after` next to a hybrid or a `bool` query, and a hybrid query sorted by `_score` (OpenSearch 3.10.0 itself refuses the ascending one);
+* the `search_after` operation sorted by `_score` next to the `bool` query: OpenSearch 3.10.0 answers it with an empty page (the scores of that query stay below 5) and Solr's scores reach 5.39, so the two engines would not answer the same;
+* the two `search_after` operations next to a hybrid query: Solr 10.1.0 refuses a `cursorMark` with the combiner, and OpenSearch 3.10.0 itself refuses the one sorted by `_score` ascending;
 * the creation of the search pipeline and the concurrent segment search setting, which Solr does not have.
 
 The parameter files of the OpenSearch workload are not shipped: all four exist to switch concurrent segment search.

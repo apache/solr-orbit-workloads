@@ -33,8 +33,20 @@
     "target-throughput": {{ aggs_query_term_min_hybrid_target_throughput or target_throughput | default(0) | tojson }},
     "clients": {{ search_clients | default(1) }}
   },
-  
-  
+  {
+    "operation": "aggs-query-date-histo-geohash-grid-hybrid",
+    "warmup-iterations": {{ aggs_query_date_histo_geohash_grid_hybrid_warmup_iterations or warmup_iterations | default(25) | tojson }},
+    "iterations": {{ aggs_query_date_histo_geohash_grid_hybrid_test_iteration or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ aggs_query_date_histo_geohash_grid_hybrid_target_throughput or target_throughput | default(0) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
+  {
+    "operation": "aggs-query-range-numeric-significant-terms-hybrid",
+    "warmup-iterations": {{ aggs_query_range_numeric_significant_terms_hybrid_warmup_iterations or warmup_iterations | default(25) | tojson }},
+    "iterations": {{ aggs_query_range_numeric_significant_terms_hybrid_test_iteration or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ aggs_query_range_numeric_significant_terms_hybrid_target_throughput or target_throughput | default(0) | tojson }},
+    "clients": {{ search_clients | default(1) }}
+  },
   
   {
     "operation": "hybrid-query-3-subqueries-sort-by-two-fields",

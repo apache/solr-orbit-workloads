@@ -16,6 +16,18 @@
     }
   },
   {
+    "name": "bool-3-subqueries-sort-by-two-fields-search-after",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA (TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *]) date:[2016-06-04T00:00:00Z TO *])",
+      "limit": 100,
+      "sort": "PRCP desc,date asc,id asc",
+      "params": {
+        "cursorMark": "AoMIQKAAAGIhfg=="
+      }
+    }
+  },
+  {
     "name": "hybrid-query-3-subqueries-no-sort",
     "operation-type": "search",
     "body": {

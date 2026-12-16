@@ -87,6 +87,136 @@
     }
   },
   {
+    "name": "aggs-query-date-histo-geohash-grid-hybrid",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+1MONTH",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "location": {
+              "type": "heatmap",
+              "field": "station_location",
+              "gridLevel": 2,
+              "format": "ints2D"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-range-numeric-significant-terms-hybrid",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100,
+        "fore": "(station_country_code:JA) OR ((TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])) OR (date:[2016-06-04T00:00:00Z TO *])",
+        "back": "*:*"
+      },
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "TMAX",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 0
+            },
+            {
+              "from": 0,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 20
+            },
+            {
+              "from": 20,
+              "to": 30
+            },
+            {
+              "from": 30
+            }
+          ],
+          "facet": {
+            "date": {
+              "type": "terms",
+              "field": "date",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "name": "aggs-query-min-avg-sum-hybrid",
     "operation-type": "search",
     "body": {
@@ -183,6 +313,112 @@
     }
   },
   {
+    "name": "aggs-query-date-histo-geohash-grid-hybrid-one-subquery",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -50] AND TRANGE_lte:[-100 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+1MONTH",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "location": {
+              "type": "heatmap",
+              "field": "station_location",
+              "gridLevel": 2,
+              "format": "ints2D"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-range-numeric-significant-terms-hybrid-one-subquery",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -50] AND TRANGE_lte:[-100 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100,
+        "fore": "((TRANGE_gte:[* TO -50] AND TRANGE_lte:[-100 TO *]))",
+        "back": "*:*"
+      },
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "TMAX",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 0
+            },
+            {
+              "from": 0,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 20
+            },
+            {
+              "from": 20,
+              "to": 30
+            },
+            {
+              "from": 30
+            }
+          ],
+          "facet": {
+            "date": {
+              "type": "terms",
+              "field": "date",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "name": "aggs-query-min-avg-sum-hybrid-one-subquery",
     "operation-type": "search",
     "body": {
@@ -267,6 +503,112 @@
     }
   },
   {
+    "name": "aggs-query-date-histo-geohash-grid-hybrid-one-subquery-medium-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -7] AND TRANGE_lte:[-90 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+1MONTH",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "location": {
+              "type": "heatmap",
+              "field": "station_location",
+              "gridLevel": 2,
+              "format": "ints2D"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-range-numeric-significant-terms-hybrid-one-subquery-medium-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO -7] AND TRANGE_lte:[-90 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100,
+        "fore": "((TRANGE_gte:[* TO -7] AND TRANGE_lte:[-90 TO *]))",
+        "back": "*:*"
+      },
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "TMAX",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 0
+            },
+            {
+              "from": 0,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 20
+            },
+            {
+              "from": 20,
+              "to": 30
+            },
+            {
+              "from": 30
+            }
+          ],
+          "facet": {
+            "date": {
+              "type": "terms",
+              "field": "date",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
     "name": "aggs-query-min-avg-sum-hybrid-one-subquery-medium-subset",
     "operation-type": "search",
     "body": {
@@ -345,6 +687,112 @@
           "limit": 500,
           "facet": {
             "tmin": "min(TMIN)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-date-histo-geohash-grid-hybrid-one-subquery-large-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 35] AND TRANGE_lte:[1 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100
+      },
+      "facet": {
+        "date": {
+          "type": "range",
+          "field": "date",
+          "gap": "+1MONTH",
+          "mincount": 1,
+          "start": "{{ date_range_start | default('1997-05-01T00:00:00Z') }}",
+          "end": "{{ date_range_end | default('2017-01-01T00:00:00Z') }}",
+          "facet": {
+            "location": {
+              "type": "heatmap",
+              "field": "station_location",
+              "gridLevel": 2,
+              "format": "ints2D"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "aggs-query-range-numeric-significant-terms-hybrid-one-subquery-large-subset",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 35] AND TRANGE_lte:[1 TO *])"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0"
+        ],
+        "shards.rows": 100,
+        "fore": "((TRANGE_gte:[* TO 35] AND TRANGE_lte:[1 TO *]))",
+        "back": "*:*"
+      },
+      "facet": {
+        "tmax": {
+          "type": "range",
+          "field": "TMAX",
+          "ranges": [
+            {
+              "to": -10
+            },
+            {
+              "from": -10,
+              "to": 0
+            },
+            {
+              "from": 0,
+              "to": 10
+            },
+            {
+              "from": 10,
+              "to": 20
+            },
+            {
+              "from": 20,
+              "to": 30
+            },
+            {
+              "from": 30
+            }
+          ],
+          "facet": {
+            "date": {
+              "type": "terms",
+              "field": "date",
+              "sort": "relatedness desc",
+              "facet": {
+                "relatedness": "relatedness($fore,$back)"
+              }
+            }
           }
         }
       }
