@@ -1,0 +1,100 @@
+{
+    "name": "bool-3-subqueries-no-sort",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA (TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *]) date:[2016-06-04T00:00:00Z TO *])",
+      "limit": 100
+    }
+  },
+  {
+    "name": "bool-3-subqueries-sort-by-two-fields",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA (TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *]) date:[2016-06-04T00:00:00Z TO *])",
+      "limit": 100,
+      "sort": "PRCP desc, date asc"
+    }
+  },
+  {
+    "name": "bool-3-subqueries-sort-by-two-fields-search-after",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA (TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *]) date:[2016-06-04T00:00:00Z TO *])",
+      "limit": 100,
+      "sort": "PRCP desc,date asc,id asc",
+      "params": {
+        "cursorMark": "AoMIQKAAAGIhfg=="
+      }
+    }
+  },
+  {
+    "name": "hybrid-query-3-subqueries-no-sort",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      }
+    }
+  },
+  {
+    "name": "hybrid-query-3-subqueries-sort-by-two-fields",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "(TRANGE_gte:[* TO 30] AND TRANGE_lte:[0 TO *])"
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      },
+      "sort": "PRCP desc, date asc"
+    }
+  }
