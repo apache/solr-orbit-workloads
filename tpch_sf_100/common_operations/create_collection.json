@@ -1,0 +1,64 @@
+{% with
+    task_name="create-collection-lineitem",
+    collection_name=(collection_prefix | default("")) ~ "lineitem",
+    configset_name=none,
+    configset_path="configsets/lineitem"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-orders",
+    collection_name=(collection_prefix | default("")) ~ "orders",
+    configset_name=none,
+    configset_path="configsets/orders"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-partsupp",
+    collection_name=(collection_prefix | default("")) ~ "partsupp",
+    configset_name=none,
+    configset_path="configsets/partsupp"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-part",
+    collection_name=(collection_prefix | default("")) ~ "part",
+    configset_name=none,
+    configset_path="configsets/part"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-customer",
+    collection_name=(collection_prefix | default("")) ~ "customer",
+    configset_name=none,
+    configset_path="configsets/customer"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-supplier",
+    collection_name=(collection_prefix | default("")) ~ "supplier",
+    configset_name=none,
+    configset_path="configsets/supplier"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-nation",
+    collection_name=(collection_prefix | default("")) ~ "nation",
+    configset_name=none,
+    configset_path="configsets/nation"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-region",
+    collection_name=(collection_prefix | default("")) ~ "region",
+    configset_name=none,
+    configset_path="configsets/region"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %}

@@ -38,9 +38,6 @@
     </autoSoftCommit>
   </updateHandler>
   <query>
-    <filterCache size="512" initialSize="512" autowarmCount="0"/>
-    <queryResultCache size="512" initialSize="512" autowarmCount="0"/>
-    <documentCache size="512" initialSize="512" autowarmCount="0"/>
     <enableLazyFieldLoading>true</enableLazyFieldLoading>
     <queryResultWindowSize>20</queryResultWindowSize>
     <queryResultMaxDocsCached>200</queryResultMaxDocsCached>
@@ -53,13 +50,13 @@
                     addHttpRequestToContext="false"/>
     <httpCaching never304="true" />
   </requestDispatcher>
-  <requestHandler name="/select" class="solr.SearchHandler">
+  <requestHandler name="/select" class="solr.SearchHandler" useParams="_SELECT">
     <lst name="defaults">
       <str name="echoParams">explicit</str>
       <int name="rows">10</int>
     </lst>
   </requestHandler>
-  <requestHandler name="/query" class="solr.SearchHandler">
+  <requestHandler name="/query" class="solr.SearchHandler" useParams="_QUERY">
     <lst name="defaults">
       <str name="echoParams">explicit</str>
       <str name="wt">json</str>

@@ -1,0 +1,21 @@
+{
+    "name": "force-merge",
+    "operation-type": "optimize",
+    "request-timeout": {{ optimize_timeout | default(target_index_force_merge_timeout | default(request_timeout | default(7200))) | tojson }},
+    "mode": "polling",
+    "include-in-results_publishing": true,
+    "collection": "{{ target_index_name | default('target_index') }}",
+    "max-segments": {{ target_index_max_num_segments | default(1) }}
+  },
+  {
+    "name": "refresh-target-index",
+    "operation-type": "commit",
+    "retries": 100,
+    "collection": "{{ target_index_name | default('target_index') }}"
+  },
+  {
+    "name": "refresh-train-index",
+    "operation-type": "commit",
+    "retries": 100,
+    "collection": "{{ train_index_name | default('train_index') }}"
+  }

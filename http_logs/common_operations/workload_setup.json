@@ -1,0 +1,5 @@
+{{ benchmark.collect(parts="delete_collection.json") }},
+  {{ benchmark.collect(parts="create_collection.json") }},
+  {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+  {{ benchmark.collect(parts="index_append.json") }},
+  {{ benchmark.collect(parts="optimize.json") }}

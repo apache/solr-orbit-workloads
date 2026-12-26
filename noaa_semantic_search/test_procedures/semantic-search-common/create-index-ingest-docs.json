@@ -1,0 +1,33 @@
+{
+    "operation": {
+      "operation-type": "delete-collection",
+      "collection": "{{ collection_name | default('weather-data-2016') }}",
+      "configset": "noaa_semantic_search-weather-data-2016",
+      "delete-configset": true,
+      "ignore-missing": true
+    }
+  },
+  {
+    "operation": {
+      "operation-type": "create-collection",
+      "collection": "{{ collection_name | default('weather-data-2016') }}",
+      "configset": "noaa_semantic_search-weather-data-2016",
+      "configset-path": "configsets/noaa_semantic_search-weather-data-2016",
+      "num-shards": {{ num_shards | default(1) }},
+      "replication-factor": {{ replication_factor | default(1) }}
+    }
+  },
+  {"name": "check-cluster-health-before-index-creation", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=CLUSTERSTATUS&wt=json"}},
+  {
+    "operation": "index",
+    "warmup-time-period": 70,
+    "clients": {{bulk_indexing_clients | default(8)}},
+    "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+  },
+  {
+    "name": "commit-after-index-created",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "{{ collection_name | default('weather-data-2016') }}"
+    }
+  }

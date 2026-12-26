@@ -1,0 +1,7 @@
+{
+    "name": "select-default",
+    "operation": "select-default",
+    "warmup-iterations": 500,
+    "iterations": 100,
+    "target-throughput": 2
+  }

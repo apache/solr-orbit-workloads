@@ -1,0 +1,48 @@
+{% with
+    task_name="optimize-lineitem",
+    optimized_collection=(collection_prefix | default("")) ~ "lineitem"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %},
+{% with
+    task_name="optimize-orders",
+    optimized_collection=(collection_prefix | default("")) ~ "orders"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %},
+{% with
+    task_name="optimize-partsupp",
+    optimized_collection=(collection_prefix | default("")) ~ "partsupp"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %},
+{% with
+    task_name="optimize-part",
+    optimized_collection=(collection_prefix | default("")) ~ "part"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %},
+{% with
+    task_name="optimize-customer",
+    optimized_collection=(collection_prefix | default("")) ~ "customer"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %},
+{% with
+    task_name="optimize-supplier",
+    optimized_collection=(collection_prefix | default("")) ~ "supplier"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %},
+{% with
+    task_name="optimize-nation",
+    optimized_collection=(collection_prefix | default("")) ~ "nation"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %},
+{% with
+    task_name="optimize-region",
+    optimized_collection=(collection_prefix | default("")) ~ "region"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %}

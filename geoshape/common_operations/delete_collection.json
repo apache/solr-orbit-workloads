@@ -1,0 +1,21 @@
+{% with
+    task_name="delete-collection-osmlinestrings",
+    collection_name=(collection_prefix | default("")) ~ "osmlinestrings",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-osmmultilinestrings",
+    collection_name=(collection_prefix | default("")) ~ "osmmultilinestrings",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-osmpolygons",
+    collection_name=(collection_prefix | default("")) ~ "osmpolygons",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %}

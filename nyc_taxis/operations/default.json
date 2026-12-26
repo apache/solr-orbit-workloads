@@ -2,7 +2,27 @@
     "name": "index",
     "operation-type": "bulk-index",
     "bulk-size": {{bulk_size | default(10000)}},
-    "ingest-percentage": {{ingest_percentage | default(100)}}
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "zoneless-date-fields": [
+      "dropoff_datetime",
+      "pickup_datetime"
+    ],
+    "coerce-integer-fields": [
+      "passenger_count"
+    ],
+    "empty-string-fields": [
+      "cab_color",
+      "payment_type",
+      "rate_code_id",
+      "store_and_fwd_flag",
+      "trip_type",
+      "vendor_id",
+      "vendor_name"
+    ],
+    "geo-point-fields": [
+      "dropoff_location",
+      "pickup_location"
+    ]
   },
   {
     "name": "update",
@@ -12,7 +32,27 @@
     "conflicts": "{{conflicts | default('random')}}",
     "on-conflict": "{{on_conflict | default('update')}}",
     "conflict-probability": {{conflict_probability | default(25)}},
-    "recency": {{recency | default(0)}}
+    "recency": {{recency | default(0)}},
+    "zoneless-date-fields": [
+      "dropoff_datetime",
+      "pickup_datetime"
+    ],
+    "coerce-integer-fields": [
+      "passenger_count"
+    ],
+    "empty-string-fields": [
+      "cab_color",
+      "payment_type",
+      "rate_code_id",
+      "store_and_fwd_flag",
+      "trip_type",
+      "vendor_id",
+      "vendor_name"
+    ],
+    "geo-point-fields": [
+      "dropoff_location",
+      "pickup_location"
+    ]
   },
   {
     "name": "wait-until-merges-finish",
@@ -51,7 +91,13 @@
           "gap": 1,
           "mincount": 1,
           "start": 0,
-          "end": 50
+          "end": 50,
+          "facet": {
+            "total_amount_stats_min": "min(total_amount)",
+            "total_amount_stats_max": "max(total_amount)",
+            "total_amount_stats_sum": "sum(total_amount)",
+            "total_amount_stats_avg": "avg(total_amount)"
+          }
         }
       }
     }
@@ -238,7 +284,7 @@
       "query": "*:*",
       "sort": "tip_amount desc"
     },
-    "collection": "nyc_taxis"
+    "collection": "{{ collection_name | default('nyc_taxis') }}"
   },
   {
     "name": "asc_sort_tip_amount",
@@ -247,7 +293,7 @@
       "query": "*:*",
       "sort": "tip_amount asc"
     },
-    "collection": "nyc_taxis"
+    "collection": "{{ collection_name | default('nyc_taxis') }}"
   },
   {
     "name": "desc_sort_passenger_count",
@@ -256,7 +302,7 @@
       "query": "*:*",
       "sort": "passenger_count desc"
     },
-    "collection": "nyc_taxis"
+    "collection": "{{ collection_name | default('nyc_taxis') }}"
   },
   {
     "name": "asc_sort_passenger_count",
@@ -265,16 +311,5 @@
       "query": "*:*",
       "sort": "passenger_count asc"
     },
-    "collection": "nyc_taxis"
-  },
-  {
-    "name": "trip_query_boolean",
-    "description": "Boolean match only",
-    "operation-type": "search",
-    "body": {
-      "query": "{!lucene v=$trip_query}",
-      "params": {
-        "trip_query": "({!geofilt sfield=pickup_location pt=40.758,-73.9855 d=1}^200.0 OR {!geofilt sfield=pickup_location pt=40.758,-73.9855 d=3}^100.0 OR {!geofilt sfield=pickup_location pt=40.758,-73.9855 d=5}^50.0) OR ({!geofilt sfield=dropoff_location pt=40.6413,-73.7781 d=1}^180.0 OR {!geofilt sfield=dropoff_location pt=40.6413,-73.7781 d=3}^90.0 OR {!geofilt sfield=dropoff_location pt=40.6413,-73.7781 d=5}^45.0) OR (rate_code_id:(\"2\"^160.0 OR \"3\"^80.0)) OR (trip_distance:([10 TO *]^20.0 OR [5 TO 10}^10.0))"
-      }
-    }
+    "collection": "{{ collection_name | default('nyc_taxis') }}"
   }

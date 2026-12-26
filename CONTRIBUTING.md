@@ -196,7 +196,27 @@ A new workload must provide:
 The workload may also include an optional `workload.py` to add dynamic functionality.
 
 Reuse the shared `common_operations/` snippets for collection lifecycle and optimize steps
-rather than duplicating those definitions inside each workload.
+rather than duplicating those definitions inside each workload. A workload that deletes or creates several
+collections calls the same part once for each, with its own values.
+
+Call a shared part inside a `{% with %}` block that passes what it acts on, as the existing workloads do:
+
+```
+{% with task_name="", collection_name=collection_name | default("geonames"), configset_name=configset_name | default(none),
+        configset_path=configset_path | default("configsets/geonames") %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+{% endwith %}
+```
+
+| Part | Takes |
+|------|-------|
+| `delete_collection.json` | `collection_name`; `configset_name` (optional, `none` when absent); `task_name` (optional) |
+| `create_collection.json` | `collection_name`, `configset_path`; `configset_name`, `task_name` as above; `num_shards` (1) and `replication_factor` (1) from the run |
+| `optimize.json` | `optimized_collection`, `task_name` (both optional); `max_segments`, `optimize_timeout` and `request_timeout` (600) from the run |
+| `check_cluster_health.json` | nothing |
+
+Pass every name a part reads, with the empty value where you have none, so that a variable of the same name set further out does
+not reach it. `solr-orbit convert-workload --share-common-parts` writes these calls.
 
 ### README.md contents
 

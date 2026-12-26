@@ -1,8 +1,10 @@
 {
-  "operation": {
+  {% if task_name %}"name": "{{ task_name }}",
+  {% endif %}"operation": {
     "operation-type": "create-collection",
     "collection": "{{ collection_name }}",
-    "configset-path": "{{ configset_path | default(collection_name) }}",
+    {% if configset_name is not none %}"configset": "{{ configset_name }}",
+    {% endif %}"configset-path": "{{ configset_path }}",
     "num-shards": {{ num_shards | default(1) }},
     "replication-factor": {{ replication_factor | default(1) }}
   }

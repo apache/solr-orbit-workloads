@@ -1,8 +1,10 @@
 {
-  "operation": {
+  {% if task_name %}"name": "{{ task_name }}",
+  {% endif %}"operation": {
     "operation-type": "delete-collection",
     "collection": "{{ collection_name }}",
-    "delete-configset": true,
+    {% if configset_name is not none %}"configset": "{{ configset_name }}",
+    {% endif %}"delete-configset": true,
     "ignore-missing": true
   }
 }

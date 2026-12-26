@@ -1,0 +1,47 @@
+{%- if concurrent_segment_search_enabled is defined %}
+
+{%- endif %}
+{
+  "operation": "bool-3-subqueries-no-sort",
+  "warmup-iterations": {{ warmup_iterations | default(25) | tojson }},
+  "iterations": {{ test_iterations | default(100) | tojson }},
+  "target-throughput": {{ target_throughput | default(2) | tojson }},
+  "clients": {{ search_clients | default(1) }}
+},
+
+{
+  "operation": "bool-3-subqueries-sort-by-two-fields",
+  "warmup-iterations": {{ warmup_iterations | default(25) | tojson }},
+  "iterations": {{ test_iterations | default(100) | tojson }},
+  "target-throughput": {{ target_throughput | default(2) | tojson }},
+  "clients": {{ search_clients | default(1) }}
+},
+{
+  "operation": "bool-3-subqueries-sort-by-two-fields-search-after",
+  "warmup-iterations": {{ warmup_iterations | default(25) | tojson }},
+  "iterations": {{ test_iterations | default(100) | tojson }},
+  "target-throughput": {{ target_throughput | default(2) | tojson }},
+  "clients": {{ search_clients | default(1) }}
+},
+{
+  "operation": "hybrid-query-3-subqueries-no-sort",
+  "warmup-iterations": {{ warmup_iterations | default(25) | tojson }},
+  "iterations": {{ test_iterations | default(100) | tojson }},
+  "target-throughput": {{ target_throughput | default(2) | tojson }},
+  "clients": {{ search_clients | default(1) }}
+},
+
+{
+  "operation": "hybrid-query-3-subqueries-sort-by-two-fields",
+  "warmup-iterations": {{ warmup_iterations | default(25) | tojson }},
+  "iterations": {{ test_iterations | default(100) | tojson }},
+  "target-throughput": {{ target_throughput | default(2) | tojson }},
+  "clients": {{ search_clients | default(1) }}
+},
+{
+  "operation": "hybrid-query-3-subqueries-sort-by-two-fields-search-after",
+  "warmup-iterations": {{ warmup_iterations | default(25) | tojson }},
+  "iterations": {{ test_iterations | default(100) | tojson }},
+  "target-throughput": {{ target_throughput | default(2) | tojson }},
+  "clients": {{ search_clients | default(1) }}
+}

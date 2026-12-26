@@ -4,7 +4,7 @@
   "description": "POIs from Geonames",
   "collections": [
     {
-      "name": "geonames",
+      "name": "{{ collection_name | default('geonames') }}",
       "configset-path": "configsets/geonames"
     }
   ],

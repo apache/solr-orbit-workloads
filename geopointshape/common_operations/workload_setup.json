@@ -1,0 +1,23 @@
+{% with
+    task_name="",
+    collection_name=collection_name | default("osmgeoshapes"),
+    configset_name=configset_name | default(none)
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+  {% with
+    task_name="",
+    collection_name=collection_name | default("osmgeoshapes"),
+    configset_name=configset_name | default(none),
+    configset_path=configset_path | default("configsets/osmgeoshapes")
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+  {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+  {{ benchmark.collect(parts="index_append.json") }},
+  {% with
+    task_name="",
+    optimized_collection=""
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %}

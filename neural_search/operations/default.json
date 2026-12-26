@@ -1,0 +1,31 @@
+{
+    {%- if index_target_throughput is defined and index_target_throughput  %}
+  "target-throughput": {{ index_target_throughput | tojson }},
+  {%- endif %}
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(100)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "corpora": "{{ corpora_name }}",
+    {% if nested is defined and nested %}"child-chunk": {"source": "text", "field": "passage_chunks", "input": "passage_chunk"},{% else %}"update-handler": "update/json/docs",{% endif %}
+    "empty-string-fields": [
+      "id",
+      "text"
+    ],
+    "collection": "{{ collection_name }}"
+  },
+  {
+    "name": "wait-until-merges-finish",
+    "operation-type": "wait-for-merges",
+    "retry-wait-period": 2.0,
+    "max-wait-seconds": 600,
+    "include-in-reporting": false
+  },
+  {
+    "name": "match-all",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*"{% if nested is defined and nested %}, "filter": "*:* -_nest_path_:*"{% endif %}
+    },
+    "collection": "{{ collection_name }}"
+  }

@@ -1,0 +1,14 @@
+{
+    "name": "semantic-search",
+    "operation-type": "search",
+    "variable-queries": {{variable_queries | default(0)}},
+    "param-source": "neural-search-source",
+    "nested": "{{nested}}",
+    "body": {
+      {% if nested is defined and nested %}"query": "{!parent which='*:* -_nest_path_:*' score=max v=$knnq}",
+      "params": {"knnq": "{!knn_text_to_vector model=text-to-vector f=passage_chunk_embedding topK={{ k }} childrenOf='*:* -_nest_path_:*'}What are some of the best science projects?"}{% else %}"query": "_query_:\"{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{ k }}}What are some of the best science projects?\""{% endif %},
+      "limit": {{query_size | default(10)}},
+      "fields": "text"
+    },
+    "collection": "{{ collection_name }}"
+  }

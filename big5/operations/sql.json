@@ -1,0 +1,298 @@
+{
+    "name": "select-default",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%2A%3A%2A&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-term",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=log_file_path%3A%22%2Fvar%2Flog%2Fmessages%2Fbirdknight%22&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-range",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28%40timestamp%3A%5B2023-01-01T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2023-01-03T00%3A00%3A00Z%7D%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-asc-sort-timestamp-can-match-shortcut",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=process_name%3A%22kernel%22&sort=%40timestamp+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-asc-sort-timestamp-no-can-match-shortcut",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=process_name%3A%22kernel%22&sort=%40timestamp+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-asc-sort-timestamp",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%2A%3A%2A&sort=%40timestamp+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-asc-sort-with-after-timestamp",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%2A%3A%2A&sort=%40timestamp+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "stream-composite-date-histogram-daily",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/stream?expr=having%28timeseries%28{{collection_name | default('big5')}}%2C+q%3D%22%28%28%40timestamp%3A%5B2022-12-30T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2023-01-07T12%3A00%3A00Z%7D%29%29+AND+%40timestamp%3A%2A%22%2C+field%3D%22%40timestamp%22%2C+start%3D%222022-12-30T00%3A00%3A00Z%22%2C+end%3D%222023-01-07T12%3A00%3A00Z%22%2C+gap%3D%22%2B1DAY%22%2C+format%3D%22yyyy-MM-dd+HH%3Amm%3Ass%22%2C+count%28%2A%29%29%2C+gt%28count%28%2A%29%2C0%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression, since Solr's SQL cannot run this statement (a group key span() has no form in Solr's SQL, which has no date truncation). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "sql-composite-terms-keyword",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+process_name%2C+cloud_region%2C+aws_cloudwatch_log_stream%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('big5')}}+WHERE+%60%40timestamp%60+%3E%3D+%272023-01-02T00%3A00%3A00Z%27+AND+%60%40timestamp%60+%3C+%272023-01-02T10%3A00%3A00Z%27+AND+process_name+IS+NOT+NULL+AND+cloud_region+IS+NOT+NULL+AND+aws_cloudwatch_log_stream+IS+NOT+NULL+GROUP+BY+process_name%2C+cloud_region%2C+aws_cloudwatch_log_stream+ORDER+BY+process_name+DESC%2C+cloud_region+ASC%2C+aws_cloudwatch_log_stream+ASC+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "sql-composite-terms",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+process_name%2C+cloud_region%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('big5')}}+WHERE+%60%40timestamp%60+%3E%3D+%272023-01-02T00%3A00%3A00Z%27+AND+%60%40timestamp%60+%3C+%272023-01-02T10%3A00%3A00Z%27+AND+process_name+IS+NOT+NULL+AND+cloud_region+IS+NOT+NULL+GROUP+BY+process_name%2C+cloud_region+ORDER+BY+process_name+DESC%2C+cloud_region+ASC+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "stream-date-histogram-hourly-facet",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/stream?expr=having%28timeseries%28{{collection_name | default('big5')}}%2C+q%3D%22%40timestamp%3A%2A%22%2C+field%3D%22%40timestamp%22%2C+start%3D%22{{ date_range_start | default('2023-01-01T00:00:00Z') }}%2FDAY%22%2C+end%3D%22{{ date_range_end | default('2023-01-13T02:00:00Z') }}%22%2C+gap%3D%22%2B1HOUR%22%2C+format%3D%22yyyy-MM-dd+HH%3Amm%3Ass%22%2C+count%28%2A%29%29%2C+gt%28count%28%2A%29%2C0%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression, since Solr's SQL cannot run this statement (a group key span() has no form in Solr's SQL, which has no date truncation). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "stream-date-histogram-minute-facet",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/stream?expr=having%28timeseries%28{{collection_name | default('big5')}}%2C+q%3D%22%28%28%40timestamp%3A%5B2023-01-01T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2023-01-03T00%3A00%3A00Z%7D%29%29+AND+%40timestamp%3A%2A%22%2C+field%3D%22%40timestamp%22%2C+start%3D%222023-01-01T00%3A00%3A00Z%22%2C+end%3D%222023-01-03T00%3A00%3A00Z%22%2C+gap%3D%22%2B1MINUTE%22%2C+format%3D%22yyyy-MM-dd+HH%3Amm%3Ass%22%2C+count%28%2A%29%29%2C+gt%28count%28%2A%29%2C0%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression, since Solr's SQL cannot run this statement (a group key span() has no form in Solr's SQL, which has no date truncation). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "select-desc-sort-timestamp-can-match-shortcut",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=process_name%3A%22kernel%22&sort=%40timestamp+desc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-desc-sort-timestamp-no-can-match-shortcut",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=process_name%3A%22kernel%22&sort=%40timestamp+desc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-desc-sort-timestamp",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%2A%3A%2A&sort=%40timestamp+desc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-desc-sort-with-after-timestamp",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%2A%3A%2A&sort=%40timestamp+desc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-keyword-in-range",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=process_name%3A%22kernel%22+AND+%28%40timestamp%3A%5B2023-01-01T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2023-01-03T00%3A00%3A00Z%7D%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "sql-keyword-terms-low-cardinality",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+aws_cloudwatch_log_stream%2C+COUNT%28%2A%29+AS+country+FROM+{{collection_name | default('big5')}}+WHERE+aws_cloudwatch_log_stream+IS+NOT+NULL+GROUP+BY+aws_cloudwatch_log_stream+ORDER+BY+country+DESC+LIMIT+50",
+    "method": "GET"
+  },
+  {
+    "name": "sql-keyword-terms",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+aws_cloudwatch_log_stream%2C+COUNT%28%2A%29+AS+station+FROM+{{collection_name | default('big5')}}+WHERE+aws_cloudwatch_log_stream+IS+NOT+NULL+GROUP+BY+aws_cloudwatch_log_stream+ORDER+BY+station+DESC+LIMIT+500",
+    "method": "GET"
+  },
+  {
+    "name": "sql-multi-terms-keyword",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+process_name%2C+cloud_region%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('big5')}}+WHERE+%60%40timestamp%60+%3E%3D+%272023-01-05T00%3A00%3A00Z%27+AND+%60%40timestamp%60+%3C+%272023-01-05T05%3A00%3A00Z%27+AND+process_name+IS+NOT+NULL+AND+cloud_region+IS+NOT+NULL+GROUP+BY+process_name%2C+cloud_region+ORDER+BY+c+DESC+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "select-query-string-on-message-filtered-sorted-num",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28%28message%3A%28monkey+OR+jackal+OR+bear%29%29+AND+%40timestamp%3A%5B2023-01-03T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2023-01-03T10%3A00%3A00Z%7D%29&sort=%40timestamp+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-query-string-on-message-filtered",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28%28message%3A%28monkey+OR+jackal+OR+bear%29%29+AND+%40timestamp%3A%5B2023-01-03T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2023-01-03T10%3A00%3A00Z%7D%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-query-string-on-message",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28message%3A%28monkey+OR+jackal+OR+bear%29%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "sql-cardinality-facet-high",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+COUNT%28DISTINCT+agent_name%29+FROM+{{collection_name | default('big5')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-cardinality-facet-high-2",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+COUNT%28DISTINCT+event_id%29+FROM+{{collection_name | default('big5')}}",
+    "method": "GET"
+  },
+  {
+    "name": "sql-cardinality-facet-low",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+COUNT%28DISTINCT+cloud_region%29+FROM+{{collection_name | default('big5')}}",
+    "method": "GET"
+  },
+  {
+    "name": "stream-range-facet-1",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/stream?expr=hashRollup%28select%28search%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%2A%22%2C+fl%3D%22metrics_size%22%2C+sort%3D%22metrics_size+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+if%28lt%28metrics_size%2C-10%29%2C%22range_1%22%2Cif%28and%28gteq%28metrics_size%2C-10%29%2Clt%28metrics_size%2C10%29%29%2C%22range_2%22%2Cif%28and%28gteq%28metrics_size%2C10%29%2Clt%28metrics_size%2C100%29%29%2C%22range_3%22%2Cif%28and%28gteq%28metrics_size%2C100%29%2Clt%28metrics_size%2C1000%29%29%2C%22range_4%22%2Cif%28and%28gteq%28metrics_size%2C1000%29%2Clt%28metrics_size%2C2000%29%29%2C%22range_5%22%2Cif%28gteq%28metrics_size%2C2000%29%2C%22range_6%22%2C%22null%22%29%29%29%29%29%29+as+range_bucket%29%2C+over%3D%22range_bucket%22%2C+count%28%2A%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (an eval has no form in Solr's SQL here). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "stream-range-facet-2",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/stream?expr=hashRollup%28select%28search%28{{collection_name | default('big5')}}%2C+q%3D%22metrics_size%3A%2A%22%2C+fl%3D%22metrics_size%22%2C+sort%3D%22metrics_size+asc%22%2C+qt%3D%22%2Fexport%22%29%2C+if%28lt%28metrics_size%2C100%29%2C%22range_1%22%2Cif%28and%28gteq%28metrics_size%2C100%29%2Clt%28metrics_size%2C1000%29%29%2C%22range_2%22%2Cif%28and%28gteq%28metrics_size%2C1000%29%2Clt%28metrics_size%2C2000%29%29%2C%22range_3%22%2Cif%28gteq%28metrics_size%2C2000%29%2C%22range_4%22%2C%22null%22%29%29%29%29+as+range_bucket%29%2C+over%3D%22range_bucket%22%2C+count%28%2A%29%29",
+    "method": "GET",
+    "description": "Written as a streaming expression over /export, since Solr's SQL cannot run this statement (an eval has no form in Solr's SQL here). The columns are named after the Solr metrics, such as count(*), not after the PPL aliases, and a missing group key is the string NULL."
+  },
+  {
+    "name": "select-range-field-conjunction-big-range-big-term-query",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28process_name%3A%22systemd%22+AND+metrics_size%3A%5B1000+TO+%2A%5D+AND+metrics_size%3A%5B%2A+TO+5000%5D%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-range-field-conjunction-small-range-big-term-query",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28metrics_size%3A%5B2000+TO+%2A%5D+AND+metrics_size%3A%5B%2A+TO+2010%5D%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-range-field-conjunction-small-range-small-term-query",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28aws_cloudwatch_log_stream%3A%22abaloneape%22+OR+%28metrics_size%3A%5B2000+TO+%2A%5D+AND+metrics_size%3A%5B%2A+TO+2010%5D%29%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-range-field-disjunction-big-range-small-term-query",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28aws_cloudwatch_log_stream%3A%22abaloneape%22+OR+%28metrics_size%3A%5B1000+TO+%2A%5D+AND+metrics_size%3A%5B%2A+TO+5000%5D%29%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-range-numeric",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28metrics_size%3A%5B2000+TO+%2A%5D+AND+metrics_size%3A%5B%2A+TO+2200%5D%29&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-range-with-asc-sort",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28%40timestamp%3A%5B2023-01-01T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2023-01-13T00%3A00%3A00Z%5D%29&sort=%40timestamp+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-range-with-desc-sort",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%28%40timestamp%3A%5B2023-01-01T00%3A00%3A00Z+TO+%2A%5D+AND+%40timestamp%3A%5B%2A+TO+2023-01-13T00%3A00%3A00Z%5D%29&sort=%40timestamp+desc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-cursor_pagination",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%2A%3A%2A&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-sort-keyword-can-match-shortcut",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=process_name%3A%22kernel%22&sort=aws_cloudwatch_log_stream+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-sort-keyword-no-can-match-shortcut",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=process_name%3A%22kernel%22&sort=aws_cloudwatch_log_stream+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-sort-numeric-asc-with-match",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=log_file_path%3A%22%2Fvar%2Flog%2Fmessages%2Fquartzheron%22&sort=metrics_size+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-sort-numeric-asc",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%2A%3A%2A&sort=metrics_size+asc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-sort-numeric-desc-with-match",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=log_file_path%3A%22%2Fvar%2Flog%2Fmessages%2Fquartzheron%22&sort=metrics_size+desc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "select-sort-numeric-desc",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/select?q=%2A%3A%2A&sort=metrics_size+desc&rows=10&fl=*",
+    "method": "GET",
+    "description": "Written for Solr's select handler, which returns the stored fields as PPL's selection of every field does."
+  },
+  {
+    "name": "sql-terms-significant-1",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+aws_cloudwatch_log_stream%2C+process_name%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('big5')}}+WHERE+%60%40timestamp%60+%3E%3D+%272023-01-01T00%3A00%3A00Z%27+AND+%60%40timestamp%60+%3C+%272023-01-03T00%3A00%3A00Z%27+GROUP+BY+aws_cloudwatch_log_stream%2C+process_name+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  },
+  {
+    "name": "sql-terms-significant-2",
+    "operation-type": "raw-request",
+    "path": "/solr/{{collection_name | default('big5')}}/sql?stmt=SELECT+process_name%2C+aws_cloudwatch_log_stream%2C+COUNT%28%2A%29+AS+c+FROM+{{collection_name | default('big5')}}+WHERE+%60%40timestamp%60+%3E%3D+%272023-01-01T00%3A00%3A00Z%27+AND+%60%40timestamp%60+%3C+%272023-01-03T00%3A00%3A00Z%27+GROUP+BY+process_name%2C+aws_cloudwatch_log_stream+LIMIT+10&aggregationMode=map_reduce",
+    "method": "GET"
+  }

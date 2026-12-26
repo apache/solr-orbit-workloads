@@ -1,0 +1,139 @@
+{
+    "name": "bool-3-subqueries-no-sort",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA _query_:\"{!numericRange criteria=intersects field=TRANGE}[0 TO 30]\" date:[2016-06-04T00:00:00Z TO *])",
+      "limit": 100
+    }
+  },
+  {
+    "name": "bool-3-subqueries-sort-by-two-fields",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA _query_:\"{!numericRange criteria=intersects field=TRANGE}[0 TO 30]\" date:[2016-06-04T00:00:00Z TO *])",
+      "limit": 100,
+      "sort": "PRCP desc, date asc"
+    }
+  },
+  {
+    "name": "bool-3-subqueries-sort-by-two-fields-search-after",
+    "operation-type": "search",
+    "body": {
+      "query": "(station_country_code:JA _query_:\"{!numericRange criteria=intersects field=TRANGE}[0 TO 30]\" date:[2016-06-04T00:00:00Z TO *])",
+      "limit": 100,
+      "sort": "PRCP desc,date asc,id asc",
+      "params": {
+        "cursorMark": "AoMIQKAAAGIhfg=="
+      }
+    }
+  },
+  {
+    "name": "hybrid-query-3-subqueries-no-sort",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "_query_:\"{!numericRange criteria=intersects field=TRANGE}[0 TO 30]\""
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      }
+    }
+  },
+  {
+    "name": "hybrid-query-3-subqueries-sort-by-two-fields",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "_query_:\"{!numericRange criteria=intersects field=TRANGE}[0 TO 30]\""
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      },
+      "sort": "PRCP desc, date asc"
+    }
+  },
+  {
+    "name": "hybrid-query-3-subqueries-sort-by-two-fields-search-after",
+    "operation-type": "search",
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "station_country_code:JA"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "_query_:\"{!numericRange criteria=intersects field=TRANGE}[0 TO 30]\""
+          }
+        },
+        "q2": {
+          "lucene": {
+            "query": "date:[2016-06-04T00:00:00Z TO *]"
+          }
+        }
+      },
+      "limit": 100,
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": 60,
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": 100
+      },
+      "sort": "PRCP desc, date asc",
+      "filter": [
+        "(PRCP:[* TO 5.0} OR (PRCP:5.0 AND date:{\"1970-01-01T00:00:00.002Z\" TO *]))"
+      ]
+    }
+  }

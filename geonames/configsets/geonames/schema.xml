@@ -14,9 +14,8 @@
   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
   See the License for the specific language governing permissions and
   limitations under the License.
-
-  Geonames workload schema for Apache Solr Orbit.
 -->
+<!-- The schema of the collection, translated from the OpenSearch mapping of the workload by solr-orbit convert-workload. -->
 <schema name="geonames" version="1.6">
   <!-- Field Types -->
 
@@ -29,12 +28,13 @@
   <!-- Binary -->
   <fieldType name="binary" class="solr.BinaryField" />
 
-  <!-- Point-based numeric types (for range queries, sorting) -->
-  <fieldType name="pint" class="solr.IntPointField" docValues="true" />
-  <fieldType name="plong" class="solr.LongPointField" docValues="true" />
-  <fieldType name="pfloat" class="solr.FloatPointField" docValues="true" />
-  <fieldType name="pdouble" class="solr.DoublePointField" docValues="true" />
-  <fieldType name="pdate" class="solr.DatePointField" docValues="true" />
+  <!-- Point-based numeric types (for range queries, sorting). A document without a value sorts last in both directions, as OpenSearch
+       sorts it by default (missing: _last); without sortMissingLast Solr treats it as 0 and puts it first in an ascending sort -->
+  <fieldType name="pint" class="solr.IntPointField" sortMissingLast="true" docValues="true" />
+  <fieldType name="plong" class="solr.LongPointField" sortMissingLast="true" docValues="true" />
+  <fieldType name="pfloat" class="solr.FloatPointField" sortMissingLast="true" docValues="true" />
+  <fieldType name="pdouble" class="solr.DoublePointField" sortMissingLast="true" docValues="true" />
+  <fieldType name="pdate" class="solr.DatePointField" sortMissingLast="true" docValues="true" />
 
   <!-- Text: analyzed for full-text search -->
   <fieldType name="text_general" class="solr.TextField" positionIncrementGap="100" multiValued="true">
@@ -55,44 +55,47 @@
   <fieldType name="location_rpt" class="solr.SpatialRecursivePrefixTreeFieldType"
              geo="true" distErrPct="0.025" maxDistErr="0.001" distanceUnits="kilometers" />
 
+
+  <!-- Spatial: lat/lon point with doc values -->
+  <fieldType name="location_ll" class="solr.LatLonPointSpatialField" docValues="true" />
+
   <!-- Fields -->
   <!-- Required fields for SolrCloud -->
   <field name="id" type="string" indexed="true" stored="true" required="true" />
   <field name="_version_" type="plong" indexed="true" stored="false" docValues="true" />
-  <field name="_root_" type="string" indexed="true" stored="false" docValues="false" />
-  <field name="_text_" type="text_general" indexed="true" stored="false" multiValued="true" />
 
-  <!-- Workload fields -->
+  <!-- Workload fields (auto-generated from OpenSearch mappings) -->
   <field name="elevation" type="pint" indexed="true" stored="true" />
   <field name="name" type="text_general" indexed="true" stored="true" />
-  <field name="name_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="name_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="geonameid" type="plong" indexed="true" stored="true" />
   <field name="feature_class" type="text_general" indexed="true" stored="true" />
-  <field name="feature_class_raw" type="string" indexed="true" stored="true" docValues="true" />
-  <field name="location" type="location_rpt" indexed="true" stored="true" />
+  <field name="feature_class_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
+  <field name="location" type="location_ll" indexed="true" stored="true" />
   <field name="cc2" type="text_general" indexed="true" stored="true" />
-  <field name="cc2_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="cc2_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="timezone" type="text_general" indexed="true" stored="true" />
-  <field name="timezone_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="timezone_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="dem" type="text_general" indexed="true" stored="true" />
-  <field name="dem_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="dem_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="country_code" type="text_general" indexed="true" stored="true" />
-  <field name="country_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="country_code_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="admin1_code" type="text_general" indexed="true" stored="true" />
-  <field name="admin1_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="admin1_code_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="admin2_code" type="text_general" indexed="true" stored="true" />
-  <field name="admin2_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="admin2_code_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="admin3_code" type="text_general" indexed="true" stored="true" />
-  <field name="admin3_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="admin3_code_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="admin4_code" type="text_general" indexed="true" stored="true" />
-  <field name="admin4_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="admin4_code_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="feature_code" type="text_general" indexed="true" stored="true" />
-  <field name="feature_code_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="feature_code_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="alternatenames" type="text_general" indexed="true" stored="true" />
-  <field name="alternatenames_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="alternatenames_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="asciiname" type="text_general" indexed="true" stored="true" />
-  <field name="asciiname_raw" type="string" indexed="true" stored="true" docValues="true" />
+  <field name="asciiname_raw" type="string" indexed="true" stored="false" docValues="true" useDocValuesAsStored="false" />
   <field name="population" type="plong" indexed="true" stored="true" />
+
   <field name="location_lat" type="pdouble" indexed="false" stored="false" docValues="true" />
   <field name="location_lon" type="pdouble" indexed="false" stored="false" docValues="true" />
 
@@ -101,7 +104,7 @@
 
   <!-- Copy Fields for Multi-Field Support -->
 
-  <!-- Multi-field copyField directives for keyword (exact-match) sub-fields -->
+  <!-- Multi-field copyField directives (OpenSearch → Solr translation) -->
   <copyField source="name" dest="name_raw" />
   <copyField source="feature_class" dest="feature_class_raw" />
   <copyField source="cc2" dest="cc2_raw" />
@@ -116,6 +119,4 @@
   <copyField source="alternatenames" dest="alternatenames_raw" />
   <copyField source="asciiname" dest="asciiname_raw" />
 
-  <!-- Copy field for default search -->
-  <copyField source="*" dest="_text_" />
 </schema>

@@ -1,0 +1,24 @@
+{% with
+    task_name="create-collection-osmlinestrings",
+    collection_name=(collection_prefix | default("")) ~ "osmlinestrings",
+    configset_name=none,
+    configset_path="configsets/osmlinestrings"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-osmmultilinestrings",
+    collection_name=(collection_prefix | default("")) ~ "osmmultilinestrings",
+    configset_name=none,
+    configset_path="configsets/osmmultilinestrings"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-osmpolygons",
+    collection_name=(collection_prefix | default("")) ~ "osmpolygons",
+    configset_name=none,
+    configset_path="configsets/osmpolygons"
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %}

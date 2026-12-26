@@ -1,0 +1,16 @@
+{% with
+    task_name="",
+    collection_name=collection_name | default("quora-dense-embedding"),
+    configset_name=none,
+    configset_path="configsets/quora-nested-dense-embedding" if nested is defined and nested else "configsets/quora-dense-embedding"
+  %}
+  {{ benchmark.collect(parts="../../../common_operations/create_collection.json") }}
+  {% endwith %},
+  {{ benchmark.collect(parts="../../../common_operations/check_cluster_health.json") }},
+  {{ benchmark.collect(parts="../../common_operations/index_append.json") }},
+  {% with
+    task_name="",
+    optimized_collection=""
+  %}
+  {{ benchmark.collect(parts="../../../common_operations/optimize.json") }}
+  {% endwith %}

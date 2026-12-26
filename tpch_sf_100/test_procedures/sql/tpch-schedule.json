@@ -1,0 +1,132 @@
+{
+    "operation": "stream-q01-pricing-summary",
+    "warmup-iterations": {{ stream_q01_pricing_summary_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q01_pricing_summary_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q01_pricing_summary_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q02-minimum-cost-supplier",
+    "warmup-iterations": {{ stream_q02_minimum_cost_supplier_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q02_minimum_cost_supplier_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q02_minimum_cost_supplier_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q03-shipping-priority",
+    "warmup-iterations": {{ stream_q03_shipping_priority_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q03_shipping_priority_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q03_shipping_priority_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q04-order-priority-checking",
+    "warmup-iterations": {{ stream_q04_order_priority_checking_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q04_order_priority_checking_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q04_order_priority_checking_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q05-local-supplier-volume",
+    "warmup-iterations": {{ stream_q05_local_supplier_volume_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q05_local_supplier_volume_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q05_local_supplier_volume_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q06-forecasting-revenue-change",
+    "warmup-iterations": {{ stream_q06_forecasting_revenue_change_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q06_forecasting_revenue_change_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q06_forecasting_revenue_change_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q07-volume-shipping",
+    "warmup-iterations": {{ stream_q07_volume_shipping_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q07_volume_shipping_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q07_volume_shipping_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q08-national-market-share",
+    "warmup-iterations": {{ stream_q08_national_market_share_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q08_national_market_share_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q08_national_market_share_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q09-product-type-profit-measure",
+    "warmup-iterations": {{ stream_q09_product_type_profit_measure_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q09_product_type_profit_measure_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q09_product_type_profit_measure_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q10-returned-item-reporting",
+    "warmup-iterations": {{ stream_q10_returned_item_reporting_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q10_returned_item_reporting_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q10_returned_item_reporting_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q11-important-stock-identification",
+    "warmup-iterations": {{ stream_q11_important_stock_identification_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q11_important_stock_identification_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q11_important_stock_identification_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q12-shipping-modes-and-order-priority",
+    "warmup-iterations": {{ stream_q12_shipping_modes_and_order_priority_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q12_shipping_modes_and_order_priority_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q12_shipping_modes_and_order_priority_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q13-customer-distribution",
+    "warmup-iterations": {{ stream_q13_customer_distribution_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q13_customer_distribution_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q13_customer_distribution_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q14-promotion-effect",
+    "warmup-iterations": {{ stream_q14_promotion_effect_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q14_promotion_effect_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q14_promotion_effect_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q15-top-supplier",
+    "warmup-iterations": {{ stream_q15_top_supplier_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q15_top_supplier_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q15_top_supplier_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q16-parts-supplier-relationship",
+    "warmup-iterations": {{ stream_q16_parts_supplier_relationship_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q16_parts_supplier_relationship_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q16_parts_supplier_relationship_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q17-small-quantity-order-revenue",
+    "warmup-iterations": {{ stream_q17_small_quantity_order_revenue_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q17_small_quantity_order_revenue_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q17_small_quantity_order_revenue_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q18-large-volume-customer",
+    "warmup-iterations": {{ stream_q18_large_volume_customer_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q18_large_volume_customer_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q18_large_volume_customer_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q19-discounted-revenue",
+    "warmup-iterations": {{ stream_q19_discounted_revenue_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q19_discounted_revenue_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q19_discounted_revenue_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q20-potential-part-promotion",
+    "warmup-iterations": {{ stream_q20_potential_part_promotion_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q20_potential_part_promotion_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q20_potential_part_promotion_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q21-suppliers-who-kept-orders-waiting",
+    "warmup-iterations": {{ stream_q21_suppliers_who_kept_orders_waiting_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q21_suppliers_who_kept_orders_waiting_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q21_suppliers_who_kept_orders_waiting_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-q22-global-sales-opportunity",
+    "warmup-iterations": {{ stream_q22_global_sales_opportunity_warmup_iterations or warmup_iterations | default(1) | tojson }},
+    "iterations": {{ stream_q22_global_sales_opportunity_iterations or test_iterations | default(3) | tojson }},
+    "clients": {{ stream_q22_global_sales_opportunity_clients or search_clients | default(1) }}
+  }

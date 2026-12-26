@@ -1,0 +1,32 @@
+    {
+      "name": "elb_logs",
+      "description": "Indexes the ELB access log corpus and runs the PPL queries of the original, written as Solr requests (SQL handler, streaming expressions, select handler) to benchmark observability use case performance. Needs Solr started with the module sql (SOLR_MODULES=sql).",
+      "default": false,
+      "schedule": [
+        {% with default_index_settings={}, collection_name=collection_name | default("elb_logs") %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {{ benchmark.collect(parts="sql/elb-logs-schedule.json") }}
+      ]
+    },
+    {
+      "name": "elb_logs-test",
+      "description": "Lightweight test procedure for validating ELB logs workload setup and basic functionality. Needs Solr started with the module sql (SOLR_MODULES=sql).",
+      "default": false,
+      "schedule": [
+        {% with default_index_settings={}, collection_name=collection_name | default("elb_logs") %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {{ benchmark.collect(parts="sql/test-schedule.json") }}
+      ]
+    },
+    {
+      "name": "append-no-conflicts-index-only",
+      "description": "Indexes the whole document corpus. Document ids are unique so all index operations are append only.",
+      "default": true,
+      "schedule": [
+        {% with default_index_settings={}, collection_name=collection_name | default("elb_logs") %}
+        {{ benchmark.collect(parts="../common_operations/workload_setup.json") }}
+        {% endwith %}
+      ]
+    }

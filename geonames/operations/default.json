@@ -2,7 +2,30 @@
     "name": "index-append",
     "operation-type": "bulk-index",
     "bulk-size": {{bulk_size | default(5000)}},
-    "ingest-percentage": {{ingest_percentage | default(100)}}
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "coerce-integer-fields": [
+      "elevation",
+      "geonameid",
+      "population"
+    ],
+    "empty-string-fields": [
+      "admin1_code",
+      "admin2_code",
+      "admin3_code",
+      "admin4_code",
+      "alternatenames",
+      "asciiname",
+      "cc2",
+      "country_code",
+      "dem",
+      "feature_class",
+      "feature_code",
+      "name",
+      "timezone"
+    ],
+    "geo-point-fields": [
+      "location"
+    ]
   },
   {
     "name": "index-update",
@@ -12,7 +35,30 @@
     "conflicts": "{{conflicts | default('random')}}",
     "on-conflict": "{{on_conflict | default('index')}}",
     "conflict-probability": {{conflict_probability | default(25)}},
-    "recency": {{recency | default(0)}}
+    "recency": {{recency | default(0)}},
+    "coerce-integer-fields": [
+      "elevation",
+      "geonameid",
+      "population"
+    ],
+    "empty-string-fields": [
+      "admin1_code",
+      "admin2_code",
+      "admin3_code",
+      "admin4_code",
+      "alternatenames",
+      "asciiname",
+      "cc2",
+      "country_code",
+      "dem",
+      "feature_class",
+      "feature_code",
+      "name",
+      "timezone"
+    ],
+    "geo-point-fields": [
+      "location"
+    ]
   },
   {
     "name": "match-all",
@@ -36,13 +82,6 @@
     }
   },
   {
-    "name": "expression",
-    "operation-type": "search",
-    "body": {
-      "query": "{!func}custom_func_expression(population,location_lon,location_lat)"
-    }
-  },
-  {
     "name": "country_facet_uncached",
     "operation-type": "search",
     "body": {
@@ -52,24 +91,7 @@
         "country_population": {
           "type": "terms",
           "field": "country_code_raw",
-          "facet": {
-            "sum_population": "sum(population)"
-          }
-        }
-      }
-    }
-  },
-  {
-    "name": "country_facet_cached",
-    "operation-type": "search",
-    "cache": true,
-    "body": {
-      "query": "*:*",
-      "limit": 0,
-      "facet": {
-        "country_population": {
-          "type": "terms",
-          "field": "country_code_raw",
+          "overrequest": 15,
           "facet": {
             "sum_population": "sum(population)"
           }
@@ -80,10 +102,31 @@
   {
     "name": "cursor_pagination",
     "operation-type": "paginated-search",
-    "q": "*:*",
     "pages": 25,
     "results-per-page": 1000,
+    "q": "*:*",
     "sort": "id asc"
+  },
+  {
+    "name": "expression",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_expression(population,location_lon,location_lat)"
+    }
+  },
+  {
+    "name": "painless_static",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_painless_static(population,location_lon,location_lat)"
+    }
+  },
+  {
+    "name": "painless_dynamic",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_painless_dynamic(population,location_lon,location_lat)"
+    }
   },
   {
     "name": "decay_geo_gauss_function_query",
@@ -93,10 +136,24 @@
     }
   },
   {
+    "name": "decay_geo_gauss_script_score",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_decay_geo_gauss_script_score(location_lat,location_lon)"
+    }
+  },
+  {
     "name": "field_value_function_query",
     "operation-type": "search",
     "body": {
       "query": "{!func}log(sum(product(population,1.2),2))"
+    }
+  },
+  {
+    "name": "field_value_script_score",
+    "operation-type": "search",
+    "body": {
+      "query": "{!func}custom_func_field_value_script_score(population)"
     }
   },
   {
@@ -154,11 +211,11 @@
     "operation-type": "search",
     "body": {
       "query": "*:*",
-      "sort": "geonameid desc,id desc",
       "params": {
         "minExactCount": 1,
         "cursorMark": "AoJwtIkTIA=="
-      }
+      },
+      "sort": "geonameid desc,id desc"
     }
   },
   {
@@ -174,26 +231,11 @@
     "operation-type": "search",
     "body": {
       "query": "*:*",
-      "sort": "geonameid asc,id asc",
       "params": {
         "minExactCount": 1,
         "cursorMark": "AoJwtIkTIX4="
-      }
-    }
-  },
-  {
-    "name": "numeric-term-cardinality-facet-high",
-    "operation-type": "search",
-    "body": {
-      "query": "*:*",
-      "limit": 0,
-      "facet": {
-        "geonameids": {
-          "type": "terms",
-          "field": "geonameid",
-          "limit": 50000
-        }
-      }
+      },
+      "sort": "geonameid asc,id asc"
     }
   },
   {
@@ -206,6 +248,9 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "mincount": 3,
+          "overrequest": 40,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
@@ -219,6 +264,35 @@
     }
   },
   {
+    "name": "relatedness_sampled_selective",
+    "operation-type": "sampled-search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "sig": {
+          "type": "terms",
+          "field": "alternatenames",
+          "mincount": 3,
+          "overrequest": 40,
+          "refine": true,
+          "sort": "relatedness desc",
+          "facet": {
+            "relatedness": "relatedness($fore,$back)"
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    },
+    "sample": {
+      "query": "alternatenames:street",
+      "size": 500
+    }
+  },
+  {
     "name": "relatedness_unselective",
     "operation-type": "search",
     "body": {
@@ -228,6 +302,9 @@
         "sig": {
           "type": "terms",
           "field": "alternatenames",
+          "mincount": 3,
+          "overrequest": 40,
+          "refine": true,
           "sort": "relatedness desc",
           "facet": {
             "relatedness": "relatedness($fore,$back)"
@@ -237,6 +314,51 @@
       "params": {
         "fore": "timezone:America",
         "back": "*:*"
+      }
+    }
+  },
+  {
+    "name": "relatedness_sampled_unselective",
+    "operation-type": "sampled-search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "sig": {
+          "type": "terms",
+          "field": "alternatenames",
+          "mincount": 3,
+          "overrequest": 40,
+          "refine": true,
+          "sort": "relatedness desc",
+          "facet": {
+            "relatedness": "relatedness($fore,$back)"
+          }
+        }
+      },
+      "params": {
+        "fore": "*:*",
+        "back": "*:*"
+      }
+    },
+    "sample": {
+      "query": "timezone:America",
+      "size": 500
+    }
+  },
+  {
+    "name": "numeric-term-cardinality-facet-high",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "geonameids": {
+          "type": "terms",
+          "field": "geonameid",
+          "limit": 50000,
+          "overrequest": 25010
+        }
       }
     }
   }

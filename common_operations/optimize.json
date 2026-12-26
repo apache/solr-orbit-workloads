@@ -1,6 +1,9 @@
 {
-  "operation": {
-    "operation-type": "optimize"{% if max_segments is defined %},
+  {% if task_name %}"name": "{{ task_name }}",
+  {% endif %}"operation": {
+    "operation-type": "optimize",{% if optimized_collection %}
+    "collection": "{{ optimized_collection }}",{% endif %}
+    "request-timeout": {{ optimize_timeout | default(request_timeout | default(600)) | tojson }}{% if max_segments is defined %},
     "max-segments": {{ max_segments }}{% endif %}
   }
 }

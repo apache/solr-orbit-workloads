@@ -1,0 +1,56 @@
+{% with
+    task_name="delete-collection-lineitem",
+    collection_name=(collection_prefix | default("")) ~ "lineitem",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-orders",
+    collection_name=(collection_prefix | default("")) ~ "orders",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-partsupp",
+    collection_name=(collection_prefix | default("")) ~ "partsupp",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-part",
+    collection_name=(collection_prefix | default("")) ~ "part",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-customer",
+    collection_name=(collection_prefix | default("")) ~ "customer",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-supplier",
+    collection_name=(collection_prefix | default("")) ~ "supplier",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-nation",
+    collection_name=(collection_prefix | default("")) ~ "nation",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="delete-collection-region",
+    collection_name=(collection_prefix | default("")) ~ "region",
+    configset_name=none
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %}
