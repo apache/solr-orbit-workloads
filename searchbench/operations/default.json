@@ -1,0 +1,1349 @@
+{
+  "name": "index",
+  "operation-type": "bulk-index",
+  "bulk-size": {{bulk_size | default(5000)}}
+},
+{
+  "name": "q01-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error",
+    "limit": 0
+  }
+},
+{
+  "name": "q02-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:payment",
+    "limit": 0
+  }
+},
+{
+  "name": "q03-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:order",
+    "limit": 0
+  }
+},
+{
+  "name": "q04-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:charge +Body:card +Body:cache",
+    "limit": 0
+  }
+},
+{
+  "name": "q05-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:send +Body:order +Body:confirmation +Body:email +Body:service +Body:expected +Body:post",
+    "limit": 0
+  }
+},
+{
+  "name": "q06-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error Body:failed",
+    "limit": 0
+  }
+},
+{
+  "name": "q07-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection Body:request Body:conversion Body:post",
+    "limit": 0
+  }
+},
+{
+  "name": "q08-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:payment Body:exception Body:refused Body:send Body:confirmation Body:email Body:expected Body:deadline",
+    "limit": 0
+  }
+},
+{
+  "name": "q09-count",
+  "operation-type": "search",
+  "body": {
+    "query": "{!edismax qf=Body mm=2 v=\"error failed charge cache\"}",
+    "limit": 0
+  }
+},
+{
+  "name": "q10-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"place order\"",
+    "limit": 0
+  }
+},
+{
+  "name": "q11-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"failed to place order\"",
+    "limit": 0
+  }
+},
+{
+  "name": "q12-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"post to email service expected 200 got 500\"",
+    "limit": 0
+  }
+},
+{
+  "name": "q13-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"failed order\"~2",
+    "limit": 0
+  }
+},
+{
+  "name": "q14-count",
+  "operation-type": "search",
+  "body": {
+    "query": "(Body:\"failed to place order\") (Body:charge)",
+    "limit": 0
+  }
+},
+{
+  "name": "q15-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:\"failed to place order\") +(Body:charge)",
+    "limit": 0
+  }
+},
+{
+  "name": "q16-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:/charg.*/",
+    "limit": 0
+  }
+},
+{
+  "name": "q17-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:/ord.*/",
+    "limit": 0
+  }
+},
+{
+  "name": "q18-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:/conn.*/",
+    "limit": 0
+  }
+},
+{
+  "name": "q19-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:/c.che/",
+    "limit": 0
+  }
+},
+{
+  "name": "q20-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:conn*",
+    "limit": 0
+  }
+},
+{
+  "name": "q21-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:charg*",
+    "limit": 0
+  }
+},
+{
+  "name": "q22-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection~1",
+    "limit": 0
+  }
+},
+{
+  "name": "q23-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection~2",
+    "limit": 0
+  }
+},
+{
+  "name": "q24-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:connection~2) +(Body:conn*)",
+    "limit": 0
+  }
+},
+{
+  "name": "q25-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:conn*",
+    "limit": 0
+  }
+},
+{
+  "name": "q26-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:*tion",
+    "limit": 0
+  }
+},
+{
+  "name": "q27-count",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:*nnec*",
+    "limit": 0
+  }
+},
+{
+  "name": "q28-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:error) -(Body:cache)",
+    "limit": 0
+  }
+},
+{
+  "name": "q29-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:error Body:failed) -(Body:charge)",
+    "limit": 0
+  }
+},
+{
+  "name": "q30-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:error)",
+    "limit": 0,
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ]
+  }
+},
+{
+  "name": "q31-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:failed)",
+    "limit": 0,
+    "filter": [
+      "ServiceName:\"frontend\"",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ]
+  }
+},
+{
+  "name": "q32-count",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:payment Body:exception Body:refused Body:send Body:confirmation Body:email Body:expected Body:deadline)",
+    "limit": 0,
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ]
+  }
+},
+{
+  "name": "q33-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:charge",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q34-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q35-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:payment",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q36-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:order",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q37-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:charge +Body:card +Body:cache",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q38-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:send +Body:order +Body:confirmation +Body:email +Body:service +Body:expected +Body:post",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q39-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error Body:failed",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q40-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection Body:request Body:conversion Body:post",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q41-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:payment Body:exception Body:refused Body:send Body:confirmation Body:email Body:expected Body:deadline",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q42-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "{!edismax qf=Body mm=2 v=\"error failed charge cache\"}",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q43-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"place order\"",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q44-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"failed to place order\"",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q45-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"post to email service expected 200 got 500\"",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q46-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:/conn.*/",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q47-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:charg*",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q48-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection~1",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q49-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection~2",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q50-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:conn*",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q51-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "(Body:\"failed to place order\") (Body:charge)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q52-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:error) -(Body:cache)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q53-top-k",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:charge)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "ServiceName:\"payment\"",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ],
+    "sort": "score desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q54-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error Body:failed",
+    "limit": 0,
+    "facet": {
+      "by_sev": {
+        "type": "terms",
+        "field": "SeverityText",
+        "limit": 100,
+        "sort": "count desc"
+      }
+    }
+  }
+},
+{
+  "name": "q55-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:charge",
+    "limit": 0,
+    "facet": {
+      "by_sev": {
+        "type": "terms",
+        "field": "SeverityText",
+        "limit": 100,
+        "sort": "count desc"
+      }
+    }
+  }
+},
+{
+  "name": "q56-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:order",
+    "limit": 0,
+    "facet": {
+      "by_sev": {
+        "type": "terms",
+        "field": "SeverityText",
+        "limit": 100,
+        "sort": "count desc"
+      }
+    }
+  }
+},
+{
+  "name": "q57-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error Body:failed",
+    "limit": 0,
+    "facet": {
+      "by_scope": {
+        "type": "terms",
+        "field": "ScopeName",
+        "limit": 20,
+        "sort": "count desc"
+      }
+    }
+  }
+},
+{
+  "name": "q58-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:/charg.*/",
+    "limit": 0,
+    "facet": {
+      "by_scope": {
+        "type": "terms",
+        "field": "ScopeName",
+        "limit": 20,
+        "sort": "count desc"
+      }
+    }
+  }
+},
+{
+  "name": "q59-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection~1",
+    "limit": 0,
+    "facet": {
+      "by_scope": {
+        "type": "terms",
+        "field": "ScopeName",
+        "limit": 20,
+        "sort": "count desc"
+      }
+    }
+  }
+},
+{
+  "name": "q60-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error Body:failed",
+    "limit": 0,
+    "facet": {
+      "by_scope": {
+        "type": "terms",
+        "field": "ScopeName",
+        "limit": 100,
+        "sort": "count desc"
+      }
+    }
+  }
+},
+{
+  "name": "q61-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error",
+    "limit": 0,
+    "facet": {
+      "by_minute": {
+        "type": "range",
+        "field": "Timestamp",
+        "start": "2025-09-23T00:00:00Z",
+        "end": "2025-09-23T00:01:00Z",
+        "gap": "+1MINUTE",
+        "mincount": 1
+      }
+    }
+  }
+},
+{
+  "name": "q62-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:order",
+    "limit": 0,
+    "facet": {
+      "by_minute": {
+        "type": "range",
+        "field": "Timestamp",
+        "start": "2025-09-23T00:00:00Z",
+        "end": "2025-09-23T00:01:00Z",
+        "gap": "+1MINUTE",
+        "mincount": 1
+      }
+    }
+  }
+},
+{
+  "name": "q63-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"failed to place order\"",
+    "limit": 0,
+    "facet": {
+      "by_minute": {
+        "type": "range",
+        "field": "Timestamp",
+        "start": "2025-09-23T00:00:00Z",
+        "end": "2025-09-23T00:01:00Z",
+        "gap": "+1MINUTE",
+        "mincount": 1
+      }
+    }
+  }
+},
+{
+  "name": "q64-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error Body:failed Body:charge",
+    "limit": 0,
+    "facet": {
+      "by_minute": {
+        "type": "range",
+        "field": "Timestamp",
+        "start": "2025-09-23T00:00:00Z",
+        "end": "2025-09-23T00:01:00Z",
+        "gap": "+1MINUTE",
+        "mincount": 1
+      }
+    }
+  }
+},
+{
+  "name": "q65-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error",
+    "limit": 0,
+    "facet": {
+      "by_minute": {
+        "type": "range",
+        "field": "Timestamp",
+        "start": "2025-09-23T00:00:00Z",
+        "end": "2025-09-23T00:01:00Z",
+        "gap": "+1MINUTE",
+        "mincount": 1
+      }
+    }
+  }
+},
+{
+  "name": "q66-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:failed)",
+    "limit": 0,
+    "filter": [
+      "ServiceName:\"frontend\""
+    ],
+    "facet": {
+      "by_sev": {
+        "type": "terms",
+        "field": "SeverityText",
+        "limit": 100,
+        "sort": "count desc"
+      }
+    }
+  }
+},
+{
+  "name": "q67-group-by",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error Body:failed",
+    "limit": 0,
+    "facet": {
+      "by_sev": {
+        "type": "terms",
+        "field": "SeverityText",
+        "limit": 100,
+        "sort": "count desc",
+        "facet": {
+          "by_scope": {
+            "type": "terms",
+            "field": "ScopeName",
+            "limit": 20,
+            "sort": "count desc"
+          }
+        }
+      }
+    }
+  }
+},
+{
+  "name": "q68-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(+Body:failed +Body:order)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "ServiceName:\"checkout\"",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "sort": "Timestamp desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q69-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:error Body:failed Body:charge)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "SeverityNumber:[13 TO *]",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "sort": "Timestamp desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q70-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:error)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ],
+    "sort": "Timestamp desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q71-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:\"failed to place order\")",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ],
+    "sort": "Timestamp desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q72-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:charge)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "ServiceName:\"payment\"",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "sort": "Timestamp desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q73-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "*:*",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "ServiceName:\"cart\"",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "sort": "Timestamp desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q74-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:/charg.*/)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ],
+    "sort": "Timestamp desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q75-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:connection Body:request Body:conversion)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "sort": "Timestamp desc",
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q76-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(+Body:failed +Body:order)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "ServiceName:\"checkout\"",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q77-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:error Body:failed Body:charge)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "SeverityNumber:[13 TO *]",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q78-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:error)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ],
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q79-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:\"failed to place order\")",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ],
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q80-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:charge)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "ServiceName:\"payment\"",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q81-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "*:*",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "ServiceName:\"cart\"",
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q82-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:/charg.*/)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T06:00:00Z]"
+    ],
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q83-recent",
+  "operation-type": "search",
+  "body": {
+    "query": "+(Body:connection Body:request Body:conversion)",
+    "limit": 100,
+    "params": {
+      "minExactCount": 10000
+    },
+    "filter": [
+      "Timestamp:[2025-09-23T00:00:00Z TO 2025-09-23T00:30:00Z]"
+    ],
+    "fields": [
+      "Timestamp",
+      "ServiceName",
+      "SeverityText",
+      "Body"
+    ]
+  }
+},
+{
+  "name": "q84-join",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:failed",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:payment",
+      "TraceId:[* TO *]",
+      "ServiceName:frontend"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+},
+{
+  "name": "q85-join",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:error Body:failed",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:payment",
+      "TraceId:[* TO *]"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+},
+{
+  "name": "q86-join",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:\"failed to place order\"",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:payment",
+      "TraceId:[* TO *]"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+},
+{
+  "name": "q87-join",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:/charg.*/",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:frontend",
+      "TraceId:[* TO *]"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+},
+{
+  "name": "q88-join",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:failed +Body:order",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:cart",
+      "TraceId:[* TO *]"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+},
+{
+  "name": "q89-join",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:connection Body:request",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:frontend",
+      "TraceId:[* TO *]"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+},
+{
+  "name": "q90-join",
+  "operation-type": "search",
+  "body": {
+    "query": "+Body:charge +Body:request",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:frontend",
+      "TraceId:[* TO *]"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+},
+{
+  "name": "q91-join",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:order",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:payment",
+      "TraceId:[* TO *]"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+},
+{
+  "name": "q92-join",
+  "operation-type": "search",
+  "body": {
+    "query": "Body:charg*",
+    "filter": [
+      "{!join method=topLevelDV from=TraceId to=TraceId}ServiceName:frontend",
+      "TraceId:[* TO *]"
+    ],
+    "limit": 0,
+    "facet": {
+      "traces": "unique(TraceId)"
+    }
+  }
+}

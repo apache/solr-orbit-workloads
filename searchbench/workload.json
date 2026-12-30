@@ -1,0 +1,31 @@
+{% import "benchmark.helpers" as benchmark with context %}
+{% set rows = document_count | default(10000000) %}
+
+{
+  "version": 2,
+  "description": "Search over OpenTelemetry logs: full text, filters, facets and joins",
+  "collections": [
+    {
+      "name": "searchbench",
+      "configset-path": "configsets/searchbench"
+    }
+  ],
+  "corpora": [
+    {
+      "name": "searchbench",
+      "documents": [
+        {
+          "source-file": "documents.json",
+          "document-count": {{ rows }}{% if rows == 10000000 %},
+          "uncompressed-bytes": 2625256598{% endif %}
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {{ benchmark.collect(parts="operations/*.json") }}
+  ],
+  "test_procedures": [
+    {{ benchmark.collect(parts="test_procedures/*.json") }}
+  ]
+}
