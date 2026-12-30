@@ -41,6 +41,7 @@ solr-orbit run \
 |----------|-------------|
 | [`geonames`](geonames/README.md) | 11M geographic points-of-interest; text search, faceting, sorting |
 | [`nyc_taxis`](nyc_taxis/README.md) | 165M NYC taxi trips from 2015; range filters, date facets, sorting |
+| [`searchbench`](searchbench/README.md) | 10M OpenTelemetry log lines; full text, facets, joins |
 
 ## How to contribute
 
