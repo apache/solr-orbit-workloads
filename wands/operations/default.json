@@ -1,0 +1,45 @@
+{
+  "name": "index",
+  "operation-type": "bulk-index",
+  "bulk-size": {{bulk_size | default(2000)}}
+},
+{
+  "name": "name-search",
+  "operation-type": "search",
+  "param-source": "wands-name-search"
+},
+{
+  "name": "shop-search",
+  "operation-type": "search",
+  "param-source": "wands-shop-search"
+},
+{
+  "name": "nested-search",
+  "operation-type": "search",
+  "param-source": "wands-nested-search"
+},
+{
+  "name": "function-search",
+  "operation-type": "search",
+  "param-source": "wands-function-search"
+},
+{
+  "name": "spellcheck-search",
+  "operation-type": "search",
+  "param-source": "wands-spellcheck-search"
+},
+{
+  "name": "suggest",
+  "operation-type": "search",
+  "param-source": "wands-suggest"
+},
+{
+  "name": "suggest-build",
+  "operation-type": "search",
+  "collection": "wands",
+  "body": {
+    "query": "*:*",
+    "limit": 0,
+    "params": { "suggest": "true", "suggest.build": "true", "suggest.dictionary": "products" }
+  }
+}
