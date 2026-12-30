@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one or more
+  contributor license agreements. See the NOTICE file distributed with
+  this work for additional information regarding copyright ownership.
+  The ASF licenses this file to You under the Apache License, Version 2.0
+  (the "License"); you may not use this file except in compliance with
+  the License. You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<schema name="wands" version="1.6">
+  <fieldType name="string" class="solr.StrField" sortMissingLast="true" docValues="true" />
+  <fieldType name="pint" class="solr.IntPointField" docValues="true" />
+  <fieldType name="plong" class="solr.LongPointField" docValues="true" />
+  <fieldType name="pfloat" class="solr.FloatPointField" docValues="true" />
+  <fieldType name="text_en" class="solr.TextField" positionIncrementGap="100">
+    <analyzer>
+      <tokenizer class="solr.StandardTokenizerFactory" />
+      <filter class="solr.StopFilterFactory" words="stopwords.txt" ignoreCase="true" />
+      <filter class="solr.LowerCaseFilterFactory" />
+      <filter class="solr.EnglishPossessiveFilterFactory" />
+      <filter class="solr.PorterStemFilterFactory" />
+    </analyzer>
+  </fieldType>
+
+  <fieldType name="text_spell" class="solr.TextField" positionIncrementGap="100">
+    <analyzer>
+      <tokenizer class="solr.StandardTokenizerFactory" />
+      <filter class="solr.LowerCaseFilterFactory" />
+    </analyzer>
+  </fieldType>
+
+  <field name="id" type="string" indexed="true" stored="true" required="true" />
+  <field name="_version_" type="plong" indexed="true" stored="false" docValues="true" />
+
+  <field name="name" type="text_en" indexed="true" stored="true" />
+  <field name="name_spell" type="text_spell" indexed="true" stored="false" />
+  <field name="description" type="text_en" indexed="true" stored="true" />
+  <field name="class_text" type="text_en" indexed="true" stored="false" />
+  <field name="category_text" type="text_en" indexed="true" stored="false" multiValued="true" />
+  <field name="product_class" type="string" indexed="true" stored="true" />
+  <field name="category" type="string" indexed="true" stored="true" multiValued="true" />
+  <field name="feature" type="string" indexed="true" stored="true" multiValued="true" />
+  <field name="rating_count" type="pint" indexed="true" stored="true" />
+  <field name="review_count" type="pint" indexed="true" stored="true" />
+  <field name="average_rating" type="pfloat" indexed="true" stored="true" />
+
+  <copyField source="name" dest="name_spell" />
+  <copyField source="product_class" dest="class_text" />
+  <copyField source="category" dest="category_text" />
+  <uniqueKey>id</uniqueKey>
+</schema>

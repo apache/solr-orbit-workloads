@@ -41,6 +41,7 @@ solr-orbit run \
 |----------|-------------|
 | [`geonames`](geonames/README.md) | 11M geographic points-of-interest; text search, faceting, sorting |
 | [`nyc_taxis`](nyc_taxis/README.md) | 165M NYC taxi trips from 2015; range filters, date facets, sorting |
+| [`wands`](wands/README.md) | 43K products; online-shop search: edismax, function boosts, nested queries, facets, spellcheck, suggest |
 
 ## How to contribute
 

@@ -1,0 +1,79 @@
+{
+  "name": "index-and-search",
+  "description": "Indexes the product catalogue and runs the searches of an online shop over the same real queries.",
+  "default": true,
+  "schedule": [
+    {% with collection_name="wands" %}
+    {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
+    {% endwith %}
+    {% with collection_name="wands", configset_path="configsets/wands" %}
+    {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
+    {% endwith %}
+    {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+    {
+      "operation": "index",
+      "clients": {{ bulk_indexing_clients | default(4) }}
+    },
+    {
+      "name": "commit-after-index",
+      "operation": {
+        "operation-type": "commit",
+        "collection": "wands"
+      }
+    },
+    {{ benchmark.collect(parts="../../common_operations/optimize.json") }},
+    {
+      "name": "commit-after-optimize",
+      "operation": {
+        "operation-type": "commit",
+        "collection": "wands"
+      }
+    },
+    {
+      "operation": "suggest-build",
+      "iterations": 1
+    },
+    {
+      "operation": "name-search",
+      "warmup-iterations": {{ warmup_iterations | default(500) | tojson }},
+      "iterations": {{ iterations | default(2000) | tojson }},
+      "clients": {{ search_clients | default(1) }}{% if target_throughput is defined %},
+      "target-throughput": {{ target_throughput | tojson }}{% endif %}
+    },
+    {
+      "operation": "shop-search",
+      "warmup-iterations": {{ warmup_iterations | default(500) | tojson }},
+      "iterations": {{ iterations | default(2000) | tojson }},
+      "clients": {{ search_clients | default(1) }}{% if target_throughput is defined %},
+      "target-throughput": {{ target_throughput | tojson }}{% endif %}
+    },
+    {
+      "operation": "nested-search",
+      "warmup-iterations": {{ warmup_iterations | default(500) | tojson }},
+      "iterations": {{ iterations | default(2000) | tojson }},
+      "clients": {{ search_clients | default(1) }}{% if target_throughput is defined %},
+      "target-throughput": {{ target_throughput | tojson }}{% endif %}
+    },
+    {
+      "operation": "function-search",
+      "warmup-iterations": {{ warmup_iterations | default(500) | tojson }},
+      "iterations": {{ iterations | default(2000) | tojson }},
+      "clients": {{ search_clients | default(1) }}{% if target_throughput is defined %},
+      "target-throughput": {{ target_throughput | tojson }}{% endif %}
+    },
+    {
+      "operation": "spellcheck-search",
+      "warmup-iterations": {{ warmup_iterations | default(500) | tojson }},
+      "iterations": {{ iterations | default(2000) | tojson }},
+      "clients": {{ search_clients | default(1) }}{% if target_throughput is defined %},
+      "target-throughput": {{ target_throughput | tojson }}{% endif %}
+    },
+    {
+      "operation": "suggest",
+      "warmup-iterations": {{ warmup_iterations | default(500) | tojson }},
+      "iterations": {{ iterations | default(2000) | tojson }},
+      "clients": {{ search_clients | default(1) }}{% if target_throughput is defined %},
+      "target-throughput": {{ target_throughput | tojson }}{% endif %}
+    }
+  ]
+}

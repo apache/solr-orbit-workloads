@@ -1,0 +1,31 @@
+{% import "benchmark.helpers" as benchmark with context %}
+
+{
+  "version": 2,
+  "description": "Product search on the Wayfair WANDS data set",
+  "collections": [
+    {
+      "name": "wands",
+      "configset-path": "configsets/wands"
+    }
+  ],
+  "corpora": [
+    {
+      "name": "wands",
+      "documents": [
+        {
+          "source-file": "documents.json",
+          "includes-action-and-meta-data": true,
+          "document-count": 42994,
+          "uncompressed-bytes": 103666036
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {{ benchmark.collect(parts="operations/*.json") }}
+  ],
+  "test_procedures": [
+    {{ benchmark.collect(parts="test_procedures/*.json") }}
+  ]
+}
