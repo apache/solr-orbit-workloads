@@ -1,0 +1,287 @@
+{
+    "operation": "sql-q01-count-all",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q02-count-adv-engine",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q03-sum-count-avg",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q04-avg-userid",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q05-distinct-userid",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q06-distinct-searchphrase",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q07-min-max-eventdate",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q08-group-by-adv-engine",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q09-region-users",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q10-region-stats",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q11-mobile-phone-model",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q12-mobile-phone-stats",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q13-search-phrase-count",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q14-search-phrase-users",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q15-search-engine-phrase",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q16-user-activity",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q17-user-search-activity",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q18-user-search-limit",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q19-user-minute-search",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q20-specific-user",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q21-google-urls",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q22-google-search-phrases",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q23-google-title-search",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "select-q24-google-urls-sorted",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q25-search-phrases-by-time",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q26-search-phrases-sorted",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q27-search-phrases-multi-sort",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q28-counter-url-length",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q30-resolution-width-sums",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q31-search-engine-client-stats",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q32-watch-client-stats",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q33-watch-client-all",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q34-url-popularity",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q35-url-with-constant",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q36-client-ip-variations",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q37-counter-62-urls",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q38-counter-62-titles",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q39-counter-62-links",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q40-traffic-source-analysis",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "sql-q41-url-hash-date",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  },
+  {
+    "operation": "stream-q42-window-client-dimensions",
+    "warmup-iterations": 1,
+    "iterations": 1,
+    "target-throughput": 1,
+    "clients": 1
+  }

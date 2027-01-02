@@ -1,0 +1,11 @@
+  {"name": "check-cluster-health", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=CLUSTERSTATUS&wt=json"}},
+{%- if concurrent_segment_search_enabled is defined %}  
+  
+{%- endif %}  
+  {
+    "name": "commit-after-index",
+    "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('weather-data-2016') }}"}
+  },
+  {
+    "operation": {"operation-type": "optimize", "request-timeout": {{ optimize_timeout | default(request_timeout | default(7200)) | tojson }}{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+  }

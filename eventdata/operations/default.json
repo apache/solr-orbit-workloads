@@ -1,0 +1,26 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(5000)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "update-handler": "update/json/docs",
+    "zoneless-date-fields": [
+      "@timestamp"
+    ],
+    "coerce-integer-fields": [
+      "bytes",
+      "response"
+    ],
+    "empty-string-fields": [
+      "agent",
+      "httpversion",
+      "message",
+      "referrer",
+      "request",
+      "tags",
+      "verb"
+    ],
+    "geo-point-fields": [
+      "location"
+    ]
+  }

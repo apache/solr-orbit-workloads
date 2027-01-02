@@ -54,8 +54,8 @@ pure indexing throughput in isolation.
 Identical to `append-no-conflicts-index-only` but intended for use when the Solr schema is
 configured to sort documents at index time (e.g. descending by `pickup_datetime`).
 
-Sort-at-index-time is configured in `configsets/nyc_taxis/schema.xml` (or `solrconfig.xml`),
-not via workload parameters — edit the configset before running this procedure.
+The sort is configured in the `solrconfig.xml` of the config set `nyc_taxis_sorted`, which the procedure
+takes; there is nothing to edit.
 
 **Schedule:** same as `append-no-conflicts-index-only`.
 
@@ -81,8 +81,8 @@ workloads. The conflict strategy and rate are configurable.
 | `conflict_probability` | `25` | Probability (0–100) of reusing an existing ID |
 | `on_conflict` | `update` | Action on conflict: `index` (overwrite) or `update` (partial update) |
 | `recency` | `0` | Bias towards recent IDs (0 = uniform, 1 = most-recent) |
-| `number_of_shards` | `1` | Shards for the collection (mapped to `num_shards`) |
-| `number_of_replicas` | `1` | Replicas (mapped to `replication_factor`) |
+| `num_shards` | `1` | Shards for the collection |
+| `replication_factor` | `1` | Replicas for the collection |
 
 ---
 

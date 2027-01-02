@@ -1,0 +1,44 @@
+{
+    "operation": "stream-composite-date-histogram-daily",
+    "warmup-iterations": {{ stream_composite_date_histogram_daily_warmup_iterations or warmup_iterations | default(200) | tojson }},
+    "iterations": {{ stream_composite_date_histogram_daily_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_composite_date_histogram_daily_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_composite_date_histogram_daily_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-date-histogram-hourly-facet",
+    "warmup-iterations": {{ stream_date_histogram_hourly_facet_warmup_iterations or warmup_iterations | default(200) | tojson }},
+    "iterations": {{ stream_date_histogram_hourly_facet_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_date_histogram_hourly_facet_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_date_histogram_hourly_facet_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-date-histogram-minute-facet",
+    "warmup-iterations": {{ stream_date_histogram_minute_facet_warmup_iterations or warmup_iterations | default(200) | tojson }},
+    "iterations": {{ stream_date_histogram_minute_facet_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_date_histogram_minute_facet_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_date_histogram_minute_facet_clients or search_clients | default(1) }}
+  },
+  
+  
+  {
+    "operation": "stream-range-facet-1",
+    "warmup-iterations": {{ stream_range_facet_1_warmup_iterations or warmup_iterations | default(200) | tojson }},
+    "iterations": {{ stream_range_facet_1_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_range_facet_1_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_range_facet_1_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "stream-range-facet-2",
+    "warmup-iterations": {{ stream_range_facet_2_warmup_iterations or warmup_iterations | default(200) | tojson }},
+    "iterations": {{ stream_range_facet_2_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ stream_range_facet_2_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ stream_range_facet_2_clients or search_clients | default(1) }}
+  },
+  {
+    "operation": "sql-cardinality-facet-high-2",
+    "warmup-iterations": {{ sql_cardinality_facet_high_2_warmup_iterations or warmup_iterations | default(200) | tojson }},
+    "iterations": {{ sql_cardinality_facet_high_2_iterations or test_iterations | default(100) | tojson }},
+    "target-throughput": {{ sql_cardinality_facet_high_2_target_throughput or target_throughput | default(2) | tojson }},
+    "clients": {{ sql_cardinality_facet_high_2_clients or search_clients | default(1) }}
+  }

@@ -1,0 +1,65 @@
+{
+    "name": "high-frequency-and-count",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "request-params": {
+      "request_cache": "false"
+    },
+    "body": {
+      "query": "+(message:monkey) +(message:jackal)",
+      "limit": 0
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  },
+  {
+    "name": "high-frequency-or-count",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "request-params": {
+      "request_cache": "false"
+    },
+    "body": {
+      "query": "(message:monkey message:jackal)",
+      "limit": 0
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  },
+  {
+    "name": "prefix-count",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "request-params": {
+      "request_cache": "false"
+    },
+    "body": {
+      "query": "_query_:\"{!prefix f=message}s\"",
+      "limit": 0
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  },
+  {
+    "name": "wildcard-count",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "request-params": {
+      "request_cache": "false"
+    },
+    "body": {
+      "query": "message:s*a*",
+      "limit": 0
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  },
+  {
+    "name": "regexp-count",
+    "operation-type": "search",
+    "request-timeout": 7200,
+    "request-params": {
+      "request_cache": "false"
+    },
+    "body": {
+      "query": "message:/s.*/",
+      "limit": 0
+    },
+    "collection": "{{ collection_name | default('big5') }}"
+  }

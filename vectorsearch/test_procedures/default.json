@@ -1,0 +1,199 @@
+{
+    "name": "no-train-test",
+    "description": "Index vector search which does not use an algorithm that requires training.",
+    "default": true,
+    "schedule": [
+      {{ benchmark.collect(parts="common/index-only-schedule.json") }},
+      {{ benchmark.collect(parts="common/force-merge-schedule.json") }},
+      {{ benchmark.collect(parts="common/search-only-schedule.json") }}
+    ]
+  },
+  
+  {
+    "name": "no-train-test-index-only",
+    "description": "Perform only indexing operation for vector search",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/index-only-schedule.json") }}
+    ]
+  },
+  {
+    "name": "no-train-test-index-with-merge",
+    "description": "Perform only indexing operation for vector search",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/index-only-schedule.json") }},
+      {{ benchmark.collect(parts="common/force-merge-schedule.json") }}
+    ]
+  },
+  {
+    "name": "search-only",
+    "default": false,
+    "description": "Perform only vector search on previously indexed cluster.",
+    "schedule": [
+      {{ benchmark.collect(parts="common/search-only-schedule.json") }}
+    ]
+  },
+  {
+    "name": "filter-percentage-sweep",
+    "default": false,
+    "description": "Index once, then run radial filtered search at each percentage in filter_percentages.",
+    "schedule": [
+      {{ benchmark.collect(parts="common/index-only-schedule.json") }},
+      {{ benchmark.collect(parts="common/force-merge-schedule.json") }}{% if filter_percentages %},
+      {{ benchmark.collect(parts="common/filter-percentage-sweep-schedule.json") }}{% endif %}
+    ]
+  },
+  {% if filter_percentages %}{
+    "name": "filter-percentage-sweep-search-only",
+    "default": false,
+    "description": "Radial filtered search at each percentage in filter_percentages on a previously indexed cluster.",
+    "schedule": [
+      {{ benchmark.collect(parts="common/filter-percentage-sweep-schedule.json") }}
+    ]
+  },{% endif %}
+  {
+    "name": "force-merge-index",
+    "default": false,
+    "description": "Force merge vector search index to improve search performance",
+    "schedule": [
+      {{ benchmark.collect(parts="common/force-merge-schedule.json") }}
+    ]
+  },
+  
+  
+  {
+    "name": "corpus-search",
+    "description": "Search an indexed index with query vectors sampled from the data set (the indexed train vectors when no query data set is set), in a seeded random order. No ground truth: recall is not calculated. Ends after query_count * repetitions queries, or after time_period seconds when set.",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/corpus-search-schedule.json") }}
+    ]
+  },
+  {
+    "name": "shaped-search",
+    "description": "Search a previously indexed index with a load that follows load_shape (steps, ramp, burst or sine, in qps or active clients) in one task, with no restart between levels. The shape's end ends the task.",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/shaped-search-schedule.json") }}
+    ]
+  },
+  
+  {
+    "name": "random-vector-index-merge-search",
+    "description": "Index and search using vectors generated randomly",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/random-index-only-schedule.json") }},
+      {{ benchmark.collect(parts="common/force-merge-schedule.json") }},
+      {{ benchmark.collect(parts="common/random-search-only-schedule.json") }}
+    ]
+  },
+  {
+    "name": "random-vector-index-search",
+    "description": "Index and search using vectors generated randomly",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/random-index-only-schedule.json") }},
+      {{ benchmark.collect(parts="common/random-search-only-schedule.json") }}
+    ]
+  },
+  {
+    "name": "random-vector-index-only",
+    "description": "Index and search using vectors generated randomly",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/random-index-only-schedule.json") }}
+    ]
+  },
+  {
+    "name": "random-vector-index-with-merge-only",
+    "description": "Index and merge using vectors generated randomly",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/random-index-only-schedule.json") }},
+      {{ benchmark.collect(parts="common/force-merge-schedule.json") }}
+    ]
+  },
+  {
+    "name": "random-vector-search-only",
+    "description": "Search using vectors generated randomly",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/random-search-only-schedule.json") }}
+    ]
+  },
+  {
+    "name": "no-train-test-multisegment-queries",
+    "description": "Index vector search which does not use an algorithm that requires training. Includes two rounds of queries: one with multiple segments and one with force merged segments.",
+    "default": false,
+    "schedule": [
+      {{ benchmark.collect(parts="common/index-only-schedule.json") }},
+      {{ benchmark.collect(parts="common/search-only-premerge-schedule.json") }},
+      {{ benchmark.collect(parts="common/force-merge-schedule.json") }},
+      {{ benchmark.collect(parts="common/search-only-schedule.json") }}
+    ]
+  },
+  
+  
+  
+  
+  
+  
+  
+  {
+    "name": "index-settings",
+    "default": false,
+    "description": "POST index_settings, with Solr's keys, as a set-property command to the Config API of the target collection. The change is written to the config set the collection shares.",
+    "schedule": [
+      {
+        "operation": {
+          "name": "put-index-settings",
+          "operation-type": "raw-request",
+          "method": "POST",
+          "path": "/solr/{{ target_index_name | default('target_index') }}/config",
+          "body": {"set-property": {{ index_settings | default({}) | tojson }}}
+        }
+      }
+    ]
+  },
+  {
+    "name": "snapshot-create",
+    "default": false,
+    "description": "Register snapshot_repository and snapshot the target index into it as snapshot_name.",
+    "schedule": [
+      {
+        "operation": {
+          "name": "create-snapshot",
+          "operation-type": "backup-collection",
+          "collection": "{{ target_index_name | default('target_index') }}",
+          "backup-name": "{{ snapshot_name | default('target-index-snapshot') }}",
+          "location": "{{ (snapshot_repository_settings | default({})).location }}"
+        }
+      }
+    ]
+  },
+  {
+    "name": "snapshot-restore",
+    "default": false,
+    "description": "Delete the target index, restore it from snapshot_name in snapshot_repository, and wait for recovery.",
+    "schedule": [
+      {
+        "operation": {
+          "name": "delete-target-index-before-restore",
+          "operation-type": "delete-collection",
+          "only-if-exists": true,
+          "collection": "{{ target_index_name | default('target_index') }}"
+        }
+      },
+      {
+        "operation": {
+          "name": "restore-snapshot",
+          "operation-type": "restore-collection",
+          "collection": "{{ target_index_name | default('target_index') }}",
+          "backup-name": "{{ snapshot_name | default('target-index-snapshot') }}",
+          "location": "{{ (snapshot_repository_settings | default({})).location }}"
+        }
+      }
+    ]
+  }

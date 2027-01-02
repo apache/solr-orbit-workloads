@@ -3,13 +3,30 @@
       "description": "Indexes the whole document corpus using a setup that will lead to a larger indexing throughput than the default settings and produce a smaller index (higher compression rate). Document ids are unique so all index operations are append only. After that a couple of queries are run.",
       "default": true,
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
+        {% with configset_name=((collection_name | default('nyc_taxis')) ~ "_fast") %}{% with
+    task_name="",
+    collection_name=collection_name | default("nyc_taxis"),
+    configset_name=configset_name | default(none)
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},{% endwith %}
+        {% with default_index_settings={
+          "index.codec": "best_compression",
+          "index.refresh_interval": "30s",
+          "index.translog.flush_threshold_size": "4g"
+        }, configset_path="configsets/nyc_taxis_fast", configset_name=((collection_name | default('nyc_taxis')) ~ "_fast") %}
+        {% with
+    task_name="",
+    collection_name=collection_name | default("nyc_taxis"),
+    configset_name=configset_name | default(none),
+    configset_path=configset_path | default("configsets/nyc_taxis")
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
         {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
-        {% endwith %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('nyc_taxis')) %}
         {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        {% endwith %}
         {
           "operation": "index",
           "warmup-time-period": 240,
@@ -18,12 +35,14 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {
-            "operation-type": "commit",
-            "collection": "nyc_taxis"
-          }
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('nyc_taxis') }}"}
         },
-        {{ benchmark.collect(parts="../../common_operations/optimize.json") }},
+        {% with
+    task_name="",
+    optimized_collection=""
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %},
         {
           "operation": "match-all",
           "warmup-iterations": {{ match_all_warmup_iterations or warmup_iterations | default(50) | tojson }},
@@ -45,6 +64,7 @@
           "target-throughput": {{ distance_amount_facet_target_throughput or target_throughput | default(2) | tojson }},
           "clients": {{ distance_amount_facet_search_clients or search_clients | default(1) }}
         },
+        
         {
           "operation": "date_range_facet",
           "warmup-iterations": {{ date_range_facet_warmup_iterations or warmup_iterations | default(50) | tojson }},
@@ -80,26 +100,37 @@
           "target-throughput": {{ asc_sort_passenger_count_target_throughput or target_throughput | default(2) | tojson }},
           "clients": {{ asc_sort_passenger_count_search_clients or search_clients | default(1) }}
         },
-        {
-          "operation": "trip_query_boolean",
-          "warmup-iterations": {{ trip_query_boolean_warmup_iterations or warmup_iterations | default(50) | tojson }},
-          "iterations": {{ trip_query_boolean_iterations or iterations | default(100) | tojson }},
-          "target-throughput": {{ trip_query_boolean_target_throughput or target_throughput | default(2) | tojson }},
-          "clients": {{ trip_query_boolean_search_clients or search_clients | default(1) }}
-        }
+        {{ benchmark.collect(parts="extra/schedule.json") }}
       ]
     },
     {
       "name": "append-no-conflicts-index-only",
       "description": "Indexes the whole document corpus using a setup that will lead to a larger indexing throughput than the default settings and produce a smaller index (higher compression rate). Document ids are unique so all index operations are append only.",
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
+        {% with configset_name=((collection_name | default('nyc_taxis')) ~ "_fast") %}{% with
+    task_name="",
+    collection_name=collection_name | default("nyc_taxis"),
+    configset_name=configset_name | default(none)
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},{% endwith %}
+        {% with default_index_settings={
+          "index.codec": "best_compression",
+          "index.refresh_interval": "30s",
+          "index.translog.flush_threshold_size": "4g"
+        }, configset_path="configsets/nyc_taxis_fast", configset_name=((collection_name | default('nyc_taxis')) ~ "_fast") %}
+        {% with
+    task_name="",
+    collection_name=collection_name | default("nyc_taxis"),
+    configset_name=configset_name | default(none),
+    configset_path=configset_path | default("configsets/nyc_taxis")
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
         {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
-        {% endwith %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('nyc_taxis')) %}
         {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        {% endwith %}
         {
           "operation": "index",
           "warmup-time-period": 240,
@@ -108,25 +139,46 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {
-            "operation-type": "commit",
-            "collection": "nyc_taxis"
-          }
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('nyc_taxis') }}"}
         },
-        {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+        {% with
+    task_name="",
+    optimized_collection=""
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %}
       ]
     },
     {
       "name": "append-sorted-no-conflicts-index-only",
-      "description": "Indexes the whole document corpus in an index sorted by pickup_datetime field in descending order (most recent first). Document ids are unique so all index operations are append only. Sort order is configured in the Solr schema.",
+      "description": "Indexes the whole document corpus in an index sorted by pickup_datetime field in descending order (most recent first) and using a setup that will lead to a larger indexing throughput than the default settings and produce a smaller index (higher compression rate). Document ids are unique so all index operations are append only.",
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
+        {% with configset_name=((collection_name | default('nyc_taxis')) ~ "_sorted") %}{% with
+    task_name="",
+    collection_name=collection_name | default("nyc_taxis"),
+    configset_name=configset_name | default(none)
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},{% endwith %}
+        {% with default_index_settings={
+          "index.codec": "best_compression",
+          "index.refresh_interval": "30s",
+          "index.translog.flush_threshold_size": "4g",
+          "index.sort.field": "pickup_datetime",
+          "index.sort.order": "desc"
+        }, configset_path="configsets/nyc_taxis_sorted", configset_name=((collection_name | default('nyc_taxis')) ~ "_sorted") %}
+        {% with
+    task_name="",
+    collection_name=collection_name | default("nyc_taxis"),
+    configset_name=configset_name | default(none),
+    configset_path=configset_path | default("configsets/nyc_taxis")
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
         {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
-        {% endwith %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('nyc_taxis')) %}
         {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        {% endwith %}
         {
           "operation": "index",
           "warmup-time-period": 240,
@@ -135,26 +187,43 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {
-            "operation-type": "commit",
-            "collection": "nyc_taxis"
-          }
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('nyc_taxis') }}"}
         },
-        {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+        {% with
+    task_name="",
+    optimized_collection=""
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %}
       ]
     },
     {
       "name": "update",
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
+        {% with
+    task_name="",
+    collection_name=collection_name | default("nyc_taxis"),
+    configset_name=configset_name | default(none)
+  %}
+  {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }}
+  {% endwith %},
+        {% with default_index_settings={
+          "index.number_of_shards": number_of_shards | default(1),
+          "index.number_of_replicas": number_of_replicas | default(0),
+          "index.store.type": store_type | default('fs')
+        } %}
+        {% with
+    task_name="",
+    collection_name=collection_name | default("nyc_taxis"),
+    configset_name=configset_name | default(none),
+    configset_path=configset_path | default("configsets/nyc_taxis")
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
         {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis",
-                num_shards=number_of_shards | default(1),
-                replication_factor=number_of_replicas | default(1) %}
-        {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
-        {% endwith %}
+        {% with default_index_settings={}, collection_name=(collection_name | default('nyc_taxis')) %}
         {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        {% endwith %}
         {
           "operation": "update",
           "warmup-time-period": 1200,
@@ -163,11 +232,13 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {
-            "operation-type": "commit",
-            "collection": "nyc_taxis"
-          }
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('nyc_taxis') }}"}
         },
-        {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+        {% with
+    task_name="",
+    optimized_collection=""
+  %}
+  {{ benchmark.collect(parts="../../common_operations/optimize.json") }}
+  {% endwith %}
       ]
     }

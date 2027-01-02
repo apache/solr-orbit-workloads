@@ -1,0 +1,35 @@
+{
+    "name": "index-append",
+    "operation-type": "bulk-index",
+    "bulk-size": {{bulk_size | default(100)}},
+    "ingest-percentage": {{ingest_percentage | default(100)}},
+    "update-handler": "update/json/docs",
+    "empty-string-fields": [
+      "id",
+      "text"
+    ]
+  },
+  {
+    "name": "wait-until-merges-finish",
+    "operation-type": "wait-for-merges",
+    "retry-wait-period": 2.0,
+    "max-wait-seconds": 600,
+    "include-in-reporting": false
+  },
+  {
+    "name": "match-all",
+    "operation-type": "search",
+    "body": {
+      "query": "*:*"
+    }
+  },
+  {
+    "name": "semantic-search",
+    "operation-type": "search",
+    "num-variable-queries": {{num_variable_queries | default(0)}},
+    "param-source": "semantic-search-source",
+    "body": {
+      "query": "_query_:\"{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{k | default(10)}}}what types of rapid testing for Covid-19 have been developed?\"",
+      "fields": "_id,id,metadata_pubmed_id,metadata_url,text,title"
+    }
+  }

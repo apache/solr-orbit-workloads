@@ -1,0 +1,14 @@
+{"name": "upload-text-to-vector-model", "operation": {"operation-type": "raw-request", "method": "PUT", "path": "/solr/{{ collection_name | default('quora-dense-embedding') }}/schema/text-to-vector-model-store", "body": {"name": "text-to-vector", "class": "dev.langchain4j.model.openai.OpenAiEmbeddingModel", "params": {"baseUrl": "{{ embedding_base_url | default('http://localhost:8000/v1') }}", "apiKey": "{{ embedding_api_key | default('none') }}", "modelName": "{{ embedding_model_name | default('all-mpnet-base-v2') }}", "timeout": 120, "maxRetries": 1}}}}, {"name": "reload-collection-with-the-model", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=RELOAD&name={{ collection_name | default('quora-dense-embedding') }}&wt=json"}},
+{
+    "operation": "index-append",
+    "warmup-time-period": {{ warmup_time_period | default(120) | tojson }},
+    "clients": {{bulk_indexing_clients | default(8)}},
+    "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
+  },
+  {
+    "name": "commit-after-index",
+    "operation": {
+      "operation-type": "commit",
+      "collection": "{{ collection_name | default('quora-dense-embedding') }}"
+    }
+  }

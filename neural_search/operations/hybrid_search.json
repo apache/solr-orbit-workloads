@@ -1,0 +1,171 @@
+{
+    "name": "hybrid-search-with-search-pipeline",
+    "operation-type": "search",
+    "param-source": "neural-hybrid-search-source",
+    "variable-queries": {{variable_queries | default(0)}},
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "text:(What are some of the best science projects\\?)"
+          }
+        },
+        "q1": "{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{ k | default(10)}}}What are some of the best science projects?"
+      },
+      "limit": {{query_size | default(10)}},
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": {{ rank_constant | default(60)}},
+        "combiner.query": [
+          "q0",
+          "q1"
+        ],
+        "shards.rows": {{query_size | default(10)}}
+      },
+      "fields": "_id,id,metadata_*,text,title"
+    },
+    "collection": "{{ collection_name }}"
+  },
+  {
+    "name": "hybrid-search-bool",
+    "operation-type": "search",
+    "param-source": "neural-hybrid-search-bool-source",
+    "variable-queries": {{variable_queries | default(0)}},
+    "body": {
+      "query": "(text:(What are some of the best science projects\\?) _query_:\"{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{ k | default(10)}}}What are some of the best science projects?\")",
+      "limit": {{query_size | default(10)}},
+      "fields": "_id,id,metadata_*,text,title"
+    },
+    "collection": "{{ collection_name }}"
+  },
+  {
+    "name": "hybrid-search-complex-with-search-pipeline",
+    "operation-type": "search",
+    "param-source": "neural-hybrid-search-complex-source",
+    "variable-queries": {{variable_queries | default(0)}},
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "text:\"What are some of the best science projects?\"~2^3.0"
+          }
+        },
+        "q1": {
+          "lucene": {
+            "query": "text:(What~1 are~1 some~1 of the~1 best~1 science~2 projects~2)^2.0"
+          }
+        },
+        "q2": "{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{ k | default(10)}}}What are some of the best science projects?"
+      },
+      "limit": {{query_size | default(10)}},
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": {{ rank_constant | default(60)}},
+        "combiner.query": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "shards.rows": {{query_size | default(10)}}
+      },
+      "fields": "_id,id,metadata_*,text,title"
+    },
+    "collection": "{{ collection_name }}"
+  },
+  {
+    "name": "hybrid-search-complex-aggs-with-search-pipeline",
+    "operation-type": "sampled-search",
+    "param-source": "neural-hybrid-search-complex-source",
+    "variable-queries": {{variable_queries | default(0)}},
+    "body": {
+      "query": "*:*",
+      "limit": 0,
+      "facet": {
+        "term_count": {
+          "type": "terms",
+          "field": "text",
+          "limit": 10,
+          "overrequest": 15
+        },
+        "text_filters_stock_related": {
+          "type": "query",
+          "q": "text:stock",
+          "domain": {
+            "query": "{!bool should=$d0 should=$d1 should=$d2}"
+          }
+        },
+        "text_filters_trading_related": {
+          "type": "query",
+          "q": "text:trading",
+          "domain": {
+            "query": "{!bool should=$d0 should=$d1 should=$d2}"
+          }
+        }
+      },
+      "params": {
+        "d0": "{!lucene}text:\"What are some of the best science projects?\"~2^3.0",
+        "d1": "{!lucene}text:(What~1 are~1 some~1 of the~1 best~1 science~2 projects~2)^2.0",
+        "d2": "{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{ k | default(10)}}}What are some of the best science projects?"
+      }
+    },
+    "collection": "{{ collection_name }}",
+    "sample": {
+      "request": {
+        "queries": {
+          "q0": {
+            "lucene": {
+              "query": "text:\"What are some of the best science projects?\"~2^3.0"
+            }
+          },
+          "q1": {
+            "lucene": {
+              "query": "text:(What~1 are~1 some~1 of the~1 best~1 science~2 projects~2)^2.0"
+            }
+          },
+          "q2": "{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{ k | default(10)}}}What are some of the best science projects?"
+        },
+        "params": {
+          "combiner": true,
+          "combiner.algorithm": "rrf",
+          "combiner.rrf.k": {{ rank_constant | default(60)}},
+          "combiner.query": [
+            "q0",
+            "q1",
+            "q2"
+          ]
+        }
+      },
+      "size": 1000
+    }
+  },
+  {
+    "name": "hybrid-search-with-temporary-pipeline",
+    "operation-type": "search",
+    "param-source": "neural-hybrid-search-source",
+    "variable-queries": {{variable_queries | default(0)}},
+    "body": {
+      "queries": {
+        "q0": {
+          "lucene": {
+            "query": "text:(What are some of the best science projects\\?)"
+          }
+        },
+        "q1": "{!knn_text_to_vector model=text-to-vector f=passage_embedding topK={{k | default(10)}}}What are some of the best science projects?"
+      },
+      "limit": {{query_size | default(10)}},
+      "params": {
+        "combiner": true,
+        "combiner.algorithm": "rrf",
+        "combiner.rrf.k": {{ rank_constant | default(60)}},
+        "combiner.query": [
+          "q0",
+          "q1"
+        ],
+        "shards.rows": {{query_size | default(10)}}
+      },
+      "fields": "_id,id,metadata_*,text,title"
+    },
+    "collection": "{{ collection_name }}"
+  }

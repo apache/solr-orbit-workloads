@@ -5,7 +5,7 @@
   "description": "Taxi rides in New York in 2015",
   "collections": [
     {
-      "name": "nyc_taxis",
+      "name": "{{ collection_name | default('nyc_taxis') }}",
       "configset-path": "configsets/nyc_taxis"
     }
   ],

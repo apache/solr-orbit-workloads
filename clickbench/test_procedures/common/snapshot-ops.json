@@ -1,0 +1,14 @@
+{
+  "operation": {"operation-type": "delete-collection", "collection": "{{ collection_name | default('clickbench') }}", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
+},
+
+
+
+{"name": "check-cluster-health", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=CLUSTERSTATUS&wt=json"}},
+{
+  "name": "commit-after-index",
+  "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('clickbench') }}"}
+},
+{
+  "operation": {"operation-type": "optimize", "request-timeout": {{ optimize_timeout | default(request_timeout | default(7200)) | tojson }}{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+}

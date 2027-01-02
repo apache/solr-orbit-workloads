@@ -37,10 +37,49 @@ solr-orbit run \
 
 ## Workloads in this repository
 
+### General
+
 | Workload | Description |
 |----------|-------------|
-| [`geonames`](geonames/README.md) | 11M geographic points-of-interest; text search, faceting, sorting |
-| [`nyc_taxis`](nyc_taxis/README.md) | 165M NYC taxi trips from 2015; range filters, date facets, sorting |
+| [`geonames`](geonames/README.md) | 11M places: search, faceting, sorting, function scoring |
+| [`nested`](nested/README.md) | 11M questions with their answers: search over parent and child documents |
+| [`pmc`](pmc/README.md) | 574K academic articles: full-text search |
+| [`so`](so/README.md) | Stack Overflow posts: indexing |
+
+### Logs
+
+| Workload | Description |
+|----------|-------------|
+| [`http_logs`](http_logs/README.md) | 247M web server requests: range queries, date histograms, facets, sorting |
+| [`elb_logs`](elb_logs/README.md) | 56M load balancer requests: log analysis queries |
+| [`eventdata`](eventdata/README.md) | 20M access log entries: indexing and rollups |
+| [`big5`](big5/README.md) | 116M log events: text search, sorting, date histograms, range queries, terms facets |
+
+### Analytics
+
+| Workload | Description |
+|----------|-------------|
+| [`nyc_taxis`](nyc_taxis/README.md) | 165M taxi trips: range filters, facets, sorting |
+| [`noaa`](noaa/README.md) | 34M weather measurements: range filters, facets, geo grids |
+| [`clickbench`](clickbench/README.md) | web analytics: the ClickBench queries |
+| [`tpch_sf_100`](tpch_sf_100/README.md) | TPC-H at scale factor 100: joins and aggregations over 8 tables |
+
+### Geospatial
+
+| Workload | Description |
+|----------|-------------|
+| [`geopoint`](geopoint/README.md) | 61M points: polygon, box and distance queries |
+| [`geopointshape`](geopointshape/README.md) | the same points as shapes: polygon and box queries |
+| [`geoshape`](geoshape/README.md) | 61M lines and polygons: shape queries |
+
+### Vector and semantic search
+
+| Workload | Description |
+|----------|-------------|
+| [`vectorsearch`](vectorsearch/README.md) | k-nearest-neighbour search and recall |
+| [`neural_search`](neural_search/README.md) | semantic and hybrid search over 523K questions |
+| [`treccovid_semantic_search`](treccovid_semantic_search/README.md) | semantic search over 129K COVID-19 documents |
+| [`noaa_semantic_search`](noaa_semantic_search/README.md) | hybrid queries over weather measurements |
 
 ## How to contribute
 

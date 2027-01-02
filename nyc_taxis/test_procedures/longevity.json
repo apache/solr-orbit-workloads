@@ -3,19 +3,61 @@
       "description": "Indexes half the data for NYC Taxis, then concurrently queries Solr while indexing again.",
       "default": false,
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
-        {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
-        {% endwith %}
-        {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        
+        {
+          "operation": {"operation-type": "delete-collection", "collection": "{{ collection_name | default('nyc_taxis') }}", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
+        },
+        {
+          "operation": {
+            "operation-type": "create-collection",
+            "collection": "{{ collection_name | default('nyc_taxis') }}",
+            {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"configset-path": "{{ configset_path | default('configsets/nyc_taxis') }}",
+            "num-shards": {{ num_shards | default(1) }},
+            "replication-factor": {{ replication_factor | default(1) }}
+          }
+        },
+{%- set search_timeout = default_search_timeout | default(-1) | string %}
+{%- set timeout_factor = 1 if search_timeout.endswith('ms') else 1000 if search_timeout.endswith('s') else 60000 if search_timeout.endswith('m') else 3600000 if search_timeout.endswith('h') else 1 %}
+{%- set timeout_number = search_timeout.rstrip('msh') | float(none) %}
+{%- if search_timeout not in ('-1', '0') %}
+{%- set time_allowed = search_timeout if timeout_number is none else (timeout_number * timeout_factor) | int %}
+{
+  "name": "set-default-search-timeout",
+  "operation": {
+    "operation-type": "raw-request",
+    "method": "POST",
+    "path": "/solr/{{ collection_name | default('nyc_taxis') }}/config/params",
+    "body": {"set": {"_SELECT": {"timeAllowed": "{{ time_allowed }}"}, "_QUERY": {"timeAllowed": "{{ time_allowed }}"}}}
+  }
+},
+{%- endif %}
+        {"name": "check-cluster-health", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=CLUSTERSTATUS&wt=json"}},
         {
           "name": "initial-index-append",
           "operation": {
             "operation-type": "bulk-index",
             "bulk-size": {{bulk_size | default(10000)}},
-            "ingest-percentage": 50
+            "ingest-percentage": 50,
+            "zoneless-date-fields": [
+              "dropoff_datetime",
+              "pickup_datetime"
+            ],
+            "coerce-integer-fields": [
+              "passenger_count"
+            ],
+            "empty-string-fields": [
+              "cab_color",
+              "payment_type",
+              "rate_code_id",
+              "store_and_fwd_flag",
+              "trip_type",
+              "vendor_id",
+              "vendor_name"
+            ],
+            "geo-point-fields": [
+              "dropoff_location",
+              "pickup_location"
+            ]
           },
           "warmup-time-period": 30,
           "clients": {{bulk_indexing_clients | default(8)}},
@@ -23,12 +65,13 @@
         },
         {
           "name": "commit-after-index",
-          "operation": {
-            "operation-type": "commit",
-            "collection": "nyc_taxis"
-          }
+          "operation": {"operation-type": "commit", "collection": "{{ collection_name | default('nyc_taxis') }}"}
         },
-        {{ benchmark.collect(parts="../../common_operations/optimize.json") }},
+        {
+          "operation": {"operation-type": "optimize", "request-timeout": {{ optimize_timeout | default(request_timeout | default(7200)) | tojson }}{% if max_segments is defined %}, "max-segments": {{ max_segments }}{% endif %}}
+        },
+        
+        
         {
           "parallel": {
             "tasks": [
@@ -37,7 +80,27 @@
                 "operation": {
                   "operation-type": "bulk-index",
                   "bulk-size": {{bulk_size | default(10000)}},
-                  "ingest-percentage": 50
+                  "ingest-percentage": 50,
+                  "zoneless-date-fields": [
+                    "dropoff_datetime",
+                    "pickup_datetime"
+                  ],
+                  "coerce-integer-fields": [
+                    "passenger_count"
+                  ],
+                  "empty-string-fields": [
+                    "cab_color",
+                    "payment_type",
+                    "rate_code_id",
+                    "store_and_fwd_flag",
+                    "trip_type",
+                    "vendor_id",
+                    "vendor_name"
+                  ],
+                  "geo-point-fields": [
+                    "dropoff_location",
+                    "pickup_location"
+                  ]
                 },
                 "clients": {{bulk_indexing_clients | default(8)}},
                 "ignore-response-error-level": "{{error_level | default('non-fatal')}}"
@@ -60,6 +123,7 @@
                 "target-throughput": {{ distance_amount_facet_target_throughput or target_throughput | default(2) | tojson }},
                 "clients": {{ distance_amount_facet_search_clients or search_clients | default(1) }}
               },
+              
               {
                 "operation": "date_range_facet",
                 "time-period": {{ date_range_facet_time_period or time_period | default(300) | tojson }},
@@ -93,7 +157,7 @@
                 "name": "commit-loop",
                 "operation": {
                   "operation-type": "commit",
-                  "collection": "nyc_taxis"
+                  "collection": "{{ collection_name | default('nyc_taxis') }}"
                 },
                 "clients": 1,
                 "target-interval": 30,
@@ -104,18 +168,24 @@
         }
       ]
     },
-    {
+{
       "name": "indexing-search-longevity-test",
-      "description": "Concurrently indexes and queries NYC Taxis data in Solr.",
+      "description": "Indexes half the data for NYC Taxis, then concurrently queries Solr while indexing again.",
       "default": false,
       "schedule": [
-        {% with collection_name="nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/delete_collection.json") }},
-        {% endwith %}
-        {% with collection_name="nyc_taxis", configset_path="configsets/nyc_taxis" %}
-        {{ benchmark.collect(parts="../../common_operations/create_collection.json") }},
-        {% endwith %}
-        {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        {
+          "operation": {"operation-type": "delete-collection", "collection": "{{ collection_name | default('nyc_taxis') }}", {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"delete-configset": true, "ignore-missing": true}
+        },
+        {
+          "operation": {
+            "operation-type": "create-collection",
+            "collection": "{{ collection_name | default('nyc_taxis') }}",
+            {% if configset_name is defined %}"configset": "{{ configset_name }}",{% endif %}"configset-path": "{{ configset_path | default('configsets/nyc_taxis') }}",
+            "num-shards": {{ num_shards | default(1) }},
+            "replication-factor": {{ replication_factor | default(1) }}
+          }
+        },
+        {"name": "check-cluster-health", "operation": {"operation-type": "raw-request", "method": "GET", "path": "/solr/admin/collections?action=CLUSTERSTATUS&wt=json"}},
         {
           "parallel": {
             "tasks": [
@@ -124,7 +194,27 @@
                 "operation": {
                   "operation-type": "bulk-index",
                   "bulk-size": {{bulk_size | default(10000)}},
-                  "looped": true
+                  "looped": true,
+                  "zoneless-date-fields": [
+                    "dropoff_datetime",
+                    "pickup_datetime"
+                  ],
+                  "coerce-integer-fields": [
+                    "passenger_count"
+                  ],
+                  "empty-string-fields": [
+                    "cab_color",
+                    "payment_type",
+                    "rate_code_id",
+                    "store_and_fwd_flag",
+                    "trip_type",
+                    "vendor_id",
+                    "vendor_name"
+                  ],
+                  "geo-point-fields": [
+                    "dropoff_location",
+                    "pickup_location"
+                  ]
                 },
                 "clients": {{bulk_indexing_clients | default(8)}},
                 "time-period": {{ default_time_period or time_period | default(300) | tojson }}
@@ -147,6 +237,7 @@
                 "target-throughput": {{ distance_amount_facet_target_throughput or target_throughput | default(2) | tojson }},
                 "clients": {{ distance_amount_facet_search_clients or search_clients | default(1) }}
               },
+              
               {
                 "operation": "date_range_facet",
                 "time-period": {{ date_range_facet_time_period or time_period | default(300) | tojson }},
@@ -180,7 +271,7 @@
                 "name": "commit-loop",
                 "operation": {
                   "operation-type": "commit",
-                  "collection": "nyc_taxis"
+                  "collection": "{{ collection_name | default('nyc_taxis') }}"
                 },
                 "clients": 1,
                 "target-interval": 30,
@@ -190,4 +281,4 @@
           }
         }
       ]
-    }
+ }

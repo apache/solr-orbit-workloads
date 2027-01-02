@@ -1,0 +1,56 @@
+{% with
+    task_name="create-collection-logs-181998",
+    collection_name=(collection_prefix | default("")) ~ "logs-181998",
+    configset_name=("logs-181998" ~ (configset_suffix)) if configset_suffix is defined else none,
+    configset_path="configsets/logs-181998" ~ (configset_suffix | default(""))
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-logs-191998",
+    collection_name=(collection_prefix | default("")) ~ "logs-191998",
+    configset_name=("logs-191998" ~ (configset_suffix)) if configset_suffix is defined else none,
+    configset_path="configsets/logs-191998" ~ (configset_suffix | default(""))
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-logs-201998",
+    collection_name=(collection_prefix | default("")) ~ "logs-201998",
+    configset_name=("logs-201998" ~ (configset_suffix)) if configset_suffix is defined else none,
+    configset_path="configsets/logs-201998" ~ (configset_suffix | default(""))
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-logs-211998",
+    collection_name=(collection_prefix | default("")) ~ "logs-211998",
+    configset_name=("logs-211998" ~ (configset_suffix)) if configset_suffix is defined else none,
+    configset_path="configsets/logs-211998" ~ (configset_suffix | default(""))
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-logs-221998",
+    collection_name=(collection_prefix | default("")) ~ "logs-221998",
+    configset_name=("logs-221998" ~ (configset_suffix)) if configset_suffix is defined else none,
+    configset_path="configsets/logs-221998" ~ (configset_suffix | default(""))
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-logs-231998",
+    collection_name=(collection_prefix | default("")) ~ "logs-231998",
+    configset_name=("logs-231998" ~ (configset_suffix)) if configset_suffix is defined else none,
+    configset_path="configsets/logs-231998" ~ (configset_suffix | default(""))
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %},
+{% with
+    task_name="create-collection-logs-241998",
+    collection_name=(collection_prefix | default("")) ~ "logs-241998",
+    configset_name=("logs-241998" ~ (configset_suffix)) if configset_suffix is defined else none,
+    configset_path="configsets/logs-241998" ~ (configset_suffix | default(""))
+  %}
+  {{ benchmark.collect(parts="../../common_operations/create_collection.json") }}
+  {% endwith %}

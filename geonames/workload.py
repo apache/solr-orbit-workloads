@@ -1,29 +1,17 @@
-# SPDX-License-Identifier: Apache-2.0
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements. See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License. You may obtain a copy of the License at
 #
-# The OpenSearch Contributors require contributions made to
-# this file be licensed under the Apache-2.0 license or a
-# compatible open source license.
-# Modifications Copyright OpenSearch Contributors. See
-# GitHub history for details.
-# Licensed to Elasticsearch B.V. under one or more contributor
-# license agreements. See the NOTICE file distributed with
-# this work for additional information regarding copyright
-# ownership. Elasticsearch B.V. licenses this file to you under
-# the Apache License, Version 2.0 (the "License"); you may
-# not use this file except in compliance with the License.
-# You may obtain a copy of the License at
+#     http://www.apache.org/licenses/LICENSE-2.0
 #
-#    http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing,
-# software distributed under the License is distributed on an
-# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-# KIND, either express or implied.  See the License for the
-# specific language governing permissions and limitations
-# under the License.
-#
-# Modifications copyright (C) 2026 The Apache Software Foundation
-# (Apache Solr contributors). Licensed under the Apache License, Version 2.0.
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 import random
 import os
@@ -40,6 +28,8 @@ class QueryParamSource:
     # noinspection PyUnusedLocal
     def __init__(self, workload, params, **kwargs):
         self._params = params
+        # the collection the workload declares: it carries the workload parameter collection_name when a run sets it
+        self._collection = workload.collections[0].name if workload.collections else "geonames"
         self.infinite = True
         cwd = os.path.dirname(__file__)
         # The terms.txt file has been generated with:
@@ -58,7 +48,7 @@ class PureTermsQueryParamSource(QueryParamSource):
         query_terms = list(self.terms)  # copy
         query_terms.append(str(random.randint(1, 100)))  # avoid caching
         result = {
-            "collection": "geonames",
+            "collection": self._collection,
             "body": {
                 "query": TERMS_QUERY_PREFIX + TERMS_SEPARATOR.join(query_terms)
             }
@@ -74,7 +64,7 @@ class FilteredTermsQueryParamSource(QueryParamSource):
         query_terms = list(self.terms)  # copy
         query_terms.append(str(random.randint(1, 1000)))  # avoid caching
         result = {
-            "collection": "geonames",
+            "collection": self._collection,
             "body": {
                 "query": "feature_class_raw:T",
                 "filter": TERMS_QUERY_PREFIX + TERMS_SEPARATOR.join(query_terms)
@@ -91,7 +81,7 @@ class ProhibitedTermsQueryParamSource(QueryParamSource):
         query_terms = list(self.terms)  # copy
         query_terms.append(str(random.randint(1, 1000)))  # avoid caching
         result = {
-            "collection": "geonames",
+            "collection": self._collection,
             "body": {
                 "query": {
                     "bool": {
